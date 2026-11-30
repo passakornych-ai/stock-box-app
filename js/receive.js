@@ -479,10 +479,11 @@ function exportSelectedReceiveToXLSX() {
   const cleanVal = (v) => (v === null || v === undefined || String(v).trim() === '' ? '-' : formatReceiveDisplayValue(v));
   const headers = [
     'Carton Part No.',
+    'Type',
     'LotNo',
     'Location',
     'QTY',
-    'Type',
+    
     // 'Type_cartons'
   ];
 
