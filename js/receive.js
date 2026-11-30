@@ -488,7 +488,7 @@ function exportSelectedReceiveToXLSX() {
   ];
 
   const excelRows = selectedReceiveDetails.map((d) => ({
-    Carton_Part_No.: cleanVal(pickField(d, ['Part_Name', 'part_name', 'Product'], '-')),
+    Carton Part No.: cleanVal(pickField(d, ['Part_Name', 'part_name', 'Product'], '-')),
     LotNo: cleanVal(pickField(d, ['LotNo', 'lot_no', 'Lot_No'], '-')),
     Location: cleanVal(pickField(d, ['Location_Name', 'location_name', 'Location'], '-')),
     QTY: Number(pickField(d, ['QTY', 'Qty', 'qty', 'ReceiveQty', 'receive_qty'], 0)) || 0,
