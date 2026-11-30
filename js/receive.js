@@ -479,12 +479,12 @@ function exportSelectedReceiveToXLSX() {
   const cleanVal = (v) => (v === null || v === undefined || String(v).trim() === '' ? '-' : formatReceiveDisplayValue(v));
 
   const headers = [
-    'Part_Name',
+    'Carton Part No.',
     'LotNo',
-    'Location_Name',
+    'Location',
     'QTY',
     'Type',
-    'Type_cartons'
+    // 'Type_cartons'
   ];
 
   const excelRows = selectedReceiveDetails.map((d) => ({
@@ -492,8 +492,8 @@ function exportSelectedReceiveToXLSX() {
     LotNo: cleanVal(pickField(d, ['LotNo', 'lot_no', 'Lot_No'], '-')),
     Location_Name: cleanVal(pickField(d, ['Location_Name', 'location_name', 'Location'], '-')),
     QTY: Number(pickField(d, ['QTY', 'Qty', 'qty', 'ReceiveQty', 'receive_qty'], 0)) || 0,
-    Type: cleanVal(pickField(d, ['Type', 'type'], '-')),
-    Type_cartons: cleanVal(pickField(d, ['Type_cartons', 'type_cartons', 'TypeCartons'], '-'))
+    // Type: cleanVal(pickField(d, ['Type', 'type'], '-')),
+    Type: cleanVal(pickField(d, ['Type_cartons', 'type_cartons', 'TypeCartons'], '-'))
   }));
 
   const ws = XLSX.utils.json_to_sheet(excelRows, { header: headers });
