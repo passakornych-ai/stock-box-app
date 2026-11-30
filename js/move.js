@@ -466,23 +466,24 @@ function exportSelectedMoveToXLSX() {
   const cleanVal = (v) => (v === null || v === undefined || String(v).trim() === '' ? '-' : formatMoveDisplayValue(v));
 
   const headers = [
-    'Part_Name',
-    'LotNo',
-    'Location_Name',
-    'NewLocation_Name',
-    'Qty',
+    'Carton Part No.',
     'Type',
-    'Type_cartons'
+    'LotNo',
+    'Location',
+    'NewLocation',
+    'Qty',
+    // 'Type',
+    // 'Type_cartons'
   ];
 
   const excelRows = selectedMoveDetails.map((d) => ({
-    Part_Name: cleanVal(pickMoveField(d, ['Part_Name', 'part_name', 'Product'], '-')),
+    'Carton Part No.': cleanVal(pickMoveField(d, ['Part_Name', 'part_name', 'Product'], '-')),
     LotNo: cleanVal(pickMoveField(d, ['LotNo', 'lot_no', 'Lot_No'], '-')),
     Location_Name: cleanVal(pickMoveField(d, ['Location_Name', 'location_name', 'From_Location', 'Location'], '-')),
     NewLocation_Name: cleanVal(pickMoveField(d, ['NewLocation_Name', 'new_location_name', 'To_Location'], '-')),
     Qty: Number(pickMoveField(d, ['Qty', 'qty', 'MoveQty', 'move_qty'], 0)) || 0,
-    Type: cleanVal(pickMoveField(d, ['Type', 'type'], '-')),
-    Type_cartons: cleanVal(pickMoveField(d, ['Type_cartons', 'type_cartons', 'TypeCartons'], '-'))
+    // Type: cleanVal(pickMoveField(d, ['Type', 'type'], '-')),
+    Type: cleanVal(pickMoveField(d, ['Type_cartons', 'type_cartons', 'TypeCartons'], '-'))
   }));
 
   const ws = XLSX.utils.json_to_sheet(excelRows, { header: headers });
