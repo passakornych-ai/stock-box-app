@@ -476,25 +476,24 @@ function exportSelectedReceiveToXLSX() {
     return;
   }
 
-  const cleanVal = (v) => (v === null || v === undefined || String(v).trim() === '' ? '-' : formatDashboardDisplayValue(v));
+  const cleanVal = (v) => (v === null || v === undefined || String(v).trim() === '' ? '-' : formatReceiveDisplayValue(v));
   const headers = [
-    'Carton Part No.', 
-    'Type', 
-    'Lot', 
-    'Location', 
-    'Qty'
+    'Carton Part No.',
+    'LotNo',
+    'Location',
+    'QTY',
+    'Type',
     // 'Type_cartons'
   ];
 
-  const excelRows = currentFilteredRows.map((item) => ({
-    'Carton Part No.': cleanVal(pickField(item, ['Part_Name', 'part_name', 'Product', 'Carton Part No.'], '-')),
-    Type: cleanVal(pickField(item, ['Type_cartons', 'type_cartons', 'TypeCartons', 'Type'], '-')),
-    Lot: cleanVal(pickField(item, ['LotNo', 'lot_no', 'Lot_No', 'Lot'], '-')),
-    Location: cleanVal(pickField(item, ['Location_Name', 'location_name', 'LocationID', 'location_id', 'Location'], '-')),
-    Qty: Number(pickField(item, ['QtyBalance', 'qty_balance', 'Qty', 'qty'], 0)) || 0
+  const excelRows = selectedReceiveDetails.map((d) => ({
+    'Carton Part No.': cleanVal(pickField(d, ['Part_Name', 'part_name', 'Product'], '-')),
+    LotNo: cleanVal(pickField(d, ['LotNo', 'lot_no', 'Lot_No'], '-')),
+    Location: cleanVal(pickField(d, ['Location_Name', 'location_name', 'Location'], '-')),
+    QTY: Number(pickField(d, ['QTY', 'Qty', 'qty', 'ReceiveQty', 'receive_qty'], 0)) || 0,
+    // Type: cleanVal(pickField(d, ['Type', 'type'], '-')),
+    Type: cleanVal(pickField(d, ['Type_cartons', 'type_cartons', 'TypeCartons'], '-'))
   }));
-
-  
 
   const ws = XLSX.utils.json_to_sheet(excelRows, { header: headers });
   ws['!cols'] = headers.map(() => ({ wch: 12 }));
