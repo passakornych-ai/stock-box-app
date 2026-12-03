@@ -455,7 +455,7 @@ function openImportPinModal(event) {
 function closeImportPinModal() {
   document.getElementById('importPinModal')?.classList.add('hidden');
 }
-
+ 
 function verifyImportPin() {
   const input = document.getElementById('importPinInput');
   const errEl = document.getElementById('importPinError');
