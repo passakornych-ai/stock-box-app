@@ -7,7 +7,8 @@ const DASHBOARD_TABLE_LABELS = {
   Type_cartons: 'TYPE_CARTONS',
   LotNo: 'LOT',
   Location_Name: 'LOCATION',
-  QtyBalance: 'QTY'
+  QtyBalance: 'QTY',
+  Type: 'TYPE'
 };
 
 const BOX_INSPECTOR_LABELS = {
@@ -257,7 +258,8 @@ function getFilteredRows(rows) {
     Part_Name: ['Part_Name', 'part_name', 'Product', 'Carton Part No.'],
     Type_cartons: ['Type_cartons', 'type_cartons', 'TypeCartons', 'Type'],
     LotNo: ['LotNo', 'lot_no', 'Lot_No', 'Lot'],
-    Location_Name: ['Location_Name', 'location_name', 'LocationID', 'location_id', 'Location']
+    Location_Name: ['Location_Name', 'location_name', 'LocationID', 'location_id', 'Location'],
+    Type: ['Type', 'type']
   };
 
   let result = rows.filter((r) => {
@@ -311,6 +313,7 @@ function renderTable(rows) {
     const lotNo = formatDashboardDisplayValue(pickField(item, ['LotNo', 'lot_no', 'Lot_No', 'Lot']));
     const loc = pickField(item, ['Location_Name', 'location_name', 'LocationID', 'location_id', 'Location']);
     const qty = Number(pickField(item, ['QtyBalance', 'qty_balance', 'Qty', 'qty'], 0)) || 0;
+    const type = pickField(item, ['Type', 'type']);
 
     const tr = document.createElement('tr');
     tr.style.cursor = 'pointer';
