@@ -2,14 +2,31 @@
 <html lang="th" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last Shelter: Survival - ตารางเวลายุทโธปกรณ์ & CoZ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>LSS ตารางเวลา CoZ & ยุทโธปกรณ์</title>
+
+    <!-- PWA & Mobile Home Screen Meta Tags -->
+    <meta name="application-name" content="LSS ตารางเวลา CoZ">
+    <meta name="apple-mobile-web-app-title" content="LSS CoZ">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="ตารางเวลายุทโธปกรณ์และกิจกรรม CoZ เกม Last Shelter: Survival (เวลาไทย GMT+7 รีเซต 09:00 น.) พร้อมระบบแจ้งเตือนช่วงเวลาทอง">
+
+    <!-- Dynamic App Icons & Manifest placeholders (populated via Canvas JS on load) -->
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+    <link id="faviconIcon" rel="icon" type="image/png" href="">
+    <link id="pwaManifestLink" rel="manifest" href="">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Kanit & Chakra Petch -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -21,10 +38,10 @@
                     },
                     colors: {
                         tactical: {
-                            bg: '#0b0d10',
-                            panel: '#14171c',
-                            card: '#1b1f26',
-                            border: '#2d333d',
+                            bg: '#0b0e14',
+                            panel: '#121721',
+                            card: '#181f2c',
+                            border: '#283244',
                             gold: '#d4a359',
                             goldLight: '#f3c677',
                             amber: '#f59e0b',
@@ -36,480 +53,756 @@
             }
         }
     </script>
+
     <style>
         body {
-            background-color: #0b0d10;
+            background-color: #0b0e14;
             color: #e2e8f0;
-            background-image: radial-gradient(circle at 50% 0%, #1c2029 0%, #0b0d10 70%);
+            background-image: radial-gradient(circle at 50% 0%, #192234 0%, #0b0e14 70%);
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+            -webkit-tap-highlight-color: transparent;
         }
-        /* Custom scrollbar for table */
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
         ::-webkit-scrollbar-track {
-            background: #14171c;
+            background: #121721;
         }
         ::-webkit-scrollbar-thumb {
-            background: #333a45;
+            background: #2f3b52;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #d4a359;
         }
         .glow-gold {
-            box-shadow: 0 0 20px rgba(212, 163, 89, 0.18);
+            box-shadow: 0 0 22px rgba(212, 163, 89, 0.2);
         }
         .glow-emerald {
-            box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+        }
+        .bottom-nav-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Smooth tab transitions */
+        .app-view {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-tactical-gold selection:text-black">
 
-    <!-- Top Tactical Header -->
-    <header class="border-b border-tactical-border bg-tactical-panel/90 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <!-- Top Tactical App Bar -->
+    <header class="border-b border-tactical-border bg-tactical-panel/95 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
             <!-- Brand / Title -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-tactical-gold to-amber-700 flex items-center justify-center text-black font-bold shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-tactical-gold to-amber-700 flex items-center justify-center text-black font-bold shadow-md shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         <path d="M12 8v4"/><path d="M12 16h.01"/>
                     </svg>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white leading-tight">LAST SHELTER: SURVIVAL</h1>
-                        <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40 rounded">CoZ & ARMS RACE</span>
+                <div class="truncate">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-sm sm:text-base font-bold tracking-wide text-white truncate">LSS ตารางเวลา CoZ</h1>
+                        <span id="pwaModeBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded">APP</span>
                     </div>
-                    <p class="text-xs text-slate-400">ตารางเวลายุทโธปกรณ์ & ภารกิจรายชั่วโมง (เวลาไทย GMT+7)</p>
+                    <p class="text-[11px] text-slate-400 truncate">Last Shelter: Survival (รีเซต 09:00 น.)</p>
                 </div>
             </div>
 
             <!-- Live Clocks & Reset Selector -->
-            <div class="flex items-center gap-2 sm:gap-4 ml-auto">
-                <!-- Reset Time Selector -->
-                <div class="flex items-center gap-1.5 bg-tactical-bg border border-tactical-border rounded-lg px-2.5 py-1.5">
-                    <span class="text-[11px] text-slate-400 hidden md:inline">เวลารีเซตเกม:</span>
-                    <select id="resetHourSelect" class="bg-transparent text-xs font-semibold text-tactical-goldLight focus:outline-none cursor-pointer">
-                        <option value="9" selected class="bg-tactical-panel text-white">09:00 น. (ค่าเริ่มต้น)</option>
-                        <option value="7" class="bg-tactical-panel text-white">07:00 น. (UTC-2)</option>
-                    </select>
-                </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Reset Hour Mini Selector -->
+                <select id="resetHourSelect" title="เวลารีเซตเซิร์ฟเวอร์" class="bg-tactical-bg border border-tactical-border rounded-lg px-2 py-1.5 text-[11px] font-semibold text-tactical-goldLight focus:outline-none cursor-pointer">
+                    <option value="9" selected class="bg-tactical-panel text-white">รีเซต 09:00</option>
+                    <option value="7" class="bg-tactical-panel text-white">รีเซต 07:00</option>
+                </select>
 
                 <!-- Clocks -->
-                <div class="flex items-center gap-3 bg-tactical-card border border-tactical-border rounded-lg px-3 py-1.5">
+                <div class="flex items-center gap-2 bg-tactical-card border border-tactical-border rounded-lg px-2.5 py-1">
                     <div class="text-right">
-                        <div class="text-[10px] text-slate-400 uppercase tracking-wider">เวลาไทย (TH)</div>
-                        <div id="thaiClock" class="font-mono text-sm sm:text-base font-bold text-white leading-none">--:--:--</div>
+                        <div class="text-[9px] text-slate-400 leading-none">ไทย (TH)</div>
+                        <div id="thaiClock" class="font-mono text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">--:--:--</div>
                     </div>
-                    <div class="h-6 w-[1px] bg-tactical-border"></div>
+                    <div class="h-5 w-[1px] bg-tactical-border"></div>
                     <div class="text-right">
-                        <div class="text-[10px] text-tactical-gold uppercase tracking-wider">เวลาในเกม</div>
-                        <div id="gameClock" class="font-mono text-sm sm:text-base font-bold text-tactical-goldLight leading-none">--:--:--</div>
+                        <div class="text-[9px] text-tactical-gold leading-none">ในเกม</div>
+                        <div id="gameClock" class="font-mono text-xs sm:text-sm font-bold text-tactical-goldLight leading-tight mt-0.5">--:--:--</div>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Dashboard Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-6">
+    <!-- In-App Toast Notification Container -->
+    <div id="inAppToastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none px-3"></div>
 
-        <!-- Top Live Status Cards (3 Columns on Desktop) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            
-            <!-- Card 1: Current Day CoZ Theme (4 cols) -->
-            <div class="lg:col-span-4 bg-tactical-panel border border-tactical-border rounded-xl p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-tactical-gold/5 pointer-events-none"></div>
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-tactical-gold animate-pulse"></span>
-                            กิจกรรมหลักประจำวัน (CoZ)
-                        </span>
-                        <span id="gameDayBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-tactical-card border border-tactical-border text-tactical-goldLight">
-                            วัน...
-                        </span>
+    <!-- Main App Content Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 py-4 space-y-4">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: HOME DASHBOARD (หน้าหลัก)                          -->
+        <!-- ========================================================= -->
+        <div id="view-home" class="app-view space-y-4">
+
+            <!-- Install App Quick Promo Banner (Dismissible, hidden if already standalone) -->
+            <div id="installQuickBanner" class="bg-gradient-to-r from-tactical-card via-[#1d2738] to-tactical-card border border-tactical-gold/50 rounded-xl p-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-tactical-gold/20 border border-tactical-gold/40 flex items-center justify-center text-tactical-goldLight shrink-0">
+                        📲
                     </div>
-                    <h2 id="cozThemeTitle" class="text-xl sm:text-2xl font-bold text-white mb-1">กำลังโหลด...</h2>
-                    <p id="cozThemeDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">...</p>
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-bold text-white truncate">เพิ่มลงหน้าจอโทรศัพท์เป็นแอป</div>
+                        <div class="text-[11px] text-slate-300 truncate">เปิดใช้งานเต็มจอ ดูตารางได้แม้ไม่มีเน็ต</div>
+                    </div>
                 </div>
-                <div class="mt-4 pt-3 border-t border-tactical-border/70 flex items-center justify-between text-xs">
-                    <span class="text-slate-400">ช่วงเวลาทองของวันนี้:</span>
-                    <span id="cozPrimeTimes" class="font-mono font-semibold text-tactical-goldLight">--:-- / --:-- / --:--</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openInstallModal()" class="px-3 py-1.5 rounded-lg bg-tactical-gold text-black text-xs font-bold hover:bg-tactical-goldLight transition cursor-pointer">
+                        ติดตั้งแอป
+                    </button>
+                    <button type="button" onclick="dismissInstallBanner()" class="p-1.5 text-slate-400 hover:text-white text-xs" aria-label="ปิด">✕</button>
                 </div>
             </div>
 
-            <!-- Card 2: Active Now Hourly Challenge (5 cols) -->
-            <div id="activeNowCard" class="lg:col-span-5 bg-gradient-to-br from-tactical-card to-tactical-panel border-2 border-tactical-emerald/60 rounded-xl p-4 flex flex-col justify-between glow-emerald relative">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tactical-emerald uppercase tracking-wider">
-                            <span class="relative flex h-2.5 w-2.5">
-                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            <!-- Golden Hour Alert & Next Countdown Card -->
+            <section id="goldenAlertBanner" class="bg-gradient-to-br from-tactical-panel via-[#241c11] to-tactical-panel border-2 border-tactical-gold/60 rounded-2xl p-4 glow-gold transition-all duration-300 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="goldenBannerStatusBadge" class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-tactical-gold text-black">
+                                ⭐ ช่วงเวลาทองถัดไป
                             </span>
-                            กำลังดำเนินอยู่ (Active Now)
-                        </span>
-                        <span id="activeTimeRange" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-black/40 text-white border border-tactical-border">
-                            --:-- - --:--
-                        </span>
+                            <span id="nextGoldenExactTime" class="font-mono text-xs text-tactical-goldLight bg-black/40 px-2 py-0.5 rounded border border-tactical-gold/30">
+                                --:-- น.
+                            </span>
+                        </div>
+                        <h2 id="goldenBannerTitle" class="text-base sm:text-lg font-bold text-white leading-snug pt-0.5">
+                            กำลังคำนวณช่วงเวลาทอง...
+                        </h2>
                     </div>
 
-                    <div class="my-2">
-                        <div id="activeTaskName" class="text-lg sm:text-xl font-bold text-white leading-snug">
-                            กำลังคำนวณภารกิจ...
-                        </div>
-                        <div id="primeBadgeContainer" class="mt-2 hidden">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                                ⭐ ช่วงเวลาทอง (Double Dip) — แนะนำกดการ์ดคูณแต้ม CoZ!
-                            </span>
+                    <!-- Countdown Box -->
+                    <div class="bg-black/50 border border-tactical-gold/40 rounded-xl px-3 py-2 text-right shrink-0">
+                        <div id="goldenCountdownLabel" class="text-[10px] text-slate-400">นับถอยหลัง</div>
+                        <div id="goldenCountdownTimer" class="font-mono text-lg sm:text-2xl font-bold text-tactical-goldLight leading-tight">
+                            --:--:--
                         </div>
                     </div>
                 </div>
 
-                <!-- Countdown Bar -->
-                <div class="mt-3 pt-3 border-t border-tactical-border/70">
-                    <div class="flex items-center justify-between text-xs mb-1.5">
-                        <span class="text-slate-400">เหลือเวลาในรอบชั่วโมงนี้:</span>
-                        <span id="hourCountdown" class="font-mono text-base font-bold text-tactical-emerald">--:--</span>
+                <p id="goldenBannerAdvice" class="text-xs text-amber-200/90 bg-black/30 rounded-lg px-3 py-2 border border-tactical-gold/20">
+                    เตรียมการ์ดคูณแต้ม CoZ (50% / 100%) และทรัพยากรให้พร้อม
+                </p>
+
+                <!-- Quick Alert Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex items-center gap-2">
+                        <button id="toggleAlertBtn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-tactical-card border-tactical-border text-slate-300">
+                            <span id="alertStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <span id="alertToggleText">แจ้งเตือน: ปิดอยู่</span>
+                        </button>
+
+                        <select id="leadTimeSelect" class="bg-tactical-card border border-tactical-border rounded-xl px-2.5 py-2 text-xs font-medium text-white focus:outline-none">
+                            <option value="0">ตรงเวลา (0 นาที)</option>
+                            <option value="5" selected>ล่วงหน้า 5 นาที</option>
+                            <option value="10">ล่วงหน้า 10 นาที</option>
+                            <option value="15">ล่วงหน้า 15 นาที</option>
+                        </select>
                     </div>
-                    <div class="w-full h-2 bg-black/50 rounded-full overflow-hidden">
+
+                    <button id="testAlertBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-tactical-gold/20 hover:bg-tactical-gold/30 text-tactical-goldLight border border-tactical-gold/40 transition cursor-pointer">
+                        🔔 ทดสอบเสียง
+                    </button>
+                </div>
+            </section>
+
+            <!-- Active Now Hourly Challenge (Primary Focus Card) -->
+            <section id="activeNowCard" class="bg-gradient-to-br from-tactical-card to-tactical-panel border-2 border-tactical-emerald/60 rounded-2xl p-4 glow-emerald space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tactical-emerald uppercase tracking-wider">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        ภารกิจชั่วโมงปัจจุบัน
+                    </span>
+                    <span id="activeTimeRange" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-black/50 text-white border border-tactical-border">
+                        --:-- - --:--
+                    </span>
+                </div>
+
+                <div>
+                    <div id="activeTaskName" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                        กำลังคำนวณภารกิจ...
+                    </div>
+                    <div id="primeBadgeContainer" class="mt-2 hidden">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                            ⭐ ช่วงเวลาทอง (Double Dip) — แนะนำกดการ์ดคูณแต้ม CoZ!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hour Progress Bar -->
+                <div class="pt-2 border-t border-tactical-border/70">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="text-slate-400">เหลือเวลาในชั่วโมงนี้:</span>
+                        <span id="hourCountdown" class="font-mono text-sm font-bold text-tactical-emerald">--:--</span>
+                    </div>
+                    <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
                         <div id="hourProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-tactical-gold transition-all duration-500" style="width: 50%"></div>
                     </div>
                 </div>
+            </section>
+
+            <!-- Grid: Today CoZ Theme & Up Next -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Up Next Card -->
+                <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold text-slate-400">ชั่วโมงถัดไป (Up Next)</span>
+                            <span id="nextTimeRange" class="font-mono text-xs text-slate-300 bg-tactical-card px-2 py-0.5 rounded border border-tactical-border">
+                                --:-- - --:--
+                            </span>
+                        </div>
+                        <div id="nextTaskName" class="text-base sm:text-lg font-bold text-white">
+                            ...
+                        </div>
+                        <div id="nextPrimeIndicator" class="mt-2 hidden">
+                            <span class="inline-block text-[11px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded">
+                                ⭐ รอบหน้าเป็นช่วงเวลาทอง!
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-tactical-border/60 text-[11px] text-slate-400">
+                        เตรียมตัวเร่งและทรัพยากรล่วงหน้าก่อนเปลี่ยนรอบ
+                    </div>
+                </div>
+
+                <!-- Today CoZ Card -->
+                <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-medium text-slate-400">ธีมกิจกรรม CoZ วันนี้</span>
+                            <span id="gameDayBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-tactical-card border border-tactical-border text-tactical-goldLight">
+                                วัน...
+                            </span>
+                        </div>
+                        <h3 id="cozThemeTitle" class="text-base sm:text-lg font-bold text-white mb-1">...</h3>
+                        <p id="cozThemeDesc" class="text-xs text-slate-300 leading-relaxed">...</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-tactical-border/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">รอบทองวันนี้:</span>
+                        <span id="cozPrimeTimes" class="font-mono font-semibold text-tactical-goldLight">--:-- / --:-- / --:--</span>
+                    </div>
+                </div>
             </div>
 
-            <!-- Card 3: Up Next Preview (3 cols) -->
-            <div class="lg:col-span-3 bg-tactical-panel border border-tactical-border rounded-xl p-4 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-semibold text-slate-400">ชั่วโมงถัดไป (Up Next)</span>
-                        <span id="nextTimeRange" class="font-mono text-xs text-slate-300 bg-tactical-card px-2 py-0.5 rounded border border-tactical-border">
-                            --:-- - --:--
-                        </span>
-                    </div>
-                    <div id="nextTaskName" class="text-base sm:text-lg font-semibold text-slate-100 mt-1">
-                        ...
-                    </div>
-                    <div id="nextPrimeIndicator" class="mt-2 hidden">
-                        <span class="inline-block text-[11px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
-                            ⭐ รอบหน้าเป็นช่วงเวลาทอง!
-                        </span>
-                    </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-tactical-border/70 text-[11px] text-slate-400 flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-tactical-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    <span>เตรียมตัวเร่งและทรัพยากรล่วงหน้าก่อนเปลี่ยนชั่วโมง</span>
-                </div>
+            <!-- Sunday Free Choice Banner -->
+            <div id="sundayBanner" class="hidden bg-gradient-to-r from-amber-900/40 via-tactical-panel to-amber-900/40 border border-tactical-gold/50 rounded-2xl p-4">
+                <h3 class="text-sm font-bold text-tactical-goldLight mb-1">⭐ วันอาทิตย์: วันอิสระ (Free Choice Day)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">สามารถเลือกธีมกิจกรรม CoZ เองได้ตามทรัพยากรหรือตัวเร่งที่เหลืออยู่ ส่วนภารกิจรายชั่วโมงจะวนตามธีมที่คุณเลือกในเกม</p>
             </div>
 
-        </section>
-
-        <!-- Sunday Free Choice Banner (Shown automatically on Sunday or when Sunday tab selected) -->
-        <div id="sundayBanner" class="hidden bg-gradient-to-r from-amber-900/40 via-tactical-panel to-amber-900/40 border border-tactical-gold/50 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-                <div class="p-2 rounded-lg bg-tactical-gold/20 text-tactical-goldLight shrink-0 mt-0.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
+            <!-- Quick Preview of Today's 8-Hour Loop -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-tactical-border flex items-center justify-between bg-tactical-card/60">
+                    <h3 class="text-sm font-bold text-white">สรุปรอบภารกิจวันนี้ (3 รอบ / วัน)</h3>
+                    <button type="button" onclick="switchTab('schedule')" class="text-xs font-semibold text-tactical-goldLight hover:underline">
+                        ดูตารางทั้งสัปดาห์ ➔
+                    </button>
                 </div>
-                <div>
-                    <h3 class="text-sm sm:text-base font-bold text-tactical-goldLight">วันอาทิตย์: วันอิสระ (Free Choice Day)</h3>
-                    <p class="text-xs sm:text-sm text-slate-300">สามารถเลือกธีมกิจกรรม CoZ เองได้ตามทรัพยากรหรือตัวเร่งที่เหลืออยู่ ส่วนภารกิจรายชั่วโมงจะสุ่มวนตามธีมที่คุณกดเลือกในเกม</p>
+                <div id="todayLoopList" class="divide-y divide-tactical-border/60">
+                    <!-- Populated via JS -->
                 </div>
-            </div>
+            </section>
         </div>
 
-        <!-- Controls & Filters Bar -->
-        <section class="bg-tactical-panel border border-tactical-border rounded-xl p-3 sm:p-4 space-y-3">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <!-- Day Filter Pills -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="dayFilterTabs">
+        <!-- ========================================================= -->
+        <!-- VIEW 2: FULL WEEKLY SCHEDULE (ตารางทั้งหมด)               -->
+        <!-- ========================================================= -->
+        <div id="view-schedule" class="app-view hidden space-y-4">
+            <!-- Filters & Search -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="dayFilterTabs">
                     <button data-day="all" class="day-tab active px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-gold text-black">
-                        ทุกวัน (จันทร์-เสาร์)
+                        ทุกวัน (จ.-ส.)
                     </button>
-                    <button data-day="1" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        จันทร์ (เก็บเกี่ยว)
+                    <button data-day="1" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        จันทร์
                     </button>
-                    <button data-day="2" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        อังคาร (ก่อสร้าง)
+                    <button data-day="2" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        อังคาร
                     </button>
-                    <button data-day="3" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        พุธ (วิจัย)
+                    <button data-day="3" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        พุธ
                     </button>
-                    <button data-day="4" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        พฤหัสฯ (ฮีโร่)
+                    <button data-day="4" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        พฤหัสฯ
                     </button>
-                    <button data-day="5" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        ศุกร์ (ฝึกทหาร)
+                    <button data-day="5" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        ศุกร์
                     </button>
-                    <button data-day="6" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
-                        เสาร์ (Kill Event)
+                    <button data-day="6" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border">
+                        เสาร์
                     </button>
                 </div>
 
-                <!-- Search / Quick Filter -->
-                <div class="flex items-center gap-2">
-                    <div class="relative flex-1 md:w-60">
-                        <input type="text" id="taskSearchInput" placeholder="ค้นหา เช่น ฝึกทหาร, เหรียญปัญญา..." 
-                            class="w-full bg-tactical-bg border border-tactical-border rounded-lg pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tactical-gold">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                        </svg>
-                        <button id="clearSearchBtn" class="hidden absolute right-2 top-1.5 text-slate-400 hover:text-white text-xs">✕</button>
+                <!-- Search Input -->
+                <div class="relative">
+                    <input type="text" id="taskSearchInput" placeholder="ค้นหา เช่น ฝึกทหาร, เหรียญปัญญา, ตัวเร่งใดก็ได้..." 
+                        class="w-full bg-tactical-bg border border-tactical-border rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tactical-gold">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <button id="clearSearchBtn" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs">✕</button>
+                </div>
+
+                <!-- Quick Keyword Chips -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ตัวเร่งใดก็ได้">ใช้ตัวเร่งใดก็ได้</button>
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ก่อสร้าง">ก่อสร้าง</button>
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="วิจัย">วิจัย</button>
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ฝึก">ฝึกทหาร</button>
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ตั๋วฮีโร่">เปิดตั๋วฮีโร่</button>
+                    <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="เหรียญปัญญา">เหรียญปัญญา</button>
+                </div>
+            </section>
+
+            <!-- Full Table -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden shadow-xl">
+                <div class="px-4 py-3 border-b border-tactical-border flex flex-wrap items-center justify-between gap-2 bg-tactical-card/60">
+                    <h2 class="text-sm font-bold text-white">ตารางภารกิจรายชั่วโมง (เวลาไทย GMT+7)</h2>
+                    <div class="flex items-center gap-3 text-[11px]">
+                        <span class="flex items-center gap-1 text-emerald-400">
+                            <span class="w-2 h-2 rounded-sm bg-emerald-500"></span> ตอนนี้
+                        </span>
+                        <span class="flex items-center gap-1 text-amber-300">
+                            <span class="w-2 h-2 rounded-sm bg-amber-400"></span> ⭐ เวลาทอง
+                        </span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Quick Keyword Chips -->
-            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-tactical-border/50">
-                <span class="text-[11px] text-slate-400 mr-1">ตัวกรองด่วน:</span>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ตัวเร่งใดก็ได้">ใช้ตัวเร่งใดก็ได้</button>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ก่อสร้าง">ก่อสร้าง</button>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="วิจัย">วิจัย</button>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ฝึก">ฝึกทหาร</button>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ตั๋วฮีโร่">เปิดตั๋วฮีโร่</button>
-                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="เหรียญปัญญา">เหรียญปัญญา</button>
-            </div>
-        </section>
-
-        <!-- Main Schedule Table -->
-        <section class="bg-tactical-panel border border-tactical-border rounded-xl overflow-hidden shadow-xl">
-            <div class="px-4 py-3 border-b border-tactical-border flex flex-wrap items-center justify-between gap-2 bg-tactical-card/60">
-                <div class="flex items-center gap-2">
-                    <h2 class="text-sm sm:text-base font-bold text-white">ตารางภารกิจรายชั่วโมง (วนลูปทุก 8 ชั่วโมง)</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[740px]" id="scheduleTable">
+                        <thead>
+                            <tr class="bg-black/40 border-b border-tactical-border text-xs uppercase">
+                                <th class="py-2.5 px-3 font-bold text-tactical-goldLight w-40 sticky left-0 bg-[#121721] z-10 border-r border-tactical-border">
+                                    เวลาไทย (3 รอบ)
+                                </th>
+                                <th data-col-day="1" class="py-2.5 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                    จันทร์<div class="text-[10px] font-normal text-emerald-400">เก็บเกี่ยว</div>
+                                </th>
+                                <th data-col-day="2" class="py-2.5 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                    อังคาร<div class="text-[10px] font-normal text-sky-400">ก่อสร้าง</div>
+                                </th>
+                                <th data-col-day="3" class="py-2.5 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                    พุธ<div class="text-[10px] font-normal text-indigo-400">วิจัย</div>
+                                </th>
+                                <th data-col-day="4" class="py-2.5 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                    พฤหัสบดี<div class="text-[10px] font-normal text-amber-400">พัฒนาฮีโร่</div>
+                                </th>
+                                <th data-col-day="5" class="py-2.5 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                    ศุกร์<div class="text-[10px] font-normal text-rose-400">ฝึกทหาร</div>
+                                </th>
+                                <th data-col-day="6" class="py-2.5 px-3 font-bold text-slate-200">
+                                    เสาร์<div class="text-[10px] font-normal text-red-400">Kill Event</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody" class="divide-y divide-tactical-border/60 text-xs">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
                 </div>
-                <div class="flex items-center gap-3 text-[11px]">
-                    <span class="flex items-center gap-1 text-emerald-400">
-                        <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400"></span> ชั่วโมงปัจจุบัน
-                    </span>
-                    <span class="flex items-center gap-1 text-amber-300">
-                        <span class="w-2.5 h-2.5 rounded-sm bg-amber-500/25 border border-amber-400"></span> ⭐ ช่วงเวลาทอง (Double Dip)
-                    </span>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: ALERTS & DAILY CHECKLIST (แจ้งเตือน & เช็กลิสต์)   -->
+        <!-- ========================================================= -->
+        <div id="view-alerts" class="app-view hidden space-y-4">
+            <!-- Detailed Alert Settings -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-white">ตั้งค่าระบบแจ้งเตือนช่วงเวลาทอง</h2>
+                        <p class="text-xs text-slate-400">เลือกวันที่ต้องการรับการแจ้งเตือนและเปิดเสียงเตือน</p>
+                    </div>
+                    <button type="button" onclick="document.getElementById('testAlertBtn').click()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40">
+                        🔔 ทดสอบเสียง
+                    </button>
                 </div>
-            </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse min-w-[780px]" id="scheduleTable">
-                    <thead>
-                        <tr class="bg-black/40 border-b border-tactical-border text-xs uppercase">
-                            <th class="py-3 px-3 font-bold text-tactical-goldLight w-44 sticky left-0 bg-[#12151a] z-10 border-r border-tactical-border">
-                                เวลาไทย (GMT+7)<br>
-                                <span class="text-[10px] font-normal text-slate-400">(3 รอบ / วัน)</span>
-                            </th>
-                            <th data-col-day="1" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
-                                จันทร์<div class="text-[10px] font-normal text-emerald-400">เก็บเกี่ยวทรัพยากร</div>
-                            </th>
-                            <th data-col-day="2" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
-                                อังคาร<div class="text-[10px] font-normal text-sky-400">อัปเกรดก่อสร้าง</div>
-                            </th>
-                            <th data-col-day="3" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
-                                พุธ<div class="text-[10px] font-normal text-indigo-400">วิจัยเทคโนโลยี</div>
-                            </th>
-                            <th data-col-day="4" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
-                                พฤหัสบดี<div class="text-[10px] font-normal text-amber-400">พัฒนาฮีโร่</div>
-                            </th>
-                            <th data-col-day="5" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
-                                ศุกร์<div class="text-[10px] font-normal text-rose-400">ฝึกฝนทหาร</div>
-                            </th>
-                            <th data-col-day="6" class="py-3 px-3 font-bold text-slate-200">
-                                เสาร์<div class="text-[10px] font-normal text-red-400">Kill Event</div>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody id="scheduleTableBody" class="divide-y divide-tactical-border/60 text-xs sm:text-sm">
-                        <!-- Rows populated dynamically via JS -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <div class="space-y-3 pt-2 border-t border-tactical-border/70">
+                    <div class="text-xs font-semibold text-tactical-goldLight">เปิดแจ้งเตือนเฉพาะวัน:</div>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="1" checked> จันทร์
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="2" checked> อังคาร
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="3" checked> พุธ
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="4" checked> พฤหัสฯ
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="5" checked> ศุกร์
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="6" checked> เสาร์
+                        </label>
+                    </div>
 
-        <!-- Bottom Section: Daily Checklist & Pro Tips -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6">
-            <!-- Interactive Checklist -->
-            <div class="bg-tactical-panel border border-tactical-border rounded-xl p-4">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-tactical-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                        </svg>
-                        เช็กลิสต์กันลืมประจำวัน (บันทึกอัตโนมัติ)
-                    </h3>
-                    <button id="resetChecklistBtn" class="text-[11px] text-slate-400 hover:text-tactical-gold underline">รีเซ็ตติ๊กถูก</button>
+                    <div class="space-y-2 pt-2">
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <span class="text-slate-200">เปิดเสียงเตือนสังเคราะห์ (Web Audio Chime)</span>
+                            <input type="checkbox" id="soundEnabledChk" class="w-4 h-4 accent-amber-500" checked>
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-tactical-card border border-tactical-border text-xs cursor-pointer">
+                            <span class="text-amber-300">เตือนกางโล่ป้องกันเช้าวันเสาร์ (08:45 น.)</span>
+                            <input type="checkbox" id="shieldAlertChk" class="w-4 h-4 accent-amber-500" checked>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Daily Checklist -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm sm:text-base font-bold text-white">เช็กลิสต์กันลืมประจำวัน</h3>
+                    <button id="resetChecklistBtn" class="text-xs text-slate-400 hover:text-tactical-gold underline">รีเซ็ตทั้งหมด</button>
                 </div>
                 <div class="space-y-2 text-xs sm:text-sm" id="checklistContainer">
-                    <!-- Checklist items injected via JS -->
+                    <!-- Checklist injected via JS -->
                 </div>
-            </div>
+            </section>
 
-            <!-- Tactical Tips Card -->
-            <div class="bg-tactical-panel border border-tactical-border rounded-xl p-4 space-y-2.5">
-                <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
-                    เทคนิคทำแต้ม CoZ ให้ได้กล่อง 3 ขั้นไวที่สุด
-                </h3>
+            <!-- Pro Tips -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-2">
+                <h3 class="text-sm font-bold text-tactical-goldLight">เทคนิคทำแต้ม CoZ ให้คุ้มที่สุด</h3>
                 <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
-                    <li><strong class="text-tactical-goldLight">กดการ์ดคูณแต้มก่อนรับของ:</strong> เปิดใช้การ์ด 50% หรือ 100% ในช่วงที่เป็น <span class="text-amber-300 font-semibold">⭐ ช่วงเวลาทอง</span> แล้วค่อยกดรับตึก งานวิจัย หรือทหารที่เสร็จไว้ล่วงหน้า</li>
-                    <li><strong class="text-tactical-goldLight">วันพฤหัสฯ (ฮีโร่):</strong> เก็บตั๋วฮีโร่และเหรียญปัญญาไว้เปิดพร้อมกันในรอบชั่วโมงที่ 4 ของลูป (13:00 / 21:00 / 05:00 น.) จะได้แต้มทั้ง 2 ทางในรอบเดียว</li>
-                    <li><strong class="text-red-400">วันเสาร์ (Kill Event):</strong> หากไม่ได้ออกไปรบข้ามรัฐ อย่าลืมกางโล่ป้องกัน (Peace Shield) 8 ชม. หรือ 24 ชม. ก่อนเวลา <strong class="text-white">09:00 น. เช้าวันเสาร์</strong></li>
-                    <li><strong class="text-slate-400">หมายเหตุ:</strong> รอบภารกิจรายชั่วโมงอาจมีการสลับเล็กน้อยในช่วงสัปดาห์พิเศษหรือซีซันใหม่ แนะนำให้เช็กหน้าตารางในเกมควบคู่ไปด้วย</li>
+                    <li><strong>กดการ์ดคูณแต้มก่อนรับของ:</strong> เปิดใช้การ์ด 50% หรือ 100% ในช่วงที่เป็น <span class="text-amber-300 font-semibold">⭐ ช่วงเวลาทอง</span> แล้วค่อยกดรับตึก งานวิจัย หรือทหาร</li>
+                    <li><strong>วันพฤหัสฯ (ฮีโร่):</strong> เก็บตั๋วฮีโร่และเหรียญปัญญาไว้เปิดพร้อมกันในรอบ 13:00 / 21:00 / 05:00 น.</li>
+                    <li><strong>วันเสาร์ (Kill Event):</strong> หากไม่ได้รบข้ามรัฐ ให้กางโล่ป้องกันก่อนเวลา <strong class="text-white">09:00 น. เช้าวันเสาร์</strong></li>
                 </ul>
-            </div>
-        </section>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: INSTALL PWA GUIDE (วิธีเพิ่มลงหน้าจอโทรศัพท์)      -->
+        <!-- ========================================================= -->
+        <div id="view-install" class="app-view hidden space-y-4">
+            <section class="bg-gradient-to-br from-tactical-panel to-[#182234] border border-tactical-gold/50 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center gap-3.5">
+                    <img id="previewAppIconImg" src="" alt="LSS CoZ App Icon" class="w-16 h-16 rounded-2xl border-2 border-tactical-gold shadow-lg bg-tactical-bg">
+                    <div>
+                        <span class="px-2 py-0.5 text-[10px] font-bold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40 rounded">PROGRESSIVE WEB APP</span>
+                        <h2 class="text-lg font-bold text-white mt-0.5">ติดตั้งลงหน้าจอหลักโทรศัพท์</h2>
+                        <p class="text-xs text-slate-300">เปิดใช้งานเต็มหน้าจอ ไม่มีแถบเบราว์เซอร์เกะกะ พร้อมไอคอนแอปบนหน้าจอโฮม</p>
+                    </div>
+                </div>
+
+                <!-- 1-Tap Native Install Button (Shown on Android Chrome when beforeinstallprompt fires) -->
+                <div id="nativeInstallContainer" class="hidden pt-1">
+                    <button id="nativeInstallBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-tactical-gold to-amber-500 text-black font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📲 ติดตั้งแอป LSS CoZ ลงเครื่องทันที</span>
+                    </button>
+                </div>
+
+                <!-- Offline Status Pill -->
+                <div class="flex items-center justify-between bg-black/40 border border-tactical-border rounded-xl px-3.5 py-2.5 text-xs">
+                    <span class="text-slate-300">สถานะฐานข้อมูลออฟไลน์ (Offline Ready):</span>
+                    <span id="offlineStatusText" class="font-bold text-emerald-400">✓ บันทึกข้อมูลในเครื่องพร้อมใช้งาน</span>
+                </div>
+            </section>
+
+            <!-- iOS Safari Instructions -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🍎</span>
+                    <h3 class="text-sm sm:text-base font-bold text-white">วิธีติดตั้งสำหรับ iPhone / iPad (Safari)</h3>
+                </div>
+                <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal pl-5 leading-relaxed">
+                    <li>เปิดหน้าเว็บนี้ด้วยแอป <strong class="text-white">Safari</strong> (หากเปิดผ่านแอปอื่น ให้กดปุ่มเปิดใน Safari ก่อน)</li>
+                    <li>แตะที่ปุ่ม <strong class="text-tactical-goldLight">แชร์ (Share)</strong> รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น <span class="inline-block px-1.5 py-0.5 bg-tactical-card border border-tactical-border rounded text-xs">⬆️</span> บริเวณแถบด้านล่าง</li>
+                    <li>เลื่อนรายการลงมาแล้วเลือกคำสั่ง <strong class="text-tactical-goldLight">"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
+                    <li>กดปุ่ม <strong class="text-white">"เพิ่ม" (Add)</strong> มุมขวาบน ไอคอนแอป <strong class="text-tactical-goldLight">LSS CoZ</strong> จะปรากฏบนหน้าจอโทรศัพท์ทันที</li>
+                </ol>
+            </section>
+
+            <!-- Android Chrome Instructions -->
+            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🤖</span>
+                    <h3 class="text-sm sm:text-base font-bold text-white">วิธีติดตั้งสำหรับ Android (Google Chrome)</h3>
+                </div>
+                <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal pl-5 leading-relaxed">
+                    <li>เปิดหน้าเว็บนี้ด้วยเบราว์เซอร์ <strong class="text-white">Google Chrome</strong></li>
+                    <li>แตะที่เมนู <strong class="text-tactical-goldLight">จุด 3 จุด (⋮)</strong> บริเวณมุมขวาบนของหน้าจอ</li>
+                    <li>เลือกเมนู <strong class="text-tactical-goldLight">"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong class="text-tactical-goldLight">"ติดตั้งแอป" (Install app)</strong></li>
+                    <li>กดยืนยัน <strong class="text-white">"เพิ่ม" / "ติดตั้ง"</strong> เพื่อสร้างไอคอนแอปบนหน้าจอหลัก</li>
+                </ol>
+            </section>
+        </div>
 
     </main>
 
-    <footer class="border-t border-tactical-border bg-tactical-panel/60 py-3 px-4 text-center text-[11px] text-slate-500">
-        Last Shelter: Survival Tactical Event Companion • ปรับเทียบเวลาประเทศไทย (GMT+7)
-    </footer>
+    <!-- Thumb-Friendly Mobile Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-tactical-panel/95 backdrop-blur-lg border-t border-tactical-border z-40 bottom-nav-safe">
+        <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+            <button type="button" data-nav="home" class="nav-btn active flex flex-col items-center justify-center gap-1 text-tactical-goldLight transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-[11px] font-semibold">หน้าหลัก</span>
+            </button>
+
+            <button type="button" data-nav="schedule" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="text-[11px] font-semibold">ตารางทั้งหมด</span>
+            </button>
+
+            <button type="button" data-nav="alerts" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="text-[11px] font-semibold">แจ้งเตือน & ลิสต์</span>
+            </button>
+
+            <button type="button" data-nav="install" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer relative">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+                <span class="text-[11px] font-semibold">ติดตั้งแอป</span>
+                <span id="installNavDot" class="absolute top-2.5 right-1/3 w-2 h-2 rounded-full bg-tactical-gold animate-pulse"></span>
+            </button>
+        </div>
+    </nav>
 
     <script>
         // ==========================================
-        // 1. DATA DEFINITIONS (8-HOUR CYCLE & COZ)
+        // 1. PWA ICON GENERATOR, MANIFEST & OFFLINE SW
+        // ==========================================
+        function generateAppIconDataUrl(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background dark military gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+            bgGrad.addColorStop(0, '#182234');
+            bgGrad.addColorStop(1, '#0b0e14');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            // Subtle radar rings
+            ctx.strokeStyle = 'rgba(212, 163, 89, 0.16)';
+            ctx.lineWidth = size * 0.015;
+            [0.32, 0.44].forEach(r => {
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, size * r, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Tactical Shield Shape
+            const cx = size / 2;
+            const topY = size * 0.16;
+            const botY = size * 0.85;
+            const halfW = size * 0.31;
+
+            const shieldGrad = ctx.createLinearGradient(cx, topY, cx, botY);
+            shieldGrad.addColorStop(0, '#f3c677');
+            shieldGrad.addColorStop(0.5, '#d4a359');
+            shieldGrad.addColorStop(1, '#926728');
+
+            ctx.beginPath();
+            ctx.moveTo(cx, topY);
+            ctx.lineTo(cx + halfW, topY + size * 0.11);
+            ctx.lineTo(cx + halfW * 0.88, size * 0.56);
+            ctx.quadraticCurveTo(cx + halfW * 0.5, size * 0.74, cx, botY);
+            ctx.quadraticCurveTo(cx - halfW * 0.5, size * 0.74, cx - halfW * 0.88, size * 0.56);
+            ctx.lineTo(cx - halfW, topY + size * 0.11);
+            ctx.closePath();
+
+            ctx.fillStyle = '#121721';
+            ctx.fill();
+            ctx.lineWidth = size * 0.032;
+            ctx.strokeStyle = shieldGrad;
+            ctx.stroke();
+
+            // Inner "LSS" & "CoZ" Typography
+            ctx.fillStyle = '#f3c677';
+            ctx.font = `900 ${Math.round(size * 0.21)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('LSS', cx, size * 0.45);
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = `800 ${Math.round(size * 0.12)}px sans-serif`;
+            ctx.fillText('CoZ 09:00', cx, size * 0.63);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        let deferredInstallPrompt = null;
+
+        function initPWA() {
+            try {
+                const icon192 = generateAppIconDataUrl(192);
+                const icon512 = generateAppIconDataUrl(512);
+
+                // Set Apple Touch Icon, Favicon & Preview Image
+                document.getElementById('appleTouchIcon').href = icon192;
+                document.getElementById('faviconIcon').href = icon192;
+                const previewImg = document.getElementById('previewAppIconImg');
+                if (previewImg) previewImg.src = icon192;
+
+                // Create Web App Manifest dynamically via Blob URL
+                const manifest = {
+                    name: "LSS ตารางเวลา CoZ & ยุทโธปกรณ์",
+                    short_name: "LSS CoZ",
+                    description: "ตารางเวลายุทโธปกรณ์และกิจกรรม CoZ เกม Last Shelter: Survival (เวลาไทย GMT+7 รีเซต 09:00 น.)",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#0b0e14",
+                    theme_color: "#0f172a",
+                    icons: [
+                        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
+            } catch (e) {}
+
+            // Detect if already running in Standalone (installed on Home Screen)
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                document.getElementById('pwaModeBadge').classList.remove('hidden');
+                document.getElementById('installQuickBanner').classList.add('hidden');
+                document.getElementById('installNavDot').classList.add('hidden');
+            } else if (localStorage.getItem('lss_install_banner_dismissed') === '1') {
+                document.getElementById('installQuickBanner').classList.add('hidden');
+            }
+
+            // Capture Android Chrome 'beforeinstallprompt' event
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const nativeBox = document.getElementById('nativeInstallContainer');
+                if (nativeBox) nativeBox.classList.remove('hidden');
+            });
+
+            // Graceful inline Service Worker registration for offline caching
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                try {
+                    const swCode = `
+                        const CACHE_NAME = 'lss-coz-pwa-v1';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                            e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./']).catch(() => {})));
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request).then(res => {
+                                    const copy = res.clone();
+                                    caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
+                                    return res;
+                                }).catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
+        // ==========================================
+        // 2. DATA DEFINITIONS (8-HOUR CYCLE & COZ)
         // ==========================================
         const COZ_DAYS = {
             1: {
-                name: "วันจันทร์ (Monday)",
+                name: "วันจันทร์ (Mon)",
                 theme: "เก็บเกี่ยวทรัพยากร (Gathering)",
                 desc: "ส่งรถ (APC) ออกเก็บทรัพยากรล่วงหน้าให้กลับถึงฐานหลังเวลารีเซต 09:00 น.",
-                primeSlots: [0] // Slot index 0 (09:00 / 17:00 / 01:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + อัปเกรดสิ่งก่อสร้าง & ใช้ตัวเร่งก่อสร้าง (Building Speedups)",
+                primeSlots: [0]
             },
             2: {
-                name: "วันอังคาร (Tuesday)",
+                name: "วันอังคาร (Tue)",
                 theme: "อัปเกรดสิ่งก่อสร้าง (Building)",
                 desc: "กดรับสิ่งก่อสร้างที่อัปเสร็จและใช้ตัวเร่งก่อสร้าง (Building Speedups)",
-                primeSlots: [5] // Slot index 5 (14:00 / 22:00 / 06:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + กดรับตึกที่เสร็จ + เร่งก่อสร้าง & ใช้แกนพลังงาน",
+                primeSlots: [5]
             },
             3: {
-                name: "วันพุธ (Wednesday)",
+                name: "วันพุธ (Wed)",
                 theme: "วิจัยเทคโนโลยี (Research)",
                 desc: "กดรับงานวิจัยที่เสร็จและใช้ตัวเร่งวิจัย (Research Speedups)",
-                primeSlots: [1] // Slot index 1 (10:00 / 18:00 / 02:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + กดรับงานวิจัย + ใช้ตัวเร่งวิจัย (Research Speedups)",
+                primeSlots: [1]
             },
             4: {
-                name: "วันพฤหัสบดี (Thursday)",
+                name: "วันพฤหัสบดี (Thu)",
                 theme: "พัฒนาฮีโร่ (Hero Development)",
                 desc: "เปิดตั๋วฮีโร่ อัปสกิลด้วยเหรียญปัญญา (Wisdom Medals) และตีซอมบี้",
-                primeSlots: [4] // Slot index 4 (13:00 / 21:00 / 05:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + เปิดตั๋วฮีโร่ชุดใหญ่ + อัปสกิลด้วยเหรียญปัญญา!",
+                primeSlots: [4]
             },
             5: {
-                name: "วันศุกร์ (Friday)",
+                name: "วันศุกร์ (Fri)",
                 theme: "ฝึกฝนทหาร (Train Units)",
                 desc: "กดรับทหารที่ฝึกเสร็จและใช้ตัวเร่งฝึกทหาร (Training Speedups)",
-                primeSlots: [3, 5] // Slot index 3 & 5 (12:00 / 20:00 / 04:00 & 14:00 / 22:00 / 06:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + กดรับทหารที่ฝึกเสร็จ + ใช้ตัวเร่งฝึกทหาร (Training Speedups)",
+                primeSlots: [3, 5]
             },
             6: {
-                name: "วันเสาร์ (Saturday)",
+                name: "วันเสาร์ (Sat)",
                 theme: "สงครามข้ามรัฐ (Kill Event)",
                 desc: "โจมตีฐาน/ทหารรัฐคู่แข่ง หรือใช้ตัวเร่งทำแต้ม (อย่าลืมกางโล่ก่อน 09:00 น.!)",
-                primeSlots: [0] // Slot index 0 (09:00 / 17:00 / 01:00)
+                goldenAdvice: "กดการ์ดคูณแต้ม CoZ + ใช้ตัวเร่งใดก็ได้ทำแต้ม (หากไม่รบ อย่าลืมเช็กโล่ป้องกัน!)",
+                primeSlots: [0]
             },
             0: {
-                name: "วันอาทิตย์ (Sunday)",
+                name: "วันอาทิตย์ (Sun)",
                 theme: "วันอิสระ (Free Choice)",
                 desc: "เลือกธีมกิจกรรม CoZ เองได้ตามทรัพยากรหรือตัวเร่งที่มีเหลืออยู่",
+                goldenAdvice: "เลือกธีมที่ต้องการในหน้ากิจกรรม CoZ แล้วกดการ์ดคูณแต้มให้ตรงกับรอบชั่วโมง",
                 primeSlots: []
             }
         };
 
-        // 8-hour cycle tasks indexed 0..7 (where 0 = Game Hour 00:00 / 08:00 / 16:00)
-        // Each day key 1..6 maps to Monday..Saturday
         const HOURLY_CYCLE = [
-            {
-                slot: 0,
-                tasks: {
-                    1: "ก่อสร้าง + เร่งก่อสร้าง",
-                    2: "ก่อสร้าง + ชิ้นส่วนรถ",
-                    3: "ใช้ตัวเร่งใดก็ได้",
-                    4: "เปิดตั๋วฮีโร่ + ตีซอมบี้",
-                    5: "ใช้ตัวเร่งใดก็ได้",
-                    6: "ใช้ตัวเร่งใดก็ได้"
-                }
-            },
-            {
-                slot: 1,
-                tasks: {
-                    1: "ก่อสร้าง",
-                    2: "ก่อสร้าง + วิจัย + เร่งฝึก",
-                    3: "วิจัย + เร่งวิจัย",
-                    4: "พัฒนาฮีโร่ทั้งหมด",
-                    5: "เร่งก่อสร้าง / วิจัย / ฝึก",
-                    6: "วิจัย + เร่งวิจัย"
-                }
-            },
-            {
-                slot: 2,
-                tasks: {
-                    1: "เร่งฝึก + ใช้แต้ม VIP",
-                    2: "ก่อสร้าง + ชิ้นส่วนรถ",
-                    3: "เร่งก่อสร้าง / วิจัย / ฝึก",
-                    4: "เหรียญปัญญา + ตีซอมบี้",
-                    5: "ก่อสร้าง + วิจัย + เร่งฝึก",
-                    6: "ก่อสร้าง + เร่งก่อสร้าง"
-                }
-            },
-            {
-                slot: 3,
-                tasks: {
-                    1: "ก่อสร้าง + ฝึก + แต้ม VIP",
-                    2: "ใช้ตัวเร่งใดก็ได้",
-                    3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ",
-                    4: "พัฒนาฮีโร่ทั้งหมด",
-                    5: "ใช้ตัวเร่งฝึกทหาร",
-                    6: "ใช้ตัวเร่งฝึกทหาร"
-                }
-            },
-            {
-                slot: 4,
-                tasks: {
-                    1: "เร่งก่อสร้าง / วิจัย / ฝึก",
-                    2: "ก่อสร้าง + วิจัย",
-                    3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ",
-                    4: "เปิดตั๋วฮีโร่ + เหรียญปัญญา",
-                    5: "ก่อสร้าง + วิจัย + เร่งฝึก",
-                    6: "เร่งก่อสร้าง / วิจัย / ฝึก"
-                }
-            },
-            {
-                slot: 5,
-                tasks: {
-                    1: "ก่อสร้าง + วิจัย + เร่งฝึก",
-                    2: "ก่อสร้าง + เร่งก่อสร้าง + แกนพลังงาน",
-                    3: "เร่งก่อสร้าง / วิจัย / ฝึก",
-                    4: "พัฒนาฮีโร่ทั้งหมด",
-                    5: "ใช้ตัวเร่งฝึกทหาร",
-                    6: "เร่งก่อสร้าง / วิจัย / ฝึก"
-                }
-            },
-            {
-                slot: 6,
-                tasks: {
-                    1: "ก่อสร้าง + วิจัย + ฝึกทหาร",
-                    2: "ก่อสร้าง + วิจัย",
-                    3: "ก่อสร้าง + วิจัย + เร่งฝึก + แกนพลังงาน",
-                    4: "เหรียญปัญญา + ตีซอมบี้",
-                    5: "ก่อสร้าง + ฝึกทหาร",
-                    6: "ก่อสร้าง + ฝึกทหาร"
-                }
-            },
-            {
-                slot: 7,
-                tasks: {
-                    1: "ก่อสร้าง",
-                    2: "ก่อสร้าง + วิจัย + ฝึกทหาร",
-                    3: "ก่อสร้าง + วิจัย",
-                    4: "พัฒนาฮีโร่ทั้งหมด",
-                    5: "ใช้ตัวเร่งใดก็ได้",
-                    6: "วิจัย + ฝึกทหาร"
-                }
-            }
+            { slot: 0, tasks: { 1: "ก่อสร้าง + เร่งก่อสร้าง", 2: "ก่อสร้าง + ชิ้นส่วนรถ", 3: "ใช้ตัวเร่งใดก็ได้", 4: "เปิดตั๋วฮีโร่ + ตีซอมบี้", 5: "ใช้ตัวเร่งใดก็ได้", 6: "ใช้ตัวเร่งใดก็ได้" } },
+            { slot: 1, tasks: { 1: "ก่อสร้าง", 2: "ก่อสร้าง + วิจัย + เร่งฝึก", 3: "วิจัย + เร่งวิจัย", 4: "พัฒนาฮีโร่ทั้งหมด", 5: "เร่งก่อสร้าง / วิจัย / ฝึก", 6: "วิจัย + เร่งวิจัย" } },
+            { slot: 2, tasks: { 1: "เร่งฝึก + ใช้แต้ม VIP", 2: "ก่อสร้าง + ชิ้นส่วนรถ", 3: "เร่งก่อสร้าง / วิจัย / ฝึก", 4: "เหรียญปัญญา + ตีซอมบี้", 5: "ก่อสร้าง + วิจัย + เร่งฝึก", 6: "ก่อสร้าง + เร่งก่อสร้าง" } },
+            { slot: 3, tasks: { 1: "ก่อสร้าง + ฝึก + แต้ม VIP", 2: "ใช้ตัวเร่งใดก็ได้", 3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ", 4: "พัฒนาฮีโร่ทั้งหมด", 5: "ใช้ตัวเร่งฝึกทหาร", 6: "ใช้ตัวเร่งฝึกทหาร" } },
+            { slot: 4, tasks: { 1: "เร่งก่อสร้าง / วิจัย / ฝึก", 2: "ก่อสร้าง + วิจัย", 3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ", 4: "เปิดตั๋วฮีโร่ + เหรียญปัญญา", 5: "ก่อสร้าง + วิจัย + เร่งฝึก", 6: "เร่งก่อสร้าง / วิจัย / ฝึก" } },
+            { slot: 5, tasks: { 1: "ก่อสร้าง + วิจัย + เร่งฝึก", 2: "ก่อสร้าง + เร่งก่อสร้าง + แกนพลังงาน", 3: "เร่งก่อสร้าง / วิจัย / ฝึก", 4: "พัฒนาฮีโร่ทั้งหมด", 5: "ใช้ตัวเร่งฝึกทหาร", 6: "เร่งก่อสร้าง / วิจัย / ฝึก" } },
+            { slot: 6, tasks: { 1: "ก่อสร้าง + วิจัย + ฝึกทหาร", 2: "ก่อสร้าง + วิจัย", 3: "ก่อสร้าง + วิจัย + เร่งฝึก + แกนพลังงาน", 4: "เหรียญปัญญา + ตีซอมบี้", 5: "ก่อสร้าง + ฝึกทหาร", 6: "ก่อสร้าง + ฝึกทหาร" } },
+            { slot: 7, tasks: { 1: "ก่อสร้าง", 2: "ก่อสร้าง + วิจัย + ฝึกทหาร", 3: "ก่อสร้าง + วิจัย", 4: "พัฒนาฮีโร่ทั้งหมด", 5: "ใช้ตัวเร่งใดก็ได้", 6: "วิจัย + ฝึกทหาร" } }
         ];
 
         const CHECKLIST_ITEMS = [
@@ -520,45 +813,151 @@
             { id: "chk_vip", text: "หมุนวงล้อฟรีในร้านค้า VIP และกดรับกล่องของขวัญพันธมิตร" }
         ];
 
+        // Persist schedule cache in localStorage for instant offline reliability
+        try {
+            localStorage.setItem('lss_cached_schedule_v1', JSON.stringify({ COZ_DAYS, HOURLY_CYCLE }));
+        } catch (e) {}
+
         // ==========================================
-        // 2. STATE & TIME CALCULATION HELPERS
+        // 3. STATE, NAVIGATION & ALERT SYSTEM
         // ==========================================
-        let resetHourTH = 9; // Default 09:00 TH = 00:00 Game
+        let resetHourTH = 9;
         let selectedDayFilter = "all";
         let searchKeyword = "";
 
-        // Get current time in Thailand (UTC+7) reliably regardless of user's OS timezone
+        let alertSettings = {
+            enabled: false,
+            leadMinutes: 5,
+            soundEnabled: true,
+            shieldAlertEnabled: true,
+            days: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }
+        };
+        let triggeredAlertKeys = new Set();
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-nav') === tabName;
+                btn.classList.toggle('text-tactical-goldLight', isMatch);
+                btn.classList.toggle('text-slate-400', !isMatch);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openInstallModal() {
+            switchTab('install');
+        }
+
+        function dismissInstallBanner() {
+            document.getElementById('installQuickBanner').classList.add('hidden');
+            try {
+                localStorage.setItem('lss_install_banner_dismissed', '1');
+            } catch (e) {}
+        }
+
+        function loadAlertSettings() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('lss_golden_alert_settings') || 'null');
+                if (saved) {
+                    alertSettings = {
+                        ...alertSettings,
+                        ...saved,
+                        days: { ...alertSettings.days, ...(saved.days || {}) }
+                    };
+                }
+            } catch (e) {}
+        }
+
+        function saveAlertSettings() {
+            try {
+                localStorage.setItem('lss_golden_alert_settings', JSON.stringify(alertSettings));
+            } catch (e) {}
+        }
+
+        function playGoldenChime() {
+            if (!alertSettings.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const notes = [587.33, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + idx * 0.14 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.14);
+                    osc.stop(ctx.currentTime + idx * 0.14 + 0.48);
+                });
+            } catch (e) {}
+        }
+
+        function triggerNotification(title, body, isUrgent = false) {
+            playGoldenChime();
+
+            const container = document.getElementById('inAppToastContainer');
+            if (container) {
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto rounded-xl p-3.5 shadow-2xl border-2 backdrop-blur-md transition-all duration-300 ${
+                    isUrgent 
+                        ? 'bg-[#261c0d]/95 border-tactical-gold text-white glow-gold' 
+                        : 'bg-tactical-panel/95 border-emerald-500/70 text-white'
+                }`;
+                toast.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-lg leading-none mt-0.5">${isUrgent ? '⭐' : '🔔'}</span>
+                            <div>
+                                <div class="text-xs font-bold text-tactical-goldLight">${title}</div>
+                                <div class="text-xs text-slate-200 mt-0.5 leading-relaxed">${body}</div>
+                            </div>
+                        </div>
+                        <button class="text-slate-400 hover:text-white text-xs px-1" onclick="this.closest('div.pointer-events-auto').remove()">✕</button>
+                    </div>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 11000);
+            }
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body: body, tag: 'lss-golden-hour-alert' });
+                } catch (e) {}
+            }
+        }
+
         function getThailandNow() {
             const now = new Date();
             const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
             return new Date(utcMs + (7 * 3600000));
         }
 
-        // Convert Thai Date object to Game Time info based on resetHourTH
         function getGameTimeInfo(thDate) {
             const thHour = thDate.getHours();
             const thMin = thDate.getMinutes();
             const thSec = thDate.getSeconds();
-
-            // Game hour: if thHour == resetHourTH, gameHour = 0
             const gameHour = (thHour - resetHourTH + 24) % 24;
 
-            // If thHour < resetHourTH, in-game calendar day is still yesterday
             const gameDate = new Date(thDate.getTime());
             if (thHour < resetHourTH) {
                 gameDate.setDate(gameDate.getDate() - 1);
             }
-            const gameDayOfWeek = gameDate.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+            const gameDayOfWeek = gameDate.getDay();
             const slotIndex = gameHour % 8;
 
-            return {
-                thHour,
-                thMin,
-                thSec,
-                gameHour,
-                gameDayOfWeek,
-                slotIndex
-            };
+            return { thHour, thMin, thSec, gameHour, gameDayOfWeek, slotIndex };
         }
 
         function pad2(num) {
@@ -577,15 +976,186 @@
             return [formatHourRange(h1), formatHourRange(h2), formatHourRange(h3)];
         }
 
+        function findNextGoldenHour(thNow) {
+            const currentInfo = getGameTimeInfo(thNow);
+            const currentDayInfo = COZ_DAYS[currentInfo.gameDayOfWeek];
+            const isCurrentlyGolden = currentDayInfo.primeSlots.includes(currentInfo.slotIndex);
+
+            const baseHourDate = new Date(thNow.getTime());
+            baseHourDate.setMinutes(0, 0, 0);
+
+            for (let offset = 1; offset <= 48; offset++) {
+                const candidate = new Date(baseHourDate.getTime() + offset * 3600000);
+                const candInfo = getGameTimeInfo(candidate);
+                const candDayInfo = COZ_DAYS[candInfo.gameDayOfWeek];
+                if (candDayInfo.primeSlots.includes(candInfo.slotIndex)) {
+                    return {
+                        isCurrentlyGolden,
+                        currentDayInfo,
+                        currentTask: currentInfo.gameDayOfWeek === 0 ? "ภารกิจตามธีมที่เลือก" : HOURLY_CYCLE[currentInfo.slotIndex].tasks[currentInfo.gameDayOfWeek],
+                        nextStart: candidate,
+                        nextGameDay: candInfo.gameDayOfWeek,
+                        nextDayInfo: candDayInfo,
+                        nextTask: HOURLY_CYCLE[candInfo.slotIndex].tasks[candInfo.gameDayOfWeek]
+                    };
+                }
+            }
+            return null;
+        }
+
+        function updateGoldenHourSystem(thNow) {
+            const goldenData = findNextGoldenHour(thNow);
+            if (!goldenData) return;
+
+            const banner = document.getElementById('goldenAlertBanner');
+            const statusBadge = document.getElementById('goldenBannerStatusBadge');
+            const exactTimeEl = document.getElementById('nextGoldenExactTime');
+            const titleEl = document.getElementById('goldenBannerTitle');
+            const adviceEl = document.getElementById('goldenBannerAdvice');
+            const cdLabelEl = document.getElementById('goldenCountdownLabel');
+            const cdTimerEl = document.getElementById('goldenCountdownTimer');
+
+            const nextHourStr = `${pad2(goldenData.nextStart.getHours())}:00 น.`;
+            const dayShortNames = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสฯ", "ศุกร์", "เสาร์"];
+            const nextDayLabel = dayShortNames[goldenData.nextGameDay];
+
+            const diffMs = Math.max(0, goldenData.nextStart.getTime() - thNow.getTime());
+            const totalSec = Math.floor(diffMs / 1000);
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+
+            if (goldenData.isCurrentlyGolden) {
+                banner.classList.add('border-amber-400', 'ring-2', 'ring-amber-400/40');
+                statusBadge.textContent = "🔥 กำลังอยู่ในช่วงเวลาทอง!";
+                statusBadge.className = "px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-black animate-pulse";
+                exactTimeEl.textContent = `รอบถัดไป: ${nextDayLabel} ${nextHourStr}`;
+                titleEl.textContent = `ภารกิจ: ${goldenData.currentTask}`;
+                adviceEl.textContent = `💡 แนะนำ: ${goldenData.currentDayInfo.goldenAdvice}`;
+
+                const remMin = 59 - thNow.getMinutes();
+                const remSec = 59 - thNow.getSeconds();
+                cdLabelEl.textContent = "เหลือเวลาทอง";
+                cdTimerEl.textContent = `${pad2(remMin)}:${pad2(remSec)}`;
+                cdTimerEl.className = "font-mono text-lg sm:text-2xl font-bold text-amber-300 leading-tight";
+            } else {
+                banner.classList.remove('border-amber-400', 'ring-2', 'ring-amber-400/40');
+                statusBadge.textContent = "⭐ ช่วงเวลาทองถัดไป";
+                statusBadge.className = "px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-tactical-gold text-black";
+                exactTimeEl.textContent = `${nextDayLabel} ${nextHourStr}`;
+                titleEl.textContent = `${goldenData.nextTask} (${goldenData.nextDayInfo.theme})`;
+                adviceEl.textContent = `💡 เตรียมตัว: ${goldenData.nextDayInfo.goldenAdvice}`;
+
+                cdLabelEl.textContent = "นับถอยหลัง";
+                cdTimerEl.textContent = `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+                cdTimerEl.className = "font-mono text-lg sm:text-2xl font-bold text-tactical-goldLight leading-tight";
+            }
+
+            if (!alertSettings.enabled) return;
+
+            const isNextDayEnabled = !!alertSettings.days[goldenData.nextGameDay];
+            const triggerTargetMs = goldenData.nextStart.getTime() - (alertSettings.leadMinutes * 60000);
+            const deltaFromTriggerSec = Math.floor((thNow.getTime() - triggerTargetMs) / 1000);
+
+            if (isNextDayEnabled && deltaFromTriggerSec >= 0 && deltaFromTriggerSec <= 4) {
+                const eventKey = `golden_${goldenData.nextStart.getTime()}_lead_${alertSettings.leadMinutes}`;
+                if (!triggeredAlertKeys.has(eventKey)) {
+                    triggeredAlertKeys.add(eventKey);
+                    const leadText = alertSettings.leadMinutes === 0 
+                        ? `ถึงช่วงเวลาทองแล้ว! (${nextHourStr})` 
+                        : `อีก ${alertSettings.leadMinutes} นาที จะถึงช่วงเวลาทอง (${nextHourStr})`;
+                    triggerNotification(
+                        `⭐ ${leadText} — วัน${nextDayLabel}`,
+                        `ภารกิจ: ${goldenData.nextTask} | ${goldenData.nextDayInfo.goldenAdvice}`,
+                        true
+                    );
+                }
+            }
+
+            if (alertSettings.shieldAlertEnabled && thNow.getDay() === 6) {
+                const shieldWarnHour = (resetHourTH - 1 + 24) % 24;
+                if (thNow.getHours() === shieldWarnHour && thNow.getMinutes() === 45 && thNow.getSeconds() <= 4) {
+                    const shieldKey = `shield_${thNow.toDateString()}`;
+                    if (!triggeredAlertKeys.has(shieldKey)) {
+                        triggeredAlertKeys.add(shieldKey);
+                        triggerNotification(
+                            "🛡️ เตือนกางโล่ป้องกัน (Kill Event วันเสาร์)",
+                            `อีก 15 นาทีจะถึงเวลา ${pad2(resetHourTH)}:00 น. เริ่มสงครามข้ามรัฐ อย่าลืมเช็กโล่ป้องกันฐาน!`,
+                            true
+                        );
+                    }
+                }
+            }
+        }
+
+        function syncAlertUI() {
+            const toggleBtn = document.getElementById('toggleAlertBtn');
+            const statusDot = document.getElementById('alertStatusDot');
+            const toggleText = document.getElementById('alertToggleText');
+            const leadSelect = document.getElementById('leadTimeSelect');
+            const soundChk = document.getElementById('soundEnabledChk');
+            const shieldChk = document.getElementById('shieldAlertChk');
+
+            if (alertSettings.enabled) {
+                toggleBtn.className = "flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-emerald-950/60 border-emerald-400 text-emerald-300";
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping";
+                toggleText.textContent = "แจ้งเตือน: เปิดอยู่";
+            } else {
+                toggleBtn.className = "flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-tactical-card border-tactical-border text-slate-300";
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+                toggleText.textContent = "แจ้งเตือน: ปิดอยู่";
+            }
+
+            leadSelect.value = String(alertSettings.leadMinutes);
+            soundChk.checked = alertSettings.soundEnabled;
+            shieldChk.checked = alertSettings.shieldAlertEnabled;
+
+            document.querySelectorAll('.alert-day-chk').forEach(chk => {
+                const d = Number(chk.getAttribute('data-alert-day'));
+                chk.checked = !!alertSettings.days[d];
+            });
+        }
+
         // ==========================================
-        // 3. RENDER FUNCTIONS
+        // 4. RENDER FUNCTIONS (HOME LOOP & FULL TABLE)
         // ==========================================
+        function renderTodayLoopList() {
+            const container = document.getElementById('todayLoopList');
+            const thNow = getThailandNow();
+            const info = getGameTimeInfo(thNow);
+            const activeDay = info.gameDayOfWeek === 0 ? 1 : info.gameDayOfWeek;
+            const dayInfo = COZ_DAYS[info.gameDayOfWeek];
+
+            container.innerHTML = '';
+            HOURLY_CYCLE.forEach(row => {
+                const ranges = getThreeThaiRangesForSlot(row.slot);
+                const isCurrent = row.slot === info.slotIndex;
+                const isPrime = dayInfo.primeSlots.includes(row.slot);
+                const taskText = info.gameDayOfWeek === 0 ? "ตามธีมที่เลือก" : row.tasks[activeDay];
+
+                const div = document.createElement('div');
+                div.className = `px-4 py-2.5 flex items-center justify-between gap-3 ${
+                    isCurrent ? 'bg-emerald-950/35 border-l-4 border-l-emerald-400' : (isPrime ? 'bg-amber-500/[0.06]' : '')
+                }`;
+                div.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs sm:text-sm font-semibold ${isCurrent ? 'text-white' : (isPrime ? 'text-amber-200' : 'text-slate-200')}">${taskText}</span>
+                            ${isPrime ? `<span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">⭐ เวลาทอง</span>` : ''}
+                            ${isCurrent ? `<span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500 text-black rounded">ตอนนี้</span>` : ''}
+                        </div>
+                        <div class="font-mono text-[11px] text-slate-400 mt-0.5">${ranges.join('  •  ')}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
         function renderTable() {
             const tbody = document.getElementById('scheduleTableBody');
             const thNow = getThailandNow();
             const { slotIndex: activeSlot, gameDayOfWeek: activeDay } = getGameTimeInfo(thNow);
 
-            // Update column headers visibility if filtered by specific day
             document.querySelectorAll('#scheduleTable thead th[data-col-day]').forEach(th => {
                 const colDay = th.getAttribute('data-col-day');
                 if (selectedDayFilter === 'all' || selectedDayFilter === colDay) {
@@ -594,7 +1164,6 @@
                     th.classList.add('hidden');
                 }
 
-                // Highlight current day column header
                 if (Number(colDay) === activeDay) {
                     th.classList.add('bg-tactical-gold/15', 'text-tactical-goldLight');
                 } else {
@@ -608,12 +1177,11 @@
                 const ranges = getThreeThaiRangesForSlot(row.slot);
                 const isCurrentRow = (row.slot === activeSlot);
 
-                // Check search filter across visible days
                 const daysToShow = selectedDayFilter === 'all' ? [1, 2, 3, 4, 5, 6] : [Number(selectedDayFilter)];
                 if (searchKeyword.trim() !== '') {
                     const kw = searchKeyword.trim().toLowerCase();
                     const matchesAny = daysToShow.some(d => row.tasks[d].toLowerCase().includes(kw));
-                    if (!matchesAny) return; // Skip row if no visible day matches
+                    if (!matchesAny) return;
                 }
 
                 const tr = document.createElement('tr');
@@ -621,23 +1189,21 @@
                     ? 'bg-emerald-950/30 border-l-4 border-l-emerald-400' 
                     : 'hover:bg-white/[0.02] transition-colors';
 
-                // Time column (sticky left)
                 const timeTd = document.createElement('td');
-                timeTd.className = `py-2.5 px-3 font-mono text-xs sticky left-0 z-10 border-r border-tactical-border ${
-                    isCurrentRow ? 'bg-[#11241e] text-emerald-300 font-bold' : 'bg-[#12151a] text-slate-300'
+                timeTd.className = `py-2.5 px-3 font-mono text-[11px] sticky left-0 z-10 border-r border-tactical-border ${
+                    isCurrentRow ? 'bg-[#11241e] text-emerald-300 font-bold' : 'bg-[#121721] text-slate-300'
                 }`;
                 timeTd.innerHTML = `
                     <div class="space-y-0.5">
-                        ${ranges.map((r, idx) => {
+                        ${ranges.map((r) => {
                             const currentHourStart = pad2(getThailandNow().getHours());
                             const isThisExactHour = isCurrentRow && r.startsWith(currentHourStart + ':');
-                            return `<div class="${isThisExactHour ? 'text-emerald-400 font-extrabold underline decoration-emerald-500/60' : ''}">${r}</div>`;
+                            return `<div class="${isThisExactHour ? 'text-emerald-400 font-extrabold underline' : ''}">${r}</div>`;
                         }).join('')}
                     </div>
                 `;
                 tr.appendChild(timeTd);
 
-                // Day columns (Mon 1 .. Sat 6)
                 for (let d = 1; d <= 6; d++) {
                     if (selectedDayFilter !== 'all' && Number(selectedDayFilter) !== d) continue;
 
@@ -667,7 +1233,7 @@
                         <div class="flex flex-col gap-1">
                             <span>${taskText}</span>
                             ${isPrime ? `<span class="inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">⭐ เวลาทอง</span>` : ''}
-                            ${isActiveCell ? `<span class="inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-black">กำลังทำตอนนี้</span>` : ''}
+                            ${isActiveCell ? `<span class="inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-black">ตอนนี้</span>` : ''}
                         </div>
                     `;
                     tr.appendChild(td);
@@ -679,7 +1245,7 @@
             if (tbody.children.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="py-8 text-center text-slate-400 text-sm">
+                        <td colspan="7" class="py-8 text-center text-slate-400 text-xs">
                             ไม่พบภารกิจที่ตรงกับคำค้นหา "<span class="text-white font-semibold">${searchKeyword}</span>"
                         </td>
                     </tr>
@@ -691,11 +1257,9 @@
             const thNow = getThailandNow();
             const info = getGameTimeInfo(thNow);
 
-            // 1. Update Clocks
             document.getElementById('thaiClock').textContent = `${pad2(info.thHour)}:${pad2(info.thMin)}:${pad2(info.thSec)}`;
             document.getElementById('gameClock').textContent = `${pad2(info.gameHour)}:${pad2(info.thMin)}:${pad2(info.thSec)}`;
 
-            // 2. Update CoZ Day Card
             const dayInfo = COZ_DAYS[info.gameDayOfWeek];
             document.getElementById('gameDayBadge').textContent = dayInfo.name;
             document.getElementById('cozThemeTitle').textContent = dayInfo.theme;
@@ -712,19 +1276,13 @@
                 document.getElementById('cozPrimeTimes').textContent = "เลือกได้อิสระทั้งวัน";
             }
 
-            // Show Sunday Banner if game day is Sunday (0)
             const sundayBanner = document.getElementById('sundayBanner');
-            if (info.gameDayOfWeek === 0) {
-                sundayBanner.classList.remove('hidden');
-            } else {
-                sundayBanner.classList.add('hidden');
-            }
+            sundayBanner.classList.toggle('hidden', info.gameDayOfWeek !== 0);
 
-            // 3. Update Active Now Card
             const currentRange = formatHourRange(info.thHour);
             document.getElementById('activeTimeRange').textContent = `${currentRange} น.`;
 
-            const effectiveDay = info.gameDayOfWeek === 0 ? 1 : info.gameDayOfWeek; // Fallback display for Sunday
+            const effectiveDay = info.gameDayOfWeek === 0 ? 1 : info.gameDayOfWeek;
             const currentTask = info.gameDayOfWeek === 0 
                 ? "ภารกิจตามธีมที่เลือก (อิสระ)" 
                 : HOURLY_CYCLE[info.slotIndex].tasks[effectiveDay];
@@ -732,14 +1290,8 @@
             document.getElementById('activeTaskName').textContent = currentTask;
 
             const isPrimeNow = dayInfo.primeSlots.includes(info.slotIndex);
-            const primeBadge = document.getElementById('primeBadgeContainer');
-            if (isPrimeNow) {
-                primeBadge.classList.remove('hidden');
-            } else {
-                primeBadge.classList.add('hidden');
-            }
+            document.getElementById('primeBadgeContainer').classList.toggle('hidden', !isPrimeNow);
 
-            // Countdown to end of hour
             const remMin = 59 - info.thMin;
             const remSec = 59 - info.thSec;
             document.getElementById('hourCountdown').textContent = `${pad2(remMin)}:${pad2(remSec)} นาที`;
@@ -748,10 +1300,8 @@
             const pct = Math.min(100, Math.max(0, (elapsedSeconds / 3600) * 100));
             document.getElementById('hourProgressBar').style.width = `${pct}%`;
 
-            // 4. Update Up Next Card
             const nextThHour = (info.thHour + 1) % 24;
             const nextSlotIndex = (info.slotIndex + 1) % 8;
-            // Check if next hour crosses resetHourTH (new game day)
             const nextGameDay = (nextThHour === resetHourTH) ? (info.gameDayOfWeek + 1) % 7 : info.gameDayOfWeek;
             const nextDayInfo = COZ_DAYS[nextGameDay];
 
@@ -760,34 +1310,26 @@
                 ? "วันอาทิตย์ (เลือกธีมอิสระ)" 
                 : HOURLY_CYCLE[nextSlotIndex].tasks[nextGameDay];
 
-            const nextPrimeInd = document.getElementById('nextPrimeIndicator');
-            if (nextDayInfo.primeSlots.includes(nextSlotIndex)) {
-                nextPrimeInd.classList.remove('hidden');
-            } else {
-                nextPrimeInd.classList.add('hidden');
-            }
+            document.getElementById('nextPrimeIndicator').classList.toggle('hidden', !nextDayInfo.primeSlots.includes(nextSlotIndex));
+
+            updateGoldenHourSystem(thNow);
         }
 
-        // ==========================================
-        // 4. CHECKLIST (LOCALSTORAGE)
-        // ==========================================
         function renderChecklist() {
             const container = document.getElementById('checklistContainer');
             let savedState = {};
             try {
                 savedState = JSON.parse(localStorage.getItem('lss_coz_checklist') || '{}');
-            } catch (e) {
-                savedState = {};
-            }
+            } catch (e) {}
 
             container.innerHTML = '';
             CHECKLIST_ITEMS.forEach(item => {
                 const isChecked = !!savedState[item.id];
                 const label = document.createElement('label');
-                label.className = `flex items-start gap-2.5 p-2 rounded-lg border cursor-pointer transition select-none ${
+                label.className = `flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition select-none ${
                     isChecked 
                         ? 'bg-emerald-950/25 border-emerald-500/40 text-slate-400 line-through' 
-                        : 'bg-tactical-card/70 border-tactical-border text-slate-200 hover:border-tactical-gold/50'
+                        : 'bg-tactical-card/80 border-tactical-border text-slate-200 hover:border-tactical-gold/50'
                 }`;
                 label.innerHTML = `
                     <input type="checkbox" data-chk-id="${item.id}" ${isChecked ? 'checked' : ''} 
@@ -813,11 +1355,94 @@
         // 5. EVENT LISTENERS & INITIALIZATION
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
+            initPWA();
+            loadAlertSettings();
+            syncAlertUI();
+
+            // Bottom Navigation Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.getAttribute('data-nav'));
+                });
+            });
+
+            // 1-Tap Native Install Button (Android Chrome)
+            const nativeInstallBtn = document.getElementById('nativeInstallBtn');
+            if (nativeInstallBtn) {
+                nativeInstallBtn.addEventListener('click', async () => {
+                    if (!deferredInstallPrompt) return;
+                    deferredInstallPrompt.prompt();
+                    const { outcome } = await deferredInstallPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        document.getElementById('nativeInstallContainer').classList.add('hidden');
+                    }
+                    deferredInstallPrompt = null;
+                });
+            }
+
+            // Master Golden Hour Alert Toggle
+            document.getElementById('toggleAlertBtn').addEventListener('click', async () => {
+                alertSettings.enabled = !alertSettings.enabled;
+                if (alertSettings.enabled && 'Notification' in window && Notification.permission === 'default') {
+                    try { await Notification.requestPermission(); } catch (e) {}
+                }
+                saveAlertSettings();
+                syncAlertUI();
+                if (alertSettings.enabled) {
+                    playGoldenChime();
+                    triggerNotification(
+                        "เปิดระบบแจ้งเตือนช่วงเวลาทองแล้ว",
+                        `ระบบจะเตือนล่วงหน้า ${alertSettings.leadMinutes} นาทีก่อนเข้าสู่ช่วงเวลาทอง`,
+                        false
+                    );
+                }
+            });
+
+            // Lead Time Select
+            document.getElementById('leadTimeSelect').addEventListener('change', (e) => {
+                alertSettings.leadMinutes = Number(e.target.value);
+                saveAlertSettings();
+            });
+
+            // Test Sound & Notification Button
+            document.getElementById('testAlertBtn').addEventListener('click', async () => {
+                if ('Notification' in window && Notification.permission === 'default') {
+                    try { await Notification.requestPermission(); } catch (e) {}
+                }
+                const prevSound = alertSettings.soundEnabled;
+                alertSettings.soundEnabled = true;
+                triggerNotification(
+                    "⭐ ทดสอบแจ้งเตือนช่วงเวลาทอง (Golden Hour)",
+                    "ถึงช่วงเวลาทองแล้ว! กดการ์ดคูณแต้ม CoZ (50% / 100%) และเริ่มทำภารกิจเพื่อรับกล่อง 3 ขั้น",
+                    true
+                );
+                alertSettings.soundEnabled = prevSound;
+            });
+
+            // Per-day checkboxes
+            document.querySelectorAll('.alert-day-chk').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const d = Number(e.target.getAttribute('data-alert-day'));
+                    alertSettings.days[d] = e.target.checked;
+                    saveAlertSettings();
+                });
+            });
+
+            // Sound & Shield alert checkboxes
+            document.getElementById('soundEnabledChk').addEventListener('change', (e) => {
+                alertSettings.soundEnabled = e.target.checked;
+                saveAlertSettings();
+            });
+            document.getElementById('shieldAlertChk').addEventListener('change', (e) => {
+                alertSettings.shieldAlertEnabled = e.target.checked;
+                saveAlertSettings();
+            });
+
             // Reset hour selector
-            const resetSelect = document.getElementById('resetHourSelect');
-            resetSelect.addEventListener('change', (e) => {
+            document.getElementById('resetHourSelect').addEventListener('change', (e) => {
                 resetHourTH = Number(e.target.value);
                 updateLiveDashboard();
+                renderTodayLoopList();
                 renderTable();
             });
 
@@ -872,14 +1497,13 @@
 
             // Reset checklist button
             document.getElementById('resetChecklistBtn').addEventListener('click', () => {
-                try {
-                    localStorage.removeItem('lss_coz_checklist');
-                } catch (e) {}
+                try { localStorage.removeItem('lss_coz_checklist'); } catch (e) {}
                 renderChecklist();
             });
 
-            // Initial render
+            // Initial renders
             updateLiveDashboard();
+            renderTodayLoopList();
             renderTable();
             renderChecklist();
 
@@ -890,7 +1514,8 @@
                 const currentHour = getThailandNow().getHours();
                 if (currentHour !== lastTrackedHour) {
                     lastTrackedHour = currentHour;
-                    renderTable(); // Refresh row highlight when hour changes
+                    renderTodayLoopList();
+                    renderTable();
                 }
             }, 1000);
         });
