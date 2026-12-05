@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Shelter: Survival - ตารางเวลายุทโธปกรณ์ & CoZ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Chakra Petch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        mono: ['Chakra Petch', 'monospace'],
+                    },
+                    colors: {
+                        tactical: {
+                            bg: '#0b0d10',
+                            panel: '#14171c',
+                            card: '#1b1f26',
+                            border: '#2d333d',
+                            gold: '#d4a359',
+                            goldLight: '#f3c677',
+                            amber: '#f59e0b',
+                            emerald: '#10b981',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0d10;
+            color: #e2e8f0;
+            background-image: radial-gradient(circle at 50% 0%, #1c2029 0%, #0b0d10 70%);
+        }
+        /* Custom scrollbar for table */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14171c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333a45;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a359;
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(212, 163, 89, 0.18);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-tactical-gold selection:text-black">
+
+    <!-- Top Tactical Header -->
+    <header class="border-b border-tactical-border bg-tactical-panel/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-tactical-gold to-amber-700 flex items-center justify-center text-black font-bold shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M12 8v4"/><path d="M12 16h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white leading-tight">LAST SHELTER: SURVIVAL</h1>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40 rounded">CoZ & ARMS RACE</span>
+                    </div>
+                    <p class="text-xs text-slate-400">ตารางเวลายุทโธปกรณ์ & ภารกิจรายชั่วโมง (เวลาไทย GMT+7)</p>
+                </div>
+            </div>
+
+            <!-- Live Clocks & Reset Selector -->
+            <div class="flex items-center gap-2 sm:gap-4 ml-auto">
+                <!-- Reset Time Selector -->
+                <div class="flex items-center gap-1.5 bg-tactical-bg border border-tactical-border rounded-lg px-2.5 py-1.5">
+                    <span class="text-[11px] text-slate-400 hidden md:inline">เวลารีเซตเกม:</span>
+                    <select id="resetHourSelect" class="bg-transparent text-xs font-semibold text-tactical-goldLight focus:outline-none cursor-pointer">
+                        <option value="9" selected class="bg-tactical-panel text-white">09:00 น. (ค่าเริ่มต้น)</option>
+                        <option value="7" class="bg-tactical-panel text-white">07:00 น. (UTC-2)</option>
+                    </select>
+                </div>
+
+                <!-- Clocks -->
+                <div class="flex items-center gap-3 bg-tactical-card border border-tactical-border rounded-lg px-3 py-1.5">
+                    <div class="text-right">
+                        <div class="text-[10px] text-slate-400 uppercase tracking-wider">เวลาไทย (TH)</div>
+                        <div id="thaiClock" class="font-mono text-sm sm:text-base font-bold text-white leading-none">--:--:--</div>
+                    </div>
+                    <div class="h-6 w-[1px] bg-tactical-border"></div>
+                    <div class="text-right">
+                        <div class="text-[10px] text-tactical-gold uppercase tracking-wider">เวลาในเกม</div>
+                        <div id="gameClock" class="font-mono text-sm sm:text-base font-bold text-tactical-goldLight leading-none">--:--:--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-6">
+
+        <!-- Top Live Status Cards (3 Columns on Desktop) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            
+            <!-- Card 1: Current Day CoZ Theme (4 cols) -->
+            <div class="lg:col-span-4 bg-tactical-panel border border-tactical-border rounded-xl p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-tactical-gold/5 pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-tactical-gold animate-pulse"></span>
+                            กิจกรรมหลักประจำวัน (CoZ)
+                        </span>
+                        <span id="gameDayBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-tactical-card border border-tactical-border text-tactical-goldLight">
+                            วัน...
+                        </span>
+                    </div>
+                    <h2 id="cozThemeTitle" class="text-xl sm:text-2xl font-bold text-white mb-1">กำลังโหลด...</h2>
+                    <p id="cozThemeDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">...</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-tactical-border/70 flex items-center justify-between text-xs">
+                    <span class="text-slate-400">ช่วงเวลาทองของวันนี้:</span>
+                    <span id="cozPrimeTimes" class="font-mono font-semibold text-tactical-goldLight">--:-- / --:-- / --:--</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Active Now Hourly Challenge (5 cols) -->
+            <div id="activeNowCard" class="lg:col-span-5 bg-gradient-to-br from-tactical-card to-tactical-panel border-2 border-tactical-emerald/60 rounded-xl p-4 flex flex-col justify-between glow-emerald relative">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tactical-emerald uppercase tracking-wider">
+                            <span class="relative flex h-2.5 w-2.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            กำลังดำเนินอยู่ (Active Now)
+                        </span>
+                        <span id="activeTimeRange" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-black/40 text-white border border-tactical-border">
+                            --:-- - --:--
+                        </span>
+                    </div>
+
+                    <div class="my-2">
+                        <div id="activeTaskName" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                            กำลังคำนวณภารกิจ...
+                        </div>
+                        <div id="primeBadgeContainer" class="mt-2 hidden">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                ⭐ ช่วงเวลาทอง (Double Dip) — แนะนำกดการ์ดคูณแต้ม CoZ!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Bar -->
+                <div class="mt-3 pt-3 border-t border-tactical-border/70">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="text-slate-400">เหลือเวลาในรอบชั่วโมงนี้:</span>
+                        <span id="hourCountdown" class="font-mono text-base font-bold text-tactical-emerald">--:--</span>
+                    </div>
+                    <div class="w-full h-2 bg-black/50 rounded-full overflow-hidden">
+                        <div id="hourProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-tactical-gold transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Up Next Preview (3 cols) -->
+            <div class="lg:col-span-3 bg-tactical-panel border border-tactical-border rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold text-slate-400">ชั่วโมงถัดไป (Up Next)</span>
+                        <span id="nextTimeRange" class="font-mono text-xs text-slate-300 bg-tactical-card px-2 py-0.5 rounded border border-tactical-border">
+                            --:-- - --:--
+                        </span>
+                    </div>
+                    <div id="nextTaskName" class="text-base sm:text-lg font-semibold text-slate-100 mt-1">
+                        ...
+                    </div>
+                    <div id="nextPrimeIndicator" class="mt-2 hidden">
+                        <span class="inline-block text-[11px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+                            ⭐ รอบหน้าเป็นช่วงเวลาทอง!
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-tactical-border/70 text-[11px] text-slate-400 flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-tactical-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>เตรียมตัวเร่งและทรัพยากรล่วงหน้าก่อนเปลี่ยนชั่วโมง</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Sunday Free Choice Banner (Shown automatically on Sunday or when Sunday tab selected) -->
+        <div id="sundayBanner" class="hidden bg-gradient-to-r from-amber-900/40 via-tactical-panel to-amber-900/40 border border-tactical-gold/50 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-tactical-gold/20 text-tactical-goldLight shrink-0 mt-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-tactical-goldLight">วันอาทิตย์: วันอิสระ (Free Choice Day)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">สามารถเลือกธีมกิจกรรม CoZ เองได้ตามทรัพยากรหรือตัวเร่งที่เหลืออยู่ ส่วนภารกิจรายชั่วโมงจะสุ่มวนตามธีมที่คุณกดเลือกในเกม</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Filters Bar -->
+        <section class="bg-tactical-panel border border-tactical-border rounded-xl p-3 sm:p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Day Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="dayFilterTabs">
+                    <button data-day="all" class="day-tab active px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-gold text-black">
+                        ทุกวัน (จันทร์-เสาร์)
+                    </button>
+                    <button data-day="1" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        จันทร์ (เก็บเกี่ยว)
+                    </button>
+                    <button data-day="2" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        อังคาร (ก่อสร้าง)
+                    </button>
+                    <button data-day="3" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        พุธ (วิจัย)
+                    </button>
+                    <button data-day="4" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        พฤหัสฯ (ฮีโร่)
+                    </button>
+                    <button data-day="5" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        ศุกร์ (ฝึกทหาร)
+                    </button>
+                    <button data-day="6" class="day-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-card text-slate-300 hover:text-white border border-tactical-border">
+                        เสาร์ (Kill Event)
+                    </button>
+                </div>
+
+                <!-- Search / Quick Filter -->
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 md:w-60">
+                        <input type="text" id="taskSearchInput" placeholder="ค้นหา เช่น ฝึกทหาร, เหรียญปัญญา..." 
+                            class="w-full bg-tactical-bg border border-tactical-border rounded-lg pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tactical-gold">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <button id="clearSearchBtn" class="hidden absolute right-2 top-1.5 text-slate-400 hover:text-white text-xs">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Keyword Chips -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-tactical-border/50">
+                <span class="text-[11px] text-slate-400 mr-1">ตัวกรองด่วน:</span>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ตัวเร่งใดก็ได้">ใช้ตัวเร่งใดก็ได้</button>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ก่อสร้าง">ก่อสร้าง</button>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="วิจัย">วิจัย</button>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ฝึก">ฝึกทหาร</button>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="ตั๋วฮีโร่">เปิดตั๋วฮีโร่</button>
+                <button class="quick-filter text-[11px] px-2 py-0.5 rounded bg-tactical-card hover:bg-tactical-border text-slate-300 border border-tactical-border transition" data-kw="เหรียญปัญญา">เหรียญปัญญา</button>
+            </div>
+        </section>
+
+        <!-- Main Schedule Table -->
+        <section class="bg-tactical-panel border border-tactical-border rounded-xl overflow-hidden shadow-xl">
+            <div class="px-4 py-3 border-b border-tactical-border flex flex-wrap items-center justify-between gap-2 bg-tactical-card/60">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-sm sm:text-base font-bold text-white">ตารางภารกิจรายชั่วโมง (วนลูปทุก 8 ชั่วโมง)</h2>
+                </div>
+                <div class="flex items-center gap-3 text-[11px]">
+                    <span class="flex items-center gap-1 text-emerald-400">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400"></span> ชั่วโมงปัจจุบัน
+                    </span>
+                    <span class="flex items-center gap-1 text-amber-300">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-amber-500/25 border border-amber-400"></span> ⭐ ช่วงเวลาทอง (Double Dip)
+                    </span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[780px]" id="scheduleTable">
+                    <thead>
+                        <tr class="bg-black/40 border-b border-tactical-border text-xs uppercase">
+                            <th class="py-3 px-3 font-bold text-tactical-goldLight w-44 sticky left-0 bg-[#12151a] z-10 border-r border-tactical-border">
+                                เวลาไทย (GMT+7)<br>
+                                <span class="text-[10px] font-normal text-slate-400">(3 รอบ / วัน)</span>
+                            </th>
+                            <th data-col-day="1" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                จันทร์<div class="text-[10px] font-normal text-emerald-400">เก็บเกี่ยวทรัพยากร</div>
+                            </th>
+                            <th data-col-day="2" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                อังคาร<div class="text-[10px] font-normal text-sky-400">อัปเกรดก่อสร้าง</div>
+                            </th>
+                            <th data-col-day="3" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                พุธ<div class="text-[10px] font-normal text-indigo-400">วิจัยเทคโนโลยี</div>
+                            </th>
+                            <th data-col-day="4" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                พฤหัสบดี<div class="text-[10px] font-normal text-amber-400">พัฒนาฮีโร่</div>
+                            </th>
+                            <th data-col-day="5" class="py-3 px-3 font-bold text-slate-200 border-r border-tactical-border/60">
+                                ศุกร์<div class="text-[10px] font-normal text-rose-400">ฝึกฝนทหาร</div>
+                            </th>
+                            <th data-col-day="6" class="py-3 px-3 font-bold text-slate-200">
+                                เสาร์<div class="text-[10px] font-normal text-red-400">Kill Event</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody" class="divide-y divide-tactical-border/60 text-xs sm:text-sm">
+                        <!-- Rows populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Bottom Section: Daily Checklist & Pro Tips -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6">
+            <!-- Interactive Checklist -->
+            <div class="bg-tactical-panel border border-tactical-border rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-tactical-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        เช็กลิสต์กันลืมประจำวัน (บันทึกอัตโนมัติ)
+                    </h3>
+                    <button id="resetChecklistBtn" class="text-[11px] text-slate-400 hover:text-tactical-gold underline">รีเซ็ตติ๊กถูก</button>
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm" id="checklistContainer">
+                    <!-- Checklist items injected via JS -->
+                </div>
+            </div>
+
+            <!-- Tactical Tips Card -->
+            <div class="bg-tactical-panel border border-tactical-border rounded-xl p-4 space-y-2.5">
+                <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    เทคนิคทำแต้ม CoZ ให้ได้กล่อง 3 ขั้นไวที่สุด
+                </h3>
+                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                    <li><strong class="text-tactical-goldLight">กดการ์ดคูณแต้มก่อนรับของ:</strong> เปิดใช้การ์ด 50% หรือ 100% ในช่วงที่เป็น <span class="text-amber-300 font-semibold">⭐ ช่วงเวลาทอง</span> แล้วค่อยกดรับตึก งานวิจัย หรือทหารที่เสร็จไว้ล่วงหน้า</li>
+                    <li><strong class="text-tactical-goldLight">วันพฤหัสฯ (ฮีโร่):</strong> เก็บตั๋วฮีโร่และเหรียญปัญญาไว้เปิดพร้อมกันในรอบชั่วโมงที่ 4 ของลูป (13:00 / 21:00 / 05:00 น.) จะได้แต้มทั้ง 2 ทางในรอบเดียว</li>
+                    <li><strong class="text-red-400">วันเสาร์ (Kill Event):</strong> หากไม่ได้ออกไปรบข้ามรัฐ อย่าลืมกางโล่ป้องกัน (Peace Shield) 8 ชม. หรือ 24 ชม. ก่อนเวลา <strong class="text-white">09:00 น. เช้าวันเสาร์</strong></li>
+                    <li><strong class="text-slate-400">หมายเหตุ:</strong> รอบภารกิจรายชั่วโมงอาจมีการสลับเล็กน้อยในช่วงสัปดาห์พิเศษหรือซีซันใหม่ แนะนำให้เช็กหน้าตารางในเกมควบคู่ไปด้วย</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-tactical-border bg-tactical-panel/60 py-3 px-4 text-center text-[11px] text-slate-500">
+        Last Shelter: Survival Tactical Event Companion • ปรับเทียบเวลาประเทศไทย (GMT+7)
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. DATA DEFINITIONS (8-HOUR CYCLE & COZ)
+        // ==========================================
+        const COZ_DAYS = {
+            1: {
+                name: "วันจันทร์ (Monday)",
+                theme: "เก็บเกี่ยวทรัพยากร (Gathering)",
+                desc: "ส่งรถ (APC) ออกเก็บทรัพยากรล่วงหน้าให้กลับถึงฐานหลังเวลารีเซต 09:00 น.",
+                primeSlots: [0] // Slot index 0 (09:00 / 17:00 / 01:00)
+            },
+            2: {
+                name: "วันอังคาร (Tuesday)",
+                theme: "อัปเกรดสิ่งก่อสร้าง (Building)",
+                desc: "กดรับสิ่งก่อสร้างที่อัปเสร็จและใช้ตัวเร่งก่อสร้าง (Building Speedups)",
+                primeSlots: [5] // Slot index 5 (14:00 / 22:00 / 06:00)
+            },
+            3: {
+                name: "วันพุธ (Wednesday)",
+                theme: "วิจัยเทคโนโลยี (Research)",
+                desc: "กดรับงานวิจัยที่เสร็จและใช้ตัวเร่งวิจัย (Research Speedups)",
+                primeSlots: [1] // Slot index 1 (10:00 / 18:00 / 02:00)
+            },
+            4: {
+                name: "วันพฤหัสบดี (Thursday)",
+                theme: "พัฒนาฮีโร่ (Hero Development)",
+                desc: "เปิดตั๋วฮีโร่ อัปสกิลด้วยเหรียญปัญญา (Wisdom Medals) และตีซอมบี้",
+                primeSlots: [4] // Slot index 4 (13:00 / 21:00 / 05:00)
+            },
+            5: {
+                name: "วันศุกร์ (Friday)",
+                theme: "ฝึกฝนทหาร (Train Units)",
+                desc: "กดรับทหารที่ฝึกเสร็จและใช้ตัวเร่งฝึกทหาร (Training Speedups)",
+                primeSlots: [3, 5] // Slot index 3 & 5 (12:00 / 20:00 / 04:00 & 14:00 / 22:00 / 06:00)
+            },
+            6: {
+                name: "วันเสาร์ (Saturday)",
+                theme: "สงครามข้ามรัฐ (Kill Event)",
+                desc: "โจมตีฐาน/ทหารรัฐคู่แข่ง หรือใช้ตัวเร่งทำแต้ม (อย่าลืมกางโล่ก่อน 09:00 น.!)",
+                primeSlots: [0] // Slot index 0 (09:00 / 17:00 / 01:00)
+            },
+            0: {
+                name: "วันอาทิตย์ (Sunday)",
+                theme: "วันอิสระ (Free Choice)",
+                desc: "เลือกธีมกิจกรรม CoZ เองได้ตามทรัพยากรหรือตัวเร่งที่มีเหลืออยู่",
+                primeSlots: []
+            }
+        };
+
+        // 8-hour cycle tasks indexed 0..7 (where 0 = Game Hour 00:00 / 08:00 / 16:00)
+        // Each day key 1..6 maps to Monday..Saturday
+        const HOURLY_CYCLE = [
+            {
+                slot: 0,
+                tasks: {
+                    1: "ก่อสร้าง + เร่งก่อสร้าง",
+                    2: "ก่อสร้าง + ชิ้นส่วนรถ",
+                    3: "ใช้ตัวเร่งใดก็ได้",
+                    4: "เปิดตั๋วฮีโร่ + ตีซอมบี้",
+                    5: "ใช้ตัวเร่งใดก็ได้",
+                    6: "ใช้ตัวเร่งใดก็ได้"
+                }
+            },
+            {
+                slot: 1,
+                tasks: {
+                    1: "ก่อสร้าง",
+                    2: "ก่อสร้าง + วิจัย + เร่งฝึก",
+                    3: "วิจัย + เร่งวิจัย",
+                    4: "พัฒนาฮีโร่ทั้งหมด",
+                    5: "เร่งก่อสร้าง / วิจัย / ฝึก",
+                    6: "วิจัย + เร่งวิจัย"
+                }
+            },
+            {
+                slot: 2,
+                tasks: {
+                    1: "เร่งฝึก + ใช้แต้ม VIP",
+                    2: "ก่อสร้าง + ชิ้นส่วนรถ",
+                    3: "เร่งก่อสร้าง / วิจัย / ฝึก",
+                    4: "เหรียญปัญญา + ตีซอมบี้",
+                    5: "ก่อสร้าง + วิจัย + เร่งฝึก",
+                    6: "ก่อสร้าง + เร่งก่อสร้าง"
+                }
+            },
+            {
+                slot: 3,
+                tasks: {
+                    1: "ก่อสร้าง + ฝึก + แต้ม VIP",
+                    2: "ใช้ตัวเร่งใดก็ได้",
+                    3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ",
+                    4: "พัฒนาฮีโร่ทั้งหมด",
+                    5: "ใช้ตัวเร่งฝึกทหาร",
+                    6: "ใช้ตัวเร่งฝึกทหาร"
+                }
+            },
+            {
+                slot: 4,
+                tasks: {
+                    1: "เร่งก่อสร้าง / วิจัย / ฝึก",
+                    2: "ก่อสร้าง + วิจัย",
+                    3: "ก่อสร้าง + วิจัย + ชิ้นส่วนรถ",
+                    4: "เปิดตั๋วฮีโร่ + เหรียญปัญญา",
+                    5: "ก่อสร้าง + วิจัย + เร่งฝึก",
+                    6: "เร่งก่อสร้าง / วิจัย / ฝึก"
+                }
+            },
+            {
+                slot: 5,
+                tasks: {
+                    1: "ก่อสร้าง + วิจัย + เร่งฝึก",
+                    2: "ก่อสร้าง + เร่งก่อสร้าง + แกนพลังงาน",
+                    3: "เร่งก่อสร้าง / วิจัย / ฝึก",
+                    4: "พัฒนาฮีโร่ทั้งหมด",
+                    5: "ใช้ตัวเร่งฝึกทหาร",
+                    6: "เร่งก่อสร้าง / วิจัย / ฝึก"
+                }
+            },
+            {
+                slot: 6,
+                tasks: {
+                    1: "ก่อสร้าง + วิจัย + ฝึกทหาร",
+                    2: "ก่อสร้าง + วิจัย",
+                    3: "ก่อสร้าง + วิจัย + เร่งฝึก + แกนพลังงาน",
+                    4: "เหรียญปัญญา + ตีซอมบี้",
+                    5: "ก่อสร้าง + ฝึกทหาร",
+                    6: "ก่อสร้าง + ฝึกทหาร"
+                }
+            },
+            {
+                slot: 7,
+                tasks: {
+                    1: "ก่อสร้าง",
+                    2: "ก่อสร้าง + วิจัย + ฝึกทหาร",
+                    3: "ก่อสร้าง + วิจัย",
+                    4: "พัฒนาฮีโร่ทั้งหมด",
+                    5: "ใช้ตัวเร่งใดก็ได้",
+                    6: "วิจัย + ฝึกทหาร"
+                }
+            }
+        ];
+
+        const CHECKLIST_ITEMS = [
+            { id: "chk_coz_card", text: "เปิดการ์ดคูณแต้ม CoZ (50% / 100%) ก่อนรับของรางวัลชุดใหญ่" },
+            { id: "chk_3box", text: "เก็บกล่องภารกิจรายชั่วโมงครบ 3 ขั้น (ฟ้า / ม่วง / ทอง)" },
+            { id: "chk_shield", text: "กางโล่ป้องกัน (Peace Shield) ก่อน 09:00 น. เช้าวันเสาร์ (Kill Event)" },
+            { id: "chk_gather", text: "ส่งรถ (APC) เก็บทรัพยากรล่วงหน้าคืนวันอาทิตย์ ให้กลับหลัง 09:00 น. วันจันทร์" },
+            { id: "chk_vip", text: "หมุนวงล้อฟรีในร้านค้า VIP และกดรับกล่องของขวัญพันธมิตร" }
+        ];
+
+        // ==========================================
+        // 2. STATE & TIME CALCULATION HELPERS
+        // ==========================================
+        let resetHourTH = 9; // Default 09:00 TH = 00:00 Game
+        let selectedDayFilter = "all";
+        let searchKeyword = "";
+
+        // Get current time in Thailand (UTC+7) reliably regardless of user's OS timezone
+        function getThailandNow() {
+            const now = new Date();
+            const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utcMs + (7 * 3600000));
+        }
+
+        // Convert Thai Date object to Game Time info based on resetHourTH
+        function getGameTimeInfo(thDate) {
+            const thHour = thDate.getHours();
+            const thMin = thDate.getMinutes();
+            const thSec = thDate.getSeconds();
+
+            // Game hour: if thHour == resetHourTH, gameHour = 0
+            const gameHour = (thHour - resetHourTH + 24) % 24;
+
+            // If thHour < resetHourTH, in-game calendar day is still yesterday
+            const gameDate = new Date(thDate.getTime());
+            if (thHour < resetHourTH) {
+                gameDate.setDate(gameDate.getDate() - 1);
+            }
+            const gameDayOfWeek = gameDate.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+            const slotIndex = gameHour % 8;
+
+            return {
+                thHour,
+                thMin,
+                thSec,
+                gameHour,
+                gameDayOfWeek,
+                slotIndex
+            };
+        }
+
+        function pad2(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function formatHourRange(startHour) {
+            const endHour = (startHour + 1) % 24;
+            return `${pad2(startHour)}:00 - ${pad2(endHour)}:00`;
+        }
+
+        function getThreeThaiRangesForSlot(slotIdx) {
+            const h1 = (resetHourTH + slotIdx) % 24;
+            const h2 = (h1 + 8) % 24;
+            const h3 = (h1 + 16) % 24;
+            return [formatHourRange(h1), formatHourRange(h2), formatHourRange(h3)];
+        }
+
+        // ==========================================
+        // 3. RENDER FUNCTIONS
+        // ==========================================
+        function renderTable() {
+            const tbody = document.getElementById('scheduleTableBody');
+            const thNow = getThailandNow();
+            const { slotIndex: activeSlot, gameDayOfWeek: activeDay } = getGameTimeInfo(thNow);
+
+            // Update column headers visibility if filtered by specific day
+            document.querySelectorAll('#scheduleTable thead th[data-col-day]').forEach(th => {
+                const colDay = th.getAttribute('data-col-day');
+                if (selectedDayFilter === 'all' || selectedDayFilter === colDay) {
+                    th.classList.remove('hidden');
+                } else {
+                    th.classList.add('hidden');
+                }
+
+                // Highlight current day column header
+                if (Number(colDay) === activeDay) {
+                    th.classList.add('bg-tactical-gold/15', 'text-tactical-goldLight');
+                } else {
+                    th.classList.remove('bg-tactical-gold/15', 'text-tactical-goldLight');
+                }
+            });
+
+            tbody.innerHTML = '';
+
+            HOURLY_CYCLE.forEach((row) => {
+                const ranges = getThreeThaiRangesForSlot(row.slot);
+                const isCurrentRow = (row.slot === activeSlot);
+
+                // Check search filter across visible days
+                const daysToShow = selectedDayFilter === 'all' ? [1, 2, 3, 4, 5, 6] : [Number(selectedDayFilter)];
+                if (searchKeyword.trim() !== '') {
+                    const kw = searchKeyword.trim().toLowerCase();
+                    const matchesAny = daysToShow.some(d => row.tasks[d].toLowerCase().includes(kw));
+                    if (!matchesAny) return; // Skip row if no visible day matches
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = isCurrentRow 
+                    ? 'bg-emerald-950/30 border-l-4 border-l-emerald-400' 
+                    : 'hover:bg-white/[0.02] transition-colors';
+
+                // Time column (sticky left)
+                const timeTd = document.createElement('td');
+                timeTd.className = `py-2.5 px-3 font-mono text-xs sticky left-0 z-10 border-r border-tactical-border ${
+                    isCurrentRow ? 'bg-[#11241e] text-emerald-300 font-bold' : 'bg-[#12151a] text-slate-300'
+                }`;
+                timeTd.innerHTML = `
+                    <div class="space-y-0.5">
+                        ${ranges.map((r, idx) => {
+                            const currentHourStart = pad2(getThailandNow().getHours());
+                            const isThisExactHour = isCurrentRow && r.startsWith(currentHourStart + ':');
+                            return `<div class="${isThisExactHour ? 'text-emerald-400 font-extrabold underline decoration-emerald-500/60' : ''}">${r}</div>`;
+                        }).join('')}
+                    </div>
+                `;
+                tr.appendChild(timeTd);
+
+                // Day columns (Mon 1 .. Sat 6)
+                for (let d = 1; d <= 6; d++) {
+                    if (selectedDayFilter !== 'all' && Number(selectedDayFilter) !== d) continue;
+
+                    const taskText = row.tasks[d];
+                    const isPrime = COZ_DAYS[d].primeSlots.includes(row.slot);
+                    const isActiveCell = isCurrentRow && (d === activeDay);
+                    const isActiveDayCol = (d === activeDay);
+                    const isSearchMatch = searchKeyword.trim() !== '' && taskText.toLowerCase().includes(searchKeyword.trim().toLowerCase());
+
+                    const td = document.createElement('td');
+                    let cellClasses = 'py-2.5 px-3 border-r border-tactical-border/50 align-middle transition ';
+                    
+                    if (isActiveCell) {
+                        cellClasses += 'bg-emerald-500/20 text-white font-bold ring-1 ring-inset ring-emerald-400/70 ';
+                    } else if (isSearchMatch) {
+                        cellClasses += 'bg-tactical-gold/25 text-white font-semibold ring-1 ring-inset ring-tactical-gold ';
+                    } else if (isPrime) {
+                        cellClasses += 'bg-amber-500/[0.08] text-amber-200 font-medium ';
+                    } else if (isActiveDayCol) {
+                        cellClasses += 'bg-white/[0.02] text-slate-200 ';
+                    } else {
+                        cellClasses += 'text-slate-300 ';
+                    }
+
+                    td.className = cellClasses;
+                    td.innerHTML = `
+                        <div class="flex flex-col gap-1">
+                            <span>${taskText}</span>
+                            ${isPrime ? `<span class="inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">⭐ เวลาทอง</span>` : ''}
+                            ${isActiveCell ? `<span class="inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-black">กำลังทำตอนนี้</span>` : ''}
+                        </div>
+                    `;
+                    tr.appendChild(td);
+                }
+
+                tbody.appendChild(tr);
+            });
+
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-400 text-sm">
+                            ไม่พบภารกิจที่ตรงกับคำค้นหา "<span class="text-white font-semibold">${searchKeyword}</span>"
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function updateLiveDashboard() {
+            const thNow = getThailandNow();
+            const info = getGameTimeInfo(thNow);
+
+            // 1. Update Clocks
+            document.getElementById('thaiClock').textContent = `${pad2(info.thHour)}:${pad2(info.thMin)}:${pad2(info.thSec)}`;
+            document.getElementById('gameClock').textContent = `${pad2(info.gameHour)}:${pad2(info.thMin)}:${pad2(info.thSec)}`;
+
+            // 2. Update CoZ Day Card
+            const dayInfo = COZ_DAYS[info.gameDayOfWeek];
+            document.getElementById('gameDayBadge').textContent = dayInfo.name;
+            document.getElementById('cozThemeTitle').textContent = dayInfo.theme;
+            document.getElementById('cozThemeDesc').textContent = dayInfo.desc;
+
+            if (dayInfo.primeSlots.length > 0) {
+                const primeHoursList = [];
+                dayInfo.primeSlots.forEach(s => {
+                    const h1 = (resetHourTH + s) % 24;
+                    primeHoursList.push(`${pad2(h1)}:00`, `${pad2((h1 + 8) % 24)}:00`, `${pad2((h1 + 16) % 24)}:00`);
+                });
+                document.getElementById('cozPrimeTimes').textContent = primeHoursList.join(' / ');
+            } else {
+                document.getElementById('cozPrimeTimes').textContent = "เลือกได้อิสระทั้งวัน";
+            }
+
+            // Show Sunday Banner if game day is Sunday (0)
+            const sundayBanner = document.getElementById('sundayBanner');
+            if (info.gameDayOfWeek === 0) {
+                sundayBanner.classList.remove('hidden');
+            } else {
+                sundayBanner.classList.add('hidden');
+            }
+
+            // 3. Update Active Now Card
+            const currentRange = formatHourRange(info.thHour);
+            document.getElementById('activeTimeRange').textContent = `${currentRange} น.`;
+
+            const effectiveDay = info.gameDayOfWeek === 0 ? 1 : info.gameDayOfWeek; // Fallback display for Sunday
+            const currentTask = info.gameDayOfWeek === 0 
+                ? "ภารกิจตามธีมที่เลือก (อิสระ)" 
+                : HOURLY_CYCLE[info.slotIndex].tasks[effectiveDay];
+            
+            document.getElementById('activeTaskName').textContent = currentTask;
+
+            const isPrimeNow = dayInfo.primeSlots.includes(info.slotIndex);
+            const primeBadge = document.getElementById('primeBadgeContainer');
+            if (isPrimeNow) {
+                primeBadge.classList.remove('hidden');
+            } else {
+                primeBadge.classList.add('hidden');
+            }
+
+            // Countdown to end of hour
+            const remMin = 59 - info.thMin;
+            const remSec = 59 - info.thSec;
+            document.getElementById('hourCountdown').textContent = `${pad2(remMin)}:${pad2(remSec)} นาที`;
+
+            const elapsedSeconds = (info.thMin * 60) + info.thSec;
+            const pct = Math.min(100, Math.max(0, (elapsedSeconds / 3600) * 100));
+            document.getElementById('hourProgressBar').style.width = `${pct}%`;
+
+            // 4. Update Up Next Card
+            const nextThHour = (info.thHour + 1) % 24;
+            const nextSlotIndex = (info.slotIndex + 1) % 8;
+            // Check if next hour crosses resetHourTH (new game day)
+            const nextGameDay = (nextThHour === resetHourTH) ? (info.gameDayOfWeek + 1) % 7 : info.gameDayOfWeek;
+            const nextDayInfo = COZ_DAYS[nextGameDay];
+
+            document.getElementById('nextTimeRange').textContent = `${formatHourRange(nextThHour)} น.`;
+            document.getElementById('nextTaskName').textContent = nextGameDay === 0 
+                ? "วันอาทิตย์ (เลือกธีมอิสระ)" 
+                : HOURLY_CYCLE[nextSlotIndex].tasks[nextGameDay];
+
+            const nextPrimeInd = document.getElementById('nextPrimeIndicator');
+            if (nextDayInfo.primeSlots.includes(nextSlotIndex)) {
+                nextPrimeInd.classList.remove('hidden');
+            } else {
+                nextPrimeInd.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 4. CHECKLIST (LOCALSTORAGE)
+        // ==========================================
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('lss_coz_checklist') || '{}');
+            } catch (e) {
+                savedState = {};
+            }
+
+            container.innerHTML = '';
+            CHECKLIST_ITEMS.forEach(item => {
+                const isChecked = !!savedState[item.id];
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-2.5 p-2 rounded-lg border cursor-pointer transition select-none ${
+                    isChecked 
+                        ? 'bg-emerald-950/25 border-emerald-500/40 text-slate-400 line-through' 
+                        : 'bg-tactical-card/70 border-tactical-border text-slate-200 hover:border-tactical-gold/50'
+                }`;
+                label.innerHTML = `
+                    <input type="checkbox" data-chk-id="${item.id}" ${isChecked ? 'checked' : ''} 
+                        class="mt-0.5 w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0">
+                    <span>${item.text}</span>
+                `;
+                container.appendChild(label);
+            });
+
+            container.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const id = e.target.getAttribute('data-chk-id');
+                    savedState[id] = e.target.checked;
+                    try {
+                        localStorage.setItem('lss_coz_checklist', JSON.stringify(savedState));
+                    } catch (err) {}
+                    renderChecklist();
+                });
+            });
+        }
+
+        // ==========================================
+        // 5. EVENT LISTENERS & INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reset hour selector
+            const resetSelect = document.getElementById('resetHourSelect');
+            resetSelect.addEventListener('change', (e) => {
+                resetHourTH = Number(e.target.value);
+                updateLiveDashboard();
+                renderTable();
+            });
+
+            // Day filter tabs
+            document.querySelectorAll('.day-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.day-tab').forEach(b => {
+                        b.classList.remove('bg-tactical-gold', 'text-black');
+                        b.classList.add('bg-tactical-card', 'text-slate-300', 'border', 'border-tactical-border');
+                    });
+                    btn.classList.remove('bg-tactical-card', 'text-slate-300', 'border', 'border-tactical-border');
+                    btn.classList.add('bg-tactical-gold', 'text-black');
+
+                    selectedDayFilter = btn.getAttribute('data-day');
+                    renderTable();
+                });
+            });
+
+            // Search input & clear button
+            const searchInput = document.getElementById('taskSearchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            searchInput.addEventListener('input', (e) => {
+                searchKeyword = e.target.value;
+                clearBtn.classList.toggle('hidden', searchKeyword === '');
+                renderTable();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchKeyword = '';
+                searchInput.value = '';
+                clearBtn.classList.add('hidden');
+                renderTable();
+            });
+
+            // Quick filter keyword chips
+            document.querySelectorAll('.quick-filter').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const kw = chip.getAttribute('data-kw');
+                    if (searchKeyword === kw) {
+                        searchKeyword = '';
+                        searchInput.value = '';
+                        clearBtn.classList.add('hidden');
+                    } else {
+                        searchKeyword = kw;
+                        searchInput.value = kw;
+                        clearBtn.classList.remove('hidden');
+                    }
+                    renderTable();
+                });
+            });
+
+            // Reset checklist button
+            document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+                try {
+                    localStorage.removeItem('lss_coz_checklist');
+                } catch (e) {}
+                renderChecklist();
+            });
+
+            // Initial render
+            updateLiveDashboard();
+            renderTable();
+            renderChecklist();
+
+            // Live 1-second tick
+            let lastTrackedHour = getThailandNow().getHours();
+            setInterval(() => {
+                updateLiveDashboard();
+                const currentHour = getThailandNow().getHours();
+                if (currentHour !== lastTrackedHour) {
+                    lastTrackedHour = currentHour;
+                    renderTable(); // Refresh row highlight when hour changes
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
