@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>LSS ตารางเวลา CoZ & ยุทโธปกรณ์</title>
+    <title>LSS ตารางเวลา CoZ & คู่มือการอัปของ</title>
 
     <!-- PWA & Mobile Home Screen Meta Tags -->
-    <meta name="application-name" content="LSS ตารางเวลา CoZ">
+    <meta name="application-name" content="LSS CoZ & Upgrade">
     <meta name="apple-mobile-web-app-title" content="LSS CoZ">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="ตารางเวลายุทโธปกรณ์และกิจกรรม CoZ เกม Last Shelter: Survival (เวลาไทย GMT+7 รีเซต 09:00 น.) พร้อมระบบแจ้งเตือนช่วงเวลาทอง">
+    <meta name="description" content="ตารางเวลายุทโธปกรณ์ กิจกรรม CoZ และคู่มือการอัปเกรดเกม Last Shelter: Survival (เวลาไทย GMT+7 รีเซต 09:00 น.)">
 
-    <!-- Dynamic App Icons & Manifest placeholders (populated via Canvas JS on load) -->
+    <!-- Dynamic App Icons & Manifest placeholders -->
     <link id="appleTouchIcon" rel="apple-touch-icon" href="">
     <link id="faviconIcon" rel="icon" type="image/png" href="">
     <link id="pwaManifestLink" rel="manifest" href="">
@@ -60,10 +60,9 @@
             color: #e2e8f0;
             background-image: radial-gradient(circle at 50% 0%, #192234 0%, #0b0e14 70%);
             padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+            padding-bottom: calc(5rem + env(safe-area-inset-bottom));
             -webkit-tap-highlight-color: transparent;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 5px;
             height: 5px;
@@ -87,13 +86,20 @@
         .bottom-nav-safe {
             padding-bottom: env(safe-area-inset-bottom);
         }
-        /* Smooth tab transitions */
         .app-view {
             animation: fadeIn 0.2s ease-out;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide scrollbars on horizontal pill bars while keeping scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
@@ -112,7 +118,7 @@
                 </div>
                 <div class="truncate">
                     <div class="flex items-center gap-1.5">
-                        <h1 class="text-sm sm:text-base font-bold tracking-wide text-white truncate">LSS ตารางเวลา CoZ</h1>
+                        <h1 class="text-sm sm:text-base font-bold tracking-wide text-white truncate">LSS CoZ & คู่มืออัปของ</h1>
                         <span id="pwaModeBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded">APP</span>
                     </div>
                     <p class="text-[11px] text-slate-400 truncate">Last Shelter: Survival (รีเซต 09:00 น.)</p>
@@ -121,13 +127,11 @@
 
             <!-- Live Clocks & Reset Selector -->
             <div class="flex items-center gap-2 shrink-0">
-                <!-- Reset Hour Mini Selector -->
                 <select id="resetHourSelect" title="เวลารีเซตเซิร์ฟเวอร์" class="bg-tactical-bg border border-tactical-border rounded-lg px-2 py-1.5 text-[11px] font-semibold text-tactical-goldLight focus:outline-none cursor-pointer">
                     <option value="9" selected class="bg-tactical-panel text-white">รีเซต 09:00</option>
                     <option value="7" class="bg-tactical-panel text-white">รีเซต 07:00</option>
                 </select>
 
-                <!-- Clocks -->
                 <div class="flex items-center gap-2 bg-tactical-card border border-tactical-border rounded-lg px-2.5 py-1">
                     <div class="text-right">
                         <div class="text-[9px] text-slate-400 leading-none">ไทย (TH)</div>
@@ -154,7 +158,7 @@
         <!-- ========================================================= -->
         <div id="view-home" class="app-view space-y-4">
 
-            <!-- Install App Quick Promo Banner (Dismissible, hidden if already standalone) -->
+            <!-- Install App Quick Promo Banner -->
             <div id="installQuickBanner" class="bg-gradient-to-r from-tactical-card via-[#1d2738] to-tactical-card border border-tactical-gold/50 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 rounded-lg bg-tactical-gold/20 border border-tactical-gold/40 flex items-center justify-center text-tactical-goldLight shrink-0">
@@ -162,7 +166,7 @@
                     </div>
                     <div class="min-w-0">
                         <div class="text-xs sm:text-sm font-bold text-white truncate">เพิ่มลงหน้าจอโทรศัพท์เป็นแอป</div>
-                        <div class="text-[11px] text-slate-300 truncate">เปิดใช้งานเต็มจอ ดูตารางได้แม้ไม่มีเน็ต</div>
+                        <div class="text-[11px] text-slate-300 truncate">เปิดดูตารางเวลา & คู่มือการอัปของได้ทุกที่</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -225,7 +229,7 @@
                 </div>
             </section>
 
-            <!-- Active Now Hourly Challenge (Primary Focus Card) -->
+            <!-- Active Now Hourly Challenge -->
             <section id="activeNowCard" class="bg-gradient-to-br from-tactical-card to-tactical-panel border-2 border-tactical-emerald/60 rounded-2xl p-4 glow-emerald space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-tactical-emerald uppercase tracking-wider">
@@ -265,7 +269,6 @@
 
             <!-- Grid: Today CoZ Theme & Up Next -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <!-- Up Next Card -->
                 <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
@@ -274,9 +277,7 @@
                                 --:-- - --:--
                             </span>
                         </div>
-                        <div id="nextTaskName" class="text-base sm:text-lg font-bold text-white">
-                            ...
-                        </div>
+                        <div id="nextTaskName" class="text-base sm:text-lg font-bold text-white">...</div>
                         <div id="nextPrimeIndicator" class="mt-2 hidden">
                             <span class="inline-block text-[11px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded">
                                 ⭐ รอบหน้าเป็นช่วงเวลาทอง!
@@ -288,7 +289,6 @@
                     </div>
                 </div>
 
-                <!-- Today CoZ Card -->
                 <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
@@ -307,6 +307,23 @@
                 </div>
             </div>
 
+            <!-- Quick Shortcut to Upgrade Guide -->
+            <div onclick="switchTab('upgrade')" class="bg-gradient-to-r from-[#182232] via-tactical-card to-[#241b11] border border-tactical-gold/40 hover:border-tactical-gold rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer transition">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-tactical-gold/20 border border-tactical-gold/40 flex items-center justify-center text-xl shrink-0">
+                        🛠️
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs sm:text-sm font-bold text-white truncate">คู่มือการอัปของ & แผนผังอัปเกรด</span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-500 text-black rounded">ใหม่</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 truncate">เงื่อนไข Base 15-25, ลำดับวิจัย, สกิลฮีโร่, ชิ้นส่วนรถ APC & เครื่องคำนวณ</p>
+                    </div>
+                </div>
+                <span class="text-tactical-goldLight font-bold text-sm shrink-0">เปิดดู ➔</span>
+            </div>
+
             <!-- Sunday Free Choice Banner -->
             <div id="sundayBanner" class="hidden bg-gradient-to-r from-amber-900/40 via-tactical-panel to-amber-900/40 border border-tactical-gold/50 rounded-2xl p-4">
                 <h3 class="text-sm font-bold text-tactical-goldLight mb-1">⭐ วันอาทิตย์: วันอิสระ (Free Choice Day)</h3>
@@ -321,9 +338,7 @@
                         ดูตารางทั้งสัปดาห์ ➔
                     </button>
                 </div>
-                <div id="todayLoopList" class="divide-y divide-tactical-border/60">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="todayLoopList" class="divide-y divide-tactical-border/60"></div>
             </section>
         </div>
 
@@ -331,9 +346,8 @@
         <!-- VIEW 2: FULL WEEKLY SCHEDULE (ตารางทั้งหมด)               -->
         <!-- ========================================================= -->
         <div id="view-schedule" class="app-view hidden space-y-4">
-            <!-- Filters & Search -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-3.5 space-y-3">
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="dayFilterTabs">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="dayFilterTabs">
                     <button data-day="all" class="day-tab active px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-tactical-gold text-black">
                         ทุกวัน (จ.-ส.)
                     </button>
@@ -357,7 +371,6 @@
                     </button>
                 </div>
 
-                <!-- Search Input -->
                 <div class="relative">
                     <input type="text" id="taskSearchInput" placeholder="ค้นหา เช่น ฝึกทหาร, เหรียญปัญญา, ตัวเร่งใดก็ได้..." 
                         class="w-full bg-tactical-bg border border-tactical-border rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tactical-gold">
@@ -367,7 +380,6 @@
                     <button id="clearSearchBtn" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs">✕</button>
                 </div>
 
-                <!-- Quick Keyword Chips -->
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ตัวเร่งใดก็ได้">ใช้ตัวเร่งใดก็ได้</button>
                     <button class="quick-filter text-[11px] px-2.5 py-1 rounded-lg bg-tactical-card text-slate-300 border border-tactical-border" data-kw="ก่อสร้าง">ก่อสร้าง</button>
@@ -378,7 +390,6 @@
                 </div>
             </section>
 
-            <!-- Full Table -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden shadow-xl">
                 <div class="px-4 py-3 border-b border-tactical-border flex flex-wrap items-center justify-between gap-2 bg-tactical-card/60">
                     <h2 class="text-sm font-bold text-white">ตารางภารกิจรายชั่วโมง (เวลาไทย GMT+7)</h2>
@@ -419,19 +430,584 @@
                                 </th>
                             </tr>
                         </thead>
-                        <tbody id="scheduleTableBody" class="divide-y divide-tactical-border/60 text-xs">
-                            <!-- Populated dynamically -->
-                        </tbody>
+                        <tbody id="scheduleTableBody" class="divide-y divide-tactical-border/60 text-xs"></tbody>
                     </table>
                 </div>
             </section>
         </div>
 
         <!-- ========================================================= -->
-        <!-- VIEW 3: ALERTS & DAILY CHECKLIST (แจ้งเตือน & เช็กลิสต์)   -->
+        <!-- VIEW 3: COMPREHENSIVE UPGRADE GUIDE (คู่มือการอัปของ 5 หมวด) -->
+        <!-- ========================================================= -->
+        <div id="view-upgrade" class="app-view hidden space-y-4">
+            <!-- Header & Search inside Upgrade Guide -->
+            <section class="bg-gradient-to-br from-tactical-panel via-[#1c2331] to-tactical-panel border border-tactical-gold/40 rounded-2xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="px-2 py-0.5 text-[10px] font-bold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40 rounded">TACTICAL UPGRADE MANUAL</span>
+                        <h2 class="text-base sm:text-lg font-bold text-white mt-1">คู่มือการอัปเกรด & วางแผนทรัพยากรฉบับสมบูรณ์</h2>
+                        <p class="text-xs text-slate-300">เจาะลึกเงื่อนไข Base 15-25, ลำดับวิจัย, สกิลฮีโร่, ชิ้นส่วนรถ APC และเครื่องคำนวณหลอมของ</p>
+                    </div>
+                </div>
+
+                <!-- Search within Upgrade Guide -->
+                <div class="relative">
+                    <input type="text" id="upgradeSearchInput" placeholder="ค้นหาในคู่มือ เช่น Base 25, Zone Commemoration, Trailblazer, สกิล 6, หลอมทอง..." 
+                        class="w-full bg-tactical-bg border border-tactical-border rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tactical-gold">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <button id="clearUpgradeSearchBtn" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs">✕</button>
+                </div>
+
+                <!-- Sub-category Navigation Pills (5 Categories) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="upgradeSubTabs">
+                    <button type="button" data-upg-cat="all" class="upg-tab active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-tactical-gold text-black transition cursor-pointer">
+                        ทั้งหมด (5 หมวด)
+                    </button>
+                    <button type="button" data-upg-cat="base" class="upg-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border transition cursor-pointer">
+                        🏛️ 1. ฐาน & สิ่งก่อสร้าง
+                    </button>
+                    <button type="button" data-upg-cat="research" class="upg-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border transition cursor-pointer">
+                        🔬 2. วิจัยเทคโนโลยี
+                    </button>
+                    <button type="button" data-upg-cat="heroes" class="upg-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border transition cursor-pointer">
+                        🎖️ 3. ฮีโร่ & สกิล
+                    </button>
+                    <button type="button" data-upg-cat="parts" class="upg-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border transition cursor-pointer">
+                        ⚙️ 4. ชิ้นส่วนรถ APC
+                    </button>
+                    <button type="button" data-upg-cat="roadmap" class="upg-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-tactical-card text-slate-300 border border-tactical-border transition cursor-pointer">
+                        🧮 5. แผน & คำนวณ
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- CATEGORY 1: BASE & BUILDINGS                          -->
+            <!-- ===================================================== -->
+            <section data-upg-section="base" class="upg-section bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden space-y-4 p-4">
+                <div class="flex items-center justify-between border-b border-tactical-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-base">🏛️</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">1. ฐานบัญชาการ & สิ่งก่อสร้าง (Base & Buildings)</h3>
+                            <p class="text-[11px] text-slate-400">เงื่อนไขปลดล็อก Base 15–25 จุดเปลี่ยนสำคัญ และลำดับสิ่งก่อสร้างหลัก</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 rounded">วันอังคาร (CoZ)</span>
+                </div>
+
+                <!-- Key Milestones Cards (Base 19, 20, 23, 25) -->
+                <div class="space-y-2">
+                    <div class="text-xs font-bold text-tactical-goldLight">จุดเปลี่ยนสำคัญ (Key Base Milestones):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="bg-tactical-card border border-tactical-border rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-sky-400">BASE LEVEL 19</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded">ทหาร T7</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">ปลดล็อกทหารระดับ <strong class="text-white">T7</strong> เมื่ออัปค่ายทหารถึง Lv.19 เริ่มฟาร์มซอมบี้เลเวลสูงและเข้ากิลด์หลักได้สบาย</p>
+                        </div>
+
+                        <div class="bg-tactical-card border border-tactical-gold/40 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-tactical-goldLight">BASE LEVEL 20</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-tactical-gold/20 text-tactical-goldLight rounded">ร้านค้า VIP</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">ปลดล็อกสิ่งก่อสร้าง <strong class="text-white">VIP Shop</strong> (ใช้ VIP Badges 10,000 ชิ้นปลดล็อก) และปลดล็อกระบบแกนพลังงาน/ชิ้นส่วนขั้นสูง</p>
+                        </div>
+
+                        <div class="bg-tactical-card border border-tactical-border rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-emerald-400">BASE LEVEL 22–23</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded">ทหาร T8</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">Base 22 ปลดล็อกทหาร <strong class="text-white">T8</strong> (จุดคุ้มค่าของสายฟรีที่เริ่มสู้ข้ามรัฐได้) ส่วน Base 23 เพิ่มเพดานแต้มและรางวัลกล่อง CoZ</p>
+                        </div>
+
+                        <div class="bg-tactical-card border border-amber-500/50 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-amber-400">BASE LEVEL 25</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500 text-black rounded">ทหาร T9 & End-Game</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">เป้าหมายสูงสุดสายฟรี/สายลุย! ปลดล็อกทหาร <strong class="text-white">T9</strong> (เมื่ออัปค่ายทหาร Lv.25 + วิจัยเต็ม) และเปิดใช้งาน <strong class="text-amber-300">ศูนย์บัญชาการชั้นสูง / Doomsday</strong> เต็มรูปแบบ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Base 15-25 Prerequisite Table -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-tactical-goldLight">ตารางเงื่อนไขสิ่งก่อสร้างที่ต้องอัปก่อนขึ้น Base 15–25:</span>
+                        <span class="text-[11px] text-slate-400">*กำแพงเมือง (City Wall) ต้องอัปตาม Base ทุกเลเวล</span>
+                    </div>
+                    <div class="overflow-x-auto border border-tactical-border rounded-xl">
+                        <table class="w-full text-left border-collapse min-w-[560px] text-xs">
+                            <thead>
+                                <tr class="bg-black/50 border-b border-tactical-border text-tactical-goldLight">
+                                    <th class="py-2 px-3 w-24">เป้าหมาย Base</th>
+                                    <th class="py-2 px-3">สิ่งก่อสร้างบังคับ 1</th>
+                                    <th class="py-2 px-3">สิ่งก่อสร้างบังคับ 2</th>
+                                    <th class="py-2 px-3">สิ่งปลดล็อกสำคัญ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-tactical-border/60 text-slate-200">
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 15</td>
+                                    <td class="py-2 px-3">City Wall Lv.14</td>
+                                    <td class="py-2 px-3">Ration Truck (รถเสบียง) Lv.14</td>
+                                    <td class="py-2 px-3 text-slate-300">ปลดล็อกฐานรอง (Sub-base) & วิจัยขั้นกลาง</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 16</td>
+                                    <td class="py-2 px-3">City Wall Lv.15</td>
+                                    <td class="py-2 px-3">Embassy (สถานทูต) Lv.15</td>
+                                    <td class="py-2 px-3 text-slate-300">เพิ่มจำนวนกำลังเสริมพันธมิตร</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 17</td>
+                                    <td class="py-2 px-3">City Wall Lv.16</td>
+                                    <td class="py-2 px-3">Bank (ธนาคาร) Lv.16</td>
+                                    <td class="py-2 px-3 text-slate-300">เพิ่มเพดานเก็บเงิน (Cash) สำหรับวิจัย</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 18</td>
+                                    <td class="py-2 px-3">City Wall Lv.17</td>
+                                    <td class="py-2 px-3">Institute (ศูนย์วิจัย) Lv.17</td>
+                                    <td class="py-2 px-3 text-slate-300">ปลดล็อกสายวิจัย <strong class="text-amber-300">Zone Commemoration</strong></td>
+                                </tr>
+                                <tr class="bg-sky-950/20">
+                                    <td class="py-2 px-3 font-mono font-bold text-sky-400">Base 19</td>
+                                    <td class="py-2 px-3">City Wall Lv.18</td>
+                                    <td class="py-2 px-3">Refinery (โรงกลั่นน้ำมัน) Lv.18</td>
+                                    <td class="py-2 px-3 text-sky-300 font-medium">ปลดล็อกทหาร T7</td>
+                                </tr>
+                                <tr class="bg-amber-950/20">
+                                    <td class="py-2 px-3 font-mono font-bold text-tactical-goldLight">Base 20</td>
+                                    <td class="py-2 px-3">City Wall Lv.19</td>
+                                    <td class="py-2 px-3">Water Filter (เครื่องกรองน้ำ) Lv.19</td>
+                                    <td class="py-2 px-3 text-tactical-goldLight font-medium">ปลดล็อกร้านค้า VIP Shop</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 21</td>
+                                    <td class="py-2 px-3">City Wall Lv.20</td>
+                                    <td class="py-2 px-3">Vehicle Garage (อู่รถ) Lv.20</td>
+                                    <td class="py-2 px-3 text-slate-300">อัปเกรดขบวนรถ APC หลัก</td>
+                                </tr>
+                                <tr class="bg-emerald-950/20">
+                                    <td class="py-2 px-3 font-mono font-bold text-emerald-400">Base 22</td>
+                                    <td class="py-2 px-3">City Wall Lv.21</td>
+                                    <td class="py-2 px-3">Shooter Camp (ค่ายพลแม่นปืน) Lv.21</td>
+                                    <td class="py-2 px-3 text-emerald-300 font-medium">ปลดล็อกทหาร T8</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 23</td>
+                                    <td class="py-2 px-3">City Wall Lv.22</td>
+                                    <td class="py-2 px-3">Fighter Camp (ค่ายทหารราบ) Lv.22</td>
+                                    <td class="py-2 px-3 text-slate-300">เพิ่มรางวัลกล่อง CoZ ขั้นสูง</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-bold text-white">Base 24</td>
+                                    <td class="py-2 px-3">City Wall Lv.23</td>
+                                    <td class="py-2 px-3">Missile Launch Pad / Radar Lv.23</td>
+                                    <td class="py-2 px-3 text-slate-300">เตรียมความพร้อมก่อนขึ้น Base 25</td>
+                                </tr>
+                                <tr class="bg-amber-500/10">
+                                    <td class="py-2 px-3 font-mono font-bold text-amber-400">Base 25</td>
+                                    <td class="py-2 px-3">City Wall Lv.24</td>
+                                    <td class="py-2 px-3">Institute (ศูนย์วิจัย) Lv.24 + Bank Lv.24</td>
+                                    <td class="py-2 px-3 text-amber-300 font-bold">ปลดล็อกทหาร T9 & ค่ายฝึกสูงสุด</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Building Priority Order -->
+                <div class="bg-tactical-card/80 border border-tactical-border rounded-xl p-3.5 space-y-2">
+                    <div class="text-xs font-bold text-white">ลำดับความสำคัญสิ่งก่อสร้างที่ต้องอัปตาม Base เสมอ:</div>
+                    <ol class="space-y-1.5 text-xs text-slate-300 list-decimal pl-4 leading-relaxed">
+                        <li><strong class="text-tactical-goldLight">Institute (ศูนย์วิจัย):</strong> สำคัญอันดับ 1 เพราะปลดล็อกเพดานวิจัยและเพิ่มความเร็วในการวิจัย</li>
+                        <li><strong class="text-white">ค่ายทหารหลักสายที่เล่น (Shooter / Vehicle / Fighter Camp):</strong> เลือกดัน 1 ค่ายให้ถึง Lv.19 / 22 / 25 ก่อนเพื่อปลดล็อกทหารระดับใหม่ ไม่ควรอัปเฉลี่ยพร้อมกัน 3 ค่าย</li>
+                        <li><strong class="text-white">Bank & คลังทรัพยากร (Storage / Ration Truck):</strong> ป้องกันปัญหาเงินและทรัพยากรเต็มเพดานจนกดอัปตึกใหญ่ไม่ได้</li>
+                        <li><strong class="text-white">War Room / Command Center (หอเกียรติยศ & ศูนย์บัญชาการ APC):</strong> เพิ่มขนาดกองทัพในแต่ละขบวนรถ (Troop Capacity) ให้ตีซอมบี้และผู้เล่นแรงขึ้น</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- CATEGORY 2: RESEARCH PRIORITY                         -->
+            <!-- ===================================================== -->
+            <section data-upg-section="research" class="upg-section bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden space-y-4 p-4">
+                <div class="flex items-center justify-between border-b border-tactical-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-base">🔬</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">2. ลำดับการวิจัยเทคโนโลยี (Research Priority)</h3>
+                            <p class="text-[11px] text-slate-400">แผนผังวิจัยที่คุ้มค่าที่สุดสำหรับสายฟรีและสายลุย + เทคนิคใช้ Courage Medals</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded">วันพุธ (CoZ)</span>
+                </div>
+
+                <!-- Research Step Roadmap -->
+                <div class="space-y-2.5">
+                    <div class="bg-gradient-to-r from-amber-950/40 to-tactical-card border-l-4 border-l-tactical-gold border border-tactical-gold/40 rounded-xl p-3.5 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-tactical-goldLight">อันดับ 1 (สำคัญที่สุด): Zone Commemoration (อนุสรณ์เขตแดน)</span>
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-tactical-gold text-black rounded">ต้องทำให้เต็ม 100%</span>
+                        </div>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            หัวใจหลักของเกม! ยิ่งอัปสายนี้เร็ว ยิ่งทำให้ชีวิตสายฟรีสบายขึ้นแบบก้าวกระโดด:
+                        </p>
+                        <ul class="text-xs text-slate-300 list-disc pl-4 space-y-1">
+                            <li><strong>เพิ่มกล่องรางวัล CoZ จาก 3 กล่อง ➔ 6 กล่อง ➔ 9 กล่อง:</strong> ได้เพชร ตั๋วเปิดฮีโร่ และเหรียญตราเพิ่มหลายเท่าทุกวัน</li>
+                            <li><strong>ตัวคูณแต้ม CoZ ถาวร (Zone Score Bonus):</strong> ช่วยให้ทำแต้มถึงกล่องสุดท้ายได้โดยใช้ตัวเร่งน้อยลง</li>
+                            <li><strong>ปลดล็อก Double Rewards:</strong> มีโอกาสได้รับรางวัล CoZ สองเท่า</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-tactical-card border border-tactical-border rounded-xl p-3.5 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-sky-400">อันดับ 2: Basic Combat & Class Tech (การรบพื้นฐาน & สายอาชีพ)</span>
+                            <span class="text-[10px] text-slate-400">อัปควบคู่ช่วงต้น-กลาง</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            อัป <strong>Rapid Production / Economy</strong> ให้พอเปิดทาง จากนั้นเน้น <strong>Basic Combat</strong> (เพิ่มพลังโจมตี/ป้องกัน/HP ทหาร) และสายอาชีพของตัวเอง (เช่น Raider เน้นปล้นไว, Farmer เน้นความจุรถและป้องกันฐาน)
+                        </p>
+                    </div>
+
+                    <div class="bg-tactical-card border border-tactical-border rounded-xl p-3.5 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400">อันดับ 3: APC Formation & Leadership (รูปแบบขบวนรถ APC 1 / 2 / 3)</span>
+                            <span class="text-[10px] text-slate-400">ปลดล็อกช่องฮีโร่ & จำนวนทหาร</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            อัป <strong>Class APC</strong> (ขบวนรถหลัก) ให้เปิดช่องใส่ฮีโร่ครบ 3 ตัว (หน้า-กลาง-หลัง) และอัปค่า <strong>Leadership</strong> เพื่อเพิ่มจำนวนทหารต่อขบวนให้ตีซอมบี้เลเวลสูงและบอสประจำวันได้
+                        </p>
+                    </div>
+
+                    <div class="bg-tactical-card border border-tactical-border rounded-xl p-3.5 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-purple-400">อันดับ 4: Hero Training / Parts Tech / City Defense</span>
+                            <span class="text-[10px] text-slate-400">ระยะกลาง-ยาว</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            เมื่อ Zone Commemoration เต็มแล้ว ให้ย้ายมาอัป <strong>Hero Training</strong> (เพิ่ม EXP ฮีโร่และลดใช้เหรียญ) และ <strong>Parts Enhancement</strong> เพื่อเพิ่มสเตตัสชุดเกราะรถรบ ส่วน City Defense อัปเป็นลำดับท้ายสุด
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Courage Medals & Golden Hour Tips -->
+                <div class="bg-indigo-950/30 border border-indigo-500/40 rounded-xl p-3.5 space-y-1.5">
+                    <div class="text-xs font-bold text-indigo-300">💡 เทคนิคการใช้ Courage Medals & เวลาทองวันพุธ:</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        1. <strong>เก็บ Courage Medals (เหรียญกล้าหาญ)</strong> จากกล่อง CoZ และกิจกรรม Kill Event ไว้ใช้อัปสาย <strong class="text-white">Zone Commemoration</strong> เป็นอันดับแรก ห้ามเอาไปใช้ฟุ่มเฟือยกับสายอื่นก่อน<br>
+                        2. <strong>ช่วงเวลาทองวันพุธ (10:00 / 18:00 / 02:00 น.):</strong> กดการ์ดคูณแต้ม CoZ ก่อน แล้วค่อยกดรับงานวิจัยใหญ่ที่เสร็จ + กดตัวเร่งวิจัย (Research Speedups) จะได้แต้มคูณทั้งรายชั่วโมงและ CoZ รายวันพร้อมกัน
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- CATEGORY 3: HEROES & SKILLS                           -->
+            <!-- ===================================================== -->
+            <section data-upg-section="heroes" class="upg-section bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden space-y-4 p-4">
+                <div class="flex items-center justify-between border-b border-tactical-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-base">🎖️</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">3. ฮีโร่ & ลำดับการอัปสกิล (Heroes & Skills)</h3>
+                            <p class="text-[11px] text-slate-400">สูตรอัปสกิล 1-6, การใช้ Wisdom Medals & การจัดแถวหน้า-กลาง-หลังตามระยะยิง</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">วันพฤหัสฯ (CoZ)</span>
+                </div>
+
+                <!-- Skill Unlock & Priority Order -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-tactical-card border border-tactical-border rounded-xl p-3.5 space-y-2">
+                        <div class="text-xs font-bold text-tactical-goldLight">ลำดับการปลดล็อกและอัปสกิลฮีโร่สีส้ม (S1-SX):</div>
+                        <ol class="space-y-1.5 text-xs text-slate-300 list-decimal pl-4 leading-relaxed">
+                            <li><strong class="text-white">สกิล 1 (Leader Skill — ปลดล็อกที่ Lv.6):</strong> อัปให้เต็ม 10 ก่อนเสมอ เพราะเพิ่มจำนวนทหารในแถว (Squad Capacity) ยิ่งทหารเยอะยิ่งตีแรง</li>
+                            <li><strong class="text-amber-300">สกิล 6 (Awaken — ต้องใช้ตัวซ้ำ 1 ตัว):</strong> สำคัญมาก! ปลดล็อกที่ Lv.20+ โดยใช้เหรียญฮีโร่ตัวซ้ำ เพิ่มจำนวนทหารในขบวนอีกมหาศาล (ควรปลดสกิล 6 ก่อนอัปสกิล 7-8)</li>
+                            <li><strong class="text-white">สกิล 2, 5, 8 (สกิลต่อสู้หลัก):</strong> สกิล 2 และ 5 เป็นสกิลโจมตี/บัฟหลักของฮีโร่ ส่วนสกิล 8 เป็นสกิลอัลติเมทประจำตัว</li>
+                            <li><strong class="text-slate-400">สกิล 3, 4, 7 (สกิลรอง):</strong> อัปหลังสกิลหลักเต็มแล้ว เพื่อประหยัด Wisdom Medals</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-tactical-card border border-tactical-border rounded-xl p-3.5 space-y-2">
+                        <div class="text-xs font-bold text-emerald-400">การจัดตำแหน่งแถวหน้า-กลาง-หลังตามระยะยิง (Range):</div>
+                        <div class="space-y-2 text-xs text-slate-300">
+                            <div class="p-2 rounded-lg bg-black/40 border border-tactical-border">
+                                <span class="font-bold text-rose-400">แถวหน้า (Front Row — ระยะยิง 1–2):</span>
+                                <p class="mt-0.5 text-[11px]">ใส่ฮีโร่สายแทงก์/ป้องกันสูง (เช่น Militant, Forsaken, Dawn Guardian) คู่กับทหารราบ (Fighter) หรือรถรบ (Vehicle) เพื่อรับดาเมจ</p>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/40 border border-tactical-border">
+                                <span class="font-bold text-amber-300">แถวกลาง (Middle Row — ระยะยิง 2–3):</span>
+                                <p class="mt-0.5 text-[11px]">ใส่ฮีโร่สายสนับสนุน/บัฟ/ลดเกราะศัตรู (เช่น Razor, Destroya, Reaper) ระยะยิง 3 จะยิงถึงแถวหน้าและแถวกลางศัตรู</p>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/40 border border-tactical-border">
+                                <span class="font-bold text-sky-400">แถวหลัง (Back Row — ระยะยิง 4–5):</span>
+                                <p class="mt-0.5 text-[11px]">ใส่ฮีโร่ทำดาเมจสูงสุด (เช่น Shoota Man, Arsenal, Predator) คู่กับพลแม่นปืน (Shooter) <strong>ระวัง:</strong> ถ้าระยะยิงสั้นเกินไป (เช่น ระยะ 2) มาอยู่แถวหลัง จะยิงไม่ถึงศัตรู!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thursday Golden Hour Strategy -->
+                <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3.5 space-y-1">
+                    <div class="text-xs font-bold text-amber-300">⭐ กลยุทธ์วันพฤหัสบดีช่วงเวลาทอง (13:00 / 21:00 / 05:00 น.):</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ดอง <strong>Super Recruitment Tickets (ตั๋วเปิดฮีโร่)</strong> และ <strong>Wisdom Medals (เหรียญปัญญา)</strong> ตลอดทั้งสัปดาห์ เพื่อมากดเปิดและอัปสกิลในรอบ <strong class="text-white">13:00 / 21:00 / 05:00 น.</strong> เพียงรอบเดียว เพราะเป็นชั่วโมงเดียวของสัปดาห์ที่ได้แต้มทั้ง <em>เปิดตั๋วฮีโร่ + ใช้เหรียญปัญญา + CoZ วันพฤหัสฯ</em> พร้อมกัน 3 เด้ง!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- CATEGORY 4: APC PARTS / RIGS                          -->
+            <!-- ===================================================== -->
+            <section data-upg-section="parts" class="upg-section bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden space-y-4 p-4">
+                <div class="flex items-center justify-between border-b border-tactical-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-base">⚙️</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">4. ชิ้นส่วนรถ APC (APC Parts / Rigs)</h3>
+                            <p class="text-[11px] text-slate-400">ระดับเกรดสี สูตรหลอม 4:1 ข้อควรระวังในการคราฟต์ และเซ็ตแนะนำสายฟาร์ม vs สายรบ</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 rounded">โรงงานชิ้นส่วน</span>
+                </div>
+
+                <!-- 6 Color Tiers & 4:1 Fusion Rule -->
+                <div class="space-y-2">
+                    <div class="text-xs font-bold text-tactical-goldLight">ลำดับเกรดสีของชิ้นส่วน & วัตถุดิบ (สูตรหลอม 4 ชิ้น = 1 ชิ้นระดับถัดไป):</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs">
+                        <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-500 text-slate-200">
+                            <div class="font-bold">1. ขาว (Common)</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">วัตถุดิบตั้งต้น</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-emerald-300">
+                            <div class="font-bold">2. เขียว (Uncommon)</div>
+                            <div class="text-[10px] text-emerald-400/80 mt-0.5">4 ขาว = 1 เขียว</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sky-950/60 border border-sky-500/60 text-sky-300">
+                            <div class="font-bold">3. ฟ้า (Rare)</div>
+                            <div class="text-[10px] text-sky-400/80 mt-0.5">4 เขียว = 1 ฟ้า</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/60 text-purple-300">
+                            <div class="font-bold">4. ม่วง (Epic)</div>
+                            <div class="text-[10px] text-purple-400/80 mt-0.5">4 ฟ้า = 1 ม่วง</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-orange-950/60 border border-orange-500/70 text-orange-300">
+                            <div class="font-bold">5. ส้ม (Legendary)</div>
+                            <div class="text-[10px] text-orange-400/80 mt-0.5">4 ม่วง = 1 ส้ม</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-950/70 border-2 border-amber-400 text-amber-300 shadow-md">
+                            <div class="font-bold">6. ทอง (Gold)</div>
+                            <div class="text-[10px] text-amber-200 mt-0.5">4 ส้ม = 1 ทอง (1,024 ขาว)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Critical Crafting Warning -->
+                <div class="bg-red-950/40 border-2 border-red-500/60 rounded-xl p-3.5 space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-red-300">
+                        <span>⚠️ กฎเหล็กในการคราฟต์ชิ้นส่วน (ห้ามสุ่มเด็ดขาด!):</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        ใน <strong>Parts Factory</strong> เมื่อสร้างชิ้นส่วน ต้องใช้ <strong>วัตถุดิบ (Materials) ครบทั้ง 4 ช่องเป็นสีเดียวกัน 100%</strong> เพื่อให้โอกาสติดระดับสีนั้นเป็น <strong class="text-emerald-400">100% เต็ม</strong><br>
+                        <span class="text-red-300">❌ ห้ามใส่วัตถุดิบผสมสี</span> (เช่น ใส่สีส้ม 2 ชิ้น + สีม่วง 2 ชิ้น เพื่อลุ้น 50%) เพราะถ้าคราฟต์พลาดได้สีม่วงแล้วกดแยกส่วน (Disassemble) วัตถุดิบสีส้มที่ใส่ไปจะ <strong class="text-white underline">ดรอปเกรดกลายเป็นสีม่วงทั้งหมด</strong> ทำให้ขาดทุนยับเยิน!
+                    </p>
+                </div>
+
+                <!-- Recommended Sets (Farm vs Combat) -->
+                <div class="space-y-2">
+                    <div class="text-xs font-bold text-tactical-goldLight">เซ็ตชิ้นส่วนรถ APC แนะนำ (โบนัสเซ็ต 4 ชิ้น และครบชุด 6 ชิ้น):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-tactical-card border border-emerald-500/40 rounded-xl p-3.5 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-emerald-400">🚜 สายฟาร์ม: Trailblazer (ผู้บุกเบิก)</span>
+                                <span class="px-2 py-0.5 text-[10px] bg-emerald-500/20 text-emerald-300 rounded">ควรทำเป็นชุดแรก</span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>โบนัส 4 ชิ้น:</strong> เพิ่มความเร็วในการเก็บเกี่ยวทรัพยากร (Gathering Speed) และความเร็วเดินทัพ<br>
+                                <strong>โบนัส 6 ชิ้น:</strong> เพิ่มน้ำหนักบรรทุก (Load Capacity) มหาศาล ทำให้ส่งรถเก็บทรัพยากรเต็มบ่อได้ในรอบเดียว (ทำแค่เกรดสีฟ้าหรือสีม่วงก็ใช้งานได้คุ้มแล้ว)
+                            </p>
+                        </div>
+
+                        <div class="bg-tactical-card border border-amber-500/40 rounded-xl p-3.5 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-amber-300">⚔️ สายรบ: Phantom / Dreadnought / Ranger</span>
+                                <span class="px-2 py-0.5 text-[10px] bg-amber-500/20 text-amber-300 rounded">ทำเกรดส้ม ➔ ทอง</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc pl-4 leading-relaxed">
+                                <li><strong class="text-white">Phantom (สายพลแม่นปืน Shooter):</strong> โบนัส 4/6 ชิ้น เพิ่มพลังโจมตีและคริติคอลพลแม่นปืน เหมาะกับสายทำดาเมจระยะไกล</li>
+                                <li><strong class="text-white">Dreadnought (สายรถรบ Vehicle):</strong> โบนัส 4/6 ชิ้น เพิ่มเกราะป้องกันและ HP รถรบ ทนทานสูง</li>
+                                <li><strong class="text-white">Ranger (สายทหารราบ / สมดุล):</strong> โบนัส 4/6 ชิ้น เพิ่มความเร็วเดินทัพและพลังโจมตีทุกสาย</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- CATEGORY 5: F2P VS SPENDER ROADMAP & CALCULATOR       -->
+            <!-- ===================================================== -->
+            <section data-upg-section="roadmap" class="upg-section bg-tactical-panel border border-tactical-border rounded-2xl overflow-hidden space-y-4 p-4">
+                <div class="flex items-center justify-between border-b border-tactical-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-base">🧮</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">5. แผนการอัปสายฟรี vs สายเติม & เครื่องคำนวณวัตถุดิบ</h3>
+                            <p class="text-[11px] text-slate-400">คำนวณจำนวนวัตถุดิบหลอมชิ้นส่วนรถ (ขาว ➔ ทอง) และตารางสรุปแผนประจำวัน</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded">Interactive Tool</span>
+                </div>
+
+                <!-- Interactive APC Parts Fusion Calculator -->
+                <div class="bg-gradient-to-br from-tactical-card to-[#131b29] border border-tactical-gold/50 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs sm:text-sm font-bold text-tactical-goldLight">⚙️ เครื่องคำนวณหลอมวัตถุดิบชิ้นส่วนรถ APC (สูตร 4:1)</h4>
+                        <button type="button" id="resetCalcBtn" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">ล้างค่า</button>
+                    </div>
+                    <p class="text-[11px] text-slate-300">กรอกจำนวนวัตถุดิบที่มีอยู่ในกระเป๋าแต่ละสี ระบบจะคำนวณให้อัตโนมัติว่าหลอมรวมกันได้ถึงระดับสูงสุดกี่ชิ้น:</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">สีขาว (1x)</label>
+                            <input type="number" min="0" value="0" id="matWhite" class="mat-input w-full bg-tactical-bg border border-slate-500 rounded-lg px-2.5 py-1.5 font-mono text-white focus:outline-none focus:border-tactical-gold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-emerald-400 mb-1">สีเขียว (4x)</label>
+                            <input type="number" min="0" value="0" id="matGreen" class="mat-input w-full bg-tactical-bg border border-emerald-500/60 rounded-lg px-2.5 py-1.5 font-mono text-emerald-300 focus:outline-none focus:border-tactical-gold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-sky-400 mb-1">สีฟ้า (16x)</label>
+                            <input type="number" min="0" value="0" id="matBlue" class="mat-input w-full bg-tactical-bg border border-sky-500/60 rounded-lg px-2.5 py-1.5 font-mono text-sky-300 focus:outline-none focus:border-tactical-gold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-purple-400 mb-1">สีม่วง (64x)</label>
+                            <input type="number" min="0" value="0" id="matPurple" class="mat-input w-full bg-tactical-bg border border-purple-500/60 rounded-lg px-2.5 py-1.5 font-mono text-purple-300 focus:outline-none focus:border-tactical-gold">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-[11px] text-orange-400 mb-1">สีส้ม (256x)</label>
+                            <input type="number" min="0" value="0" id="matOrange" class="mat-input w-full bg-tactical-bg border border-orange-500/60 rounded-lg px-2.5 py-1.5 font-mono text-orange-300 focus:outline-none focus:border-tactical-gold">
+                        </div>
+                    </div>
+
+                    <!-- Calculation Result Summary -->
+                    <div class="bg-black/50 border border-tactical-border rounded-xl p-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="text-slate-400">มูลค่ารวมเทียบเท่าวัตถุดิบสีขาว:</span>
+                            <span id="totalWhiteEq" class="font-mono font-bold text-white">0 ชิ้น</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-1 border-t border-tactical-border/60 text-center">
+                            <div class="bg-purple-950/40 border border-purple-500/40 rounded-lg p-2">
+                                <div class="text-[10px] text-purple-300">หลอมเป็นสีม่วงได้</div>
+                                <div id="resPurpleCount" class="font-mono text-sm font-bold text-purple-200">0 ชิ้น</div>
+                            </div>
+                            <div class="bg-orange-950/40 border border-orange-500/40 rounded-lg p-2">
+                                <div class="text-[10px] text-orange-300">หลอมเป็นสีส้มได้</div>
+                                <div id="resOrangeCount" class="font-mono text-sm font-bold text-orange-200">0 ชิ้น</div>
+                            </div>
+                            <div class="bg-amber-950/50 border border-amber-400/70 rounded-lg p-2">
+                                <div class="text-[10px] text-amber-300">หลอมเป็นสีทองได้</div>
+                                <div id="resGoldCount" class="font-mono text-sm font-bold text-amber-300">0 ชิ้น</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-1">
+                            <span class="text-slate-400">ขาดอีกเท่าไหร่ถึงจะได้ชิ้นส่วน <strong class="text-amber-300">สีทอง (1 ชิ้น = 4 ส้ม)</strong>:</span>
+                            <span id="missingForGold" class="font-mono font-semibold text-tactical-goldLight">ต้องการ 1,024 ขาว (4 ส้ม)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F2P vs Spender Comparison -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-tactical-card border border-emerald-500/40 rounded-xl p-3.5 space-y-1.5">
+                        <div class="font-bold text-emerald-400">🌱 แนวทางสายฟรี / เติมน้อย (F2P / Low Spender)</div>
+                        <ul class="text-slate-300 space-y-1 list-disc pl-4 leading-relaxed">
+                            <li><strong>เน้นเปิดกล่อง CoZ ให้ครบทุกวัน:</strong> อัป Zone Commemoration ก่อนเพื่อเพิ่มแหล่งหาเพชรและตั๋วฟรี</li>
+                            <li><strong>ปั้นทหารสายเดียว:</strong> ดันค่ายทหารหลัก 1 ค่ายให้ถึง Lv.22 (T8) และ Lv.25 (T9) ตามลำดับ</li>
+                            <li><strong>ชุดรถ APC:</strong> ทำชุด <em>Trailblazer</em> สีม่วง 1 ชุดไว้ฟาร์ม และสะสมวัตถุดิบปั้นชุดรบ <em>Phantom/Dreadnought</em> สีส้มทีละชิ้น</li>
+                            <li><strong>เพชร (Diamonds):</strong> เก็บไว้ซื้อการ์ดคูณแต้ม CoZ, โล่ป้องกันวันเสาร์ และเปิดสกิลฮีโร่ช่วงกิจกรรม</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-tactical-card border border-tactical-gold/40 rounded-xl p-3.5 space-y-1.5">
+                        <div class="font-bold text-tactical-goldLight">👑 แนวทางสายเติม (Spender / Rally Leader)</div>
+                        <ul class="text-slate-300 space-y-1 list-disc pl-4 leading-relaxed">
+                            <li><strong>ปลดล็อก VIP Shop ตั้งแต่ Base 20:</strong> ซื้อแพ็กเกจ VIP Badges 10,000 ชิ้นเพื่อปลดล็อกร้านค้าถาวรและแลกตั๋วฮีโร่รายสัปดาห์</li>
+                            <li><strong>เร่งขึ้น Base 25 & ทหาร T9 ไว:</strong> เน้นแพ็กเกจตัวเร่งก่อสร้าง/วิจัย และ Courage Medals เพื่อดันวิจัยเต็ม</li>
+                            <li><strong>ชุดรถ APC สีทองครบ 6 ชิ้น:</strong> ปั้นชุด <em>Phantom / Dreadnought</em> สีทองให้ APC หลัก (APC 1) เพื่อเป็นตัวเปิดระดมพล (Rally)</li>
+                            <li><strong>ปลุกพลังฮีโร่ (Awaken S1-SX):</strong> เน้นเปิดหาตัวซ้ำปลดล็อกสกิล 6 และอัปสกิล 1-2-5-8 ให้เต็ม</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Weekly CoZ Action Matrix -->
+                <div class="space-y-2">
+                    <div class="text-xs font-bold text-tactical-goldLight">ตารางสรุปสิ่งที่ควรทำแต่ละวันให้สอดคล้องกับ CoZ:</div>
+                    <div class="overflow-x-auto border border-tactical-border rounded-xl">
+                        <table class="w-full text-left border-collapse min-w-[540px] text-xs">
+                            <thead>
+                                <tr class="bg-black/50 border-b border-tactical-border text-tactical-goldLight">
+                                    <th class="py-2 px-3 w-24">วัน</th>
+                                    <th class="py-2 px-3">กิจกรรม CoZ</th>
+                                    <th class="py-2 px-3">ของที่ควรกดอัป / ใช้</th>
+                                    <th class="py-2 px-3">ช่วงเวลาทอง (TH)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-tactical-border/60 text-slate-300">
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">จันทร์</td>
+                                    <td class="py-2 px-3 text-emerald-400">เก็บเกี่ยว</td>
+                                    <td class="py-2 px-3">เก็บทรัพยากรกลับฐานหลัง 09:00 น. + เร่งก่อสร้าง</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">09:00 / 17:00 / 01:00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">อังคาร</td>
+                                    <td class="py-2 px-3 text-sky-400">ก่อสร้าง</td>
+                                    <td class="py-2 px-3">กดรับตึกใหญ่ + เร่งก่อสร้าง + ใช้แกนพลังงาน</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">14:00 / 22:00 / 06:00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">พุธ</td>
+                                    <td class="py-2 px-3 text-indigo-400">วิจัย</td>
+                                    <td class="py-2 px-3">กดรับงานวิจัย + เร่งวิจัย + ใช้ Courage Medals</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">10:00 / 18:00 / 02:00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">พฤหัสบดี</td>
+                                    <td class="py-2 px-3 text-amber-400">พัฒนาฮีโร่</td>
+                                    <td class="py-2 px-3">เปิดตั๋วฮีโร่ + ใช้เหรียญปัญญาอัปสกิล</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">13:00 / 21:00 / 05:00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">ศุกร์</td>
+                                    <td class="py-2 px-3 text-rose-400">ฝึกทหาร</td>
+                                    <td class="py-2 px-3">กดรับทหารที่ฝึกเสร็จ + ใช้ตัวเร่งฝึกทหาร</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">12:00 / 20:00 / 04:00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-bold text-white">เสาร์</td>
+                                    <td class="py-2 px-3 text-red-400">Kill Event</td>
+                                    <td class="py-2 px-3">กางโล่ก่อน 09:00 น. / ตีข้ามรัฐ / ใช้ตัวเร่งใดก็ได้</td>
+                                    <td class="py-2 px-3 font-mono text-amber-300">09:00 / 17:00 / 01:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: ALERTS & DAILY CHECKLIST (แจ้งเตือน & เช็กลิสต์)   -->
         <!-- ========================================================= -->
         <div id="view-alerts" class="app-view hidden space-y-4">
-            <!-- Detailed Alert Settings -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-4">
                 <div class="flex items-center justify-between">
                     <div>
@@ -479,30 +1055,17 @@
                 </div>
             </section>
 
-            <!-- Interactive Daily Checklist -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="text-sm sm:text-base font-bold text-white">เช็กลิสต์กันลืมประจำวัน</h3>
                     <button id="resetChecklistBtn" class="text-xs text-slate-400 hover:text-tactical-gold underline">รีเซ็ตทั้งหมด</button>
                 </div>
-                <div class="space-y-2 text-xs sm:text-sm" id="checklistContainer">
-                    <!-- Checklist injected via JS -->
-                </div>
-            </section>
-
-            <!-- Pro Tips -->
-            <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-2">
-                <h3 class="text-sm font-bold text-tactical-goldLight">เทคนิคทำแต้ม CoZ ให้คุ้มที่สุด</h3>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
-                    <li><strong>กดการ์ดคูณแต้มก่อนรับของ:</strong> เปิดใช้การ์ด 50% หรือ 100% ในช่วงที่เป็น <span class="text-amber-300 font-semibold">⭐ ช่วงเวลาทอง</span> แล้วค่อยกดรับตึก งานวิจัย หรือทหาร</li>
-                    <li><strong>วันพฤหัสฯ (ฮีโร่):</strong> เก็บตั๋วฮีโร่และเหรียญปัญญาไว้เปิดพร้อมกันในรอบ 13:00 / 21:00 / 05:00 น.</li>
-                    <li><strong>วันเสาร์ (Kill Event):</strong> หากไม่ได้รบข้ามรัฐ ให้กางโล่ป้องกันก่อนเวลา <strong class="text-white">09:00 น. เช้าวันเสาร์</strong></li>
-                </ul>
+                <div class="space-y-2 text-xs sm:text-sm" id="checklistContainer"></div>
             </section>
         </div>
 
         <!-- ========================================================= -->
-        <!-- VIEW 4: INSTALL PWA GUIDE (วิธีเพิ่มลงหน้าจอโทรศัพท์)      -->
+        <!-- VIEW 5: INSTALL PWA GUIDE (วิธีเพิ่มลงหน้าจอโทรศัพท์)      -->
         <!-- ========================================================= -->
         <div id="view-install" class="app-view hidden space-y-4">
             <section class="bg-gradient-to-br from-tactical-panel to-[#182234] border border-tactical-gold/50 rounded-2xl p-5 space-y-4">
@@ -511,39 +1074,34 @@
                     <div>
                         <span class="px-2 py-0.5 text-[10px] font-bold bg-tactical-gold/20 text-tactical-goldLight border border-tactical-gold/40 rounded">PROGRESSIVE WEB APP</span>
                         <h2 class="text-lg font-bold text-white mt-0.5">ติดตั้งลงหน้าจอหลักโทรศัพท์</h2>
-                        <p class="text-xs text-slate-300">เปิดใช้งานเต็มหน้าจอ ไม่มีแถบเบราว์เซอร์เกะกะ พร้อมไอคอนแอปบนหน้าจอโฮม</p>
+                        <p class="text-xs text-slate-300">เปิดใช้งานเต็มหน้าจอ พร้อมไอคอนแอปบนหน้าจอโฮม</p>
                     </div>
                 </div>
 
-                <!-- 1-Tap Native Install Button (Shown on Android Chrome when beforeinstallprompt fires) -->
                 <div id="nativeInstallContainer" class="hidden pt-1">
                     <button id="nativeInstallBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-tactical-gold to-amber-500 text-black font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                         <span>📲 ติดตั้งแอป LSS CoZ ลงเครื่องทันที</span>
                     </button>
                 </div>
 
-                <!-- Offline Status Pill -->
                 <div class="flex items-center justify-between bg-black/40 border border-tactical-border rounded-xl px-3.5 py-2.5 text-xs">
                     <span class="text-slate-300">สถานะฐานข้อมูลออฟไลน์ (Offline Ready):</span>
                     <span id="offlineStatusText" class="font-bold text-emerald-400">✓ บันทึกข้อมูลในเครื่องพร้อมใช้งาน</span>
                 </div>
             </section>
 
-            <!-- iOS Safari Instructions -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
                 <div class="flex items-center gap-2">
                     <span class="text-lg">🍎</span>
                     <h3 class="text-sm sm:text-base font-bold text-white">วิธีติดตั้งสำหรับ iPhone / iPad (Safari)</h3>
                 </div>
                 <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal pl-5 leading-relaxed">
-                    <li>เปิดหน้าเว็บนี้ด้วยแอป <strong class="text-white">Safari</strong> (หากเปิดผ่านแอปอื่น ให้กดปุ่มเปิดใน Safari ก่อน)</li>
-                    <li>แตะที่ปุ่ม <strong class="text-tactical-goldLight">แชร์ (Share)</strong> รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น <span class="inline-block px-1.5 py-0.5 bg-tactical-card border border-tactical-border rounded text-xs">⬆️</span> บริเวณแถบด้านล่าง</li>
-                    <li>เลื่อนรายการลงมาแล้วเลือกคำสั่ง <strong class="text-tactical-goldLight">"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
-                    <li>กดปุ่ม <strong class="text-white">"เพิ่ม" (Add)</strong> มุมขวาบน ไอคอนแอป <strong class="text-tactical-goldLight">LSS CoZ</strong> จะปรากฏบนหน้าจอโทรศัพท์ทันที</li>
+                    <li>เปิดหน้าเว็บนี้ด้วยแอป <strong class="text-white">Safari</strong></li>
+                    <li>แตะที่ปุ่ม <strong class="text-tactical-goldLight">แชร์ (Share)</strong> บริเวณแถบด้านล่าง</li>
+                    <li>เลือกคำสั่ง <strong class="text-tactical-goldLight">"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong> แล้วกดเพิ่ม</li>
                 </ol>
             </section>
 
-            <!-- Android Chrome Instructions -->
             <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 space-y-3">
                 <div class="flex items-center gap-2">
                     <span class="text-lg">🤖</span>
@@ -551,44 +1109,51 @@
                 </div>
                 <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal pl-5 leading-relaxed">
                     <li>เปิดหน้าเว็บนี้ด้วยเบราว์เซอร์ <strong class="text-white">Google Chrome</strong></li>
-                    <li>แตะที่เมนู <strong class="text-tactical-goldLight">จุด 3 จุด (⋮)</strong> บริเวณมุมขวาบนของหน้าจอ</li>
-                    <li>เลือกเมนู <strong class="text-tactical-goldLight">"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong class="text-tactical-goldLight">"ติดตั้งแอป" (Install app)</strong></li>
-                    <li>กดยืนยัน <strong class="text-white">"เพิ่ม" / "ติดตั้ง"</strong> เพื่อสร้างไอคอนแอปบนหน้าจอหลัก</li>
+                    <li>แตะที่เมนู <strong class="text-tactical-goldLight">จุด 3 จุด (⋮)</strong> มุมขวาบนของหน้าจอ</li>
+                    <li>เลือก <strong class="text-tactical-goldLight">"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong class="text-tactical-goldLight">"สร้างทางลัด"</strong> เพื่อสร้างไอคอนบนหน้าจอ</li>
                 </ol>
             </section>
         </div>
 
     </main>
 
-    <!-- Thumb-Friendly Mobile Bottom Navigation Bar -->
+    <!-- Thumb-Friendly Mobile Bottom Navigation Bar (5 Tabs) -->
     <nav class="fixed bottom-0 inset-x-0 bg-tactical-panel/95 backdrop-blur-lg border-t border-tactical-border z-40 bottom-nav-safe">
-        <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+        <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
             <button type="button" data-nav="home" class="nav-btn active flex flex-col items-center justify-center gap-1 text-tactical-goldLight transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
-                <span class="text-[11px] font-semibold">หน้าหลัก</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">หน้าหลัก</span>
             </button>
 
             <button type="button" data-nav="schedule" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                 </svg>
-                <span class="text-[11px] font-semibold">ตารางทั้งหมด</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">ตารางเวลา</span>
+            </button>
+
+            <button type="button" data-nav="upgrade" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer relative">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                <span class="text-[10px] sm:text-[11px] font-semibold">อัปของ</span>
+                <span class="absolute top-2 right-1/4 px-1 text-[8px] font-extrabold bg-amber-500 text-black rounded leading-tight">NEW</span>
             </button>
 
             <button type="button" data-nav="alerts" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
-                <span class="text-[11px] font-semibold">แจ้งเตือน & ลิสต์</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">แจ้งเตือน</span>
             </button>
 
             <button type="button" data-nav="install" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer relative">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
                 </svg>
-                <span class="text-[11px] font-semibold">ติดตั้งแอป</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">ติดตั้งแอป</span>
                 <span id="installNavDot" class="absolute top-2.5 right-1/3 w-2 h-2 rounded-full bg-tactical-gold animate-pulse"></span>
             </button>
         </div>
@@ -604,14 +1169,12 @@
             canvas.height = size;
             const ctx = canvas.getContext('2d');
 
-            // Background dark military gradient
             const bgGrad = ctx.createLinearGradient(0, 0, size, size);
             bgGrad.addColorStop(0, '#182234');
             bgGrad.addColorStop(1, '#0b0e14');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, size, size);
 
-            // Subtle radar rings
             ctx.strokeStyle = 'rgba(212, 163, 89, 0.16)';
             ctx.lineWidth = size * 0.015;
             [0.32, 0.44].forEach(r => {
@@ -620,7 +1183,6 @@
                 ctx.stroke();
             });
 
-            // Tactical Shield Shape
             const cx = size / 2;
             const topY = size * 0.16;
             const botY = size * 0.85;
@@ -646,7 +1208,6 @@
             ctx.strokeStyle = shieldGrad;
             ctx.stroke();
 
-            // Inner "LSS" & "CoZ" Typography
             ctx.fillStyle = '#f3c677';
             ctx.font = `900 ${Math.round(size * 0.21)}px sans-serif`;
             ctx.textAlign = 'center';
@@ -667,17 +1228,15 @@
                 const icon192 = generateAppIconDataUrl(192);
                 const icon512 = generateAppIconDataUrl(512);
 
-                // Set Apple Touch Icon, Favicon & Preview Image
                 document.getElementById('appleTouchIcon').href = icon192;
                 document.getElementById('faviconIcon').href = icon192;
                 const previewImg = document.getElementById('previewAppIconImg');
                 if (previewImg) previewImg.src = icon192;
 
-                // Create Web App Manifest dynamically via Blob URL
                 const manifest = {
-                    name: "LSS ตารางเวลา CoZ & ยุทโธปกรณ์",
+                    name: "LSS ตารางเวลา CoZ & คู่มืออัปของ",
                     short_name: "LSS CoZ",
-                    description: "ตารางเวลายุทโธปกรณ์และกิจกรรม CoZ เกม Last Shelter: Survival (เวลาไทย GMT+7 รีเซต 09:00 น.)",
+                    description: "ตารางเวลายุทโธปกรณ์ กิจกรรม CoZ และคู่มือการอัปเกรด Last Shelter: Survival",
                     start_url: window.location.href,
                     display: "standalone",
                     orientation: "portrait",
@@ -692,7 +1251,6 @@
                 document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
             } catch (e) {}
 
-            // Detect if already running in Standalone (installed on Home Screen)
             const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
             if (isStandalone) {
                 document.getElementById('pwaModeBadge').classList.remove('hidden');
@@ -702,7 +1260,6 @@
                 document.getElementById('installQuickBanner').classList.add('hidden');
             }
 
-            // Capture Android Chrome 'beforeinstallprompt' event
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredInstallPrompt = e;
@@ -710,11 +1267,10 @@
                 if (nativeBox) nativeBox.classList.remove('hidden');
             });
 
-            // Graceful inline Service Worker registration for offline caching
             if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
                 try {
                     const swCode = `
-                        const CACHE_NAME = 'lss-coz-pwa-v1';
+                        const CACHE_NAME = 'lss-coz-pwa-v2';
                         self.addEventListener('install', (e) => {
                             self.skipWaiting();
                             e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./']).catch(() => {})));
@@ -812,11 +1368,6 @@
             { id: "chk_gather", text: "ส่งรถ (APC) เก็บทรัพยากรล่วงหน้าคืนวันอาทิตย์ ให้กลับหลัง 09:00 น. วันจันทร์" },
             { id: "chk_vip", text: "หมุนวงล้อฟรีในร้านค้า VIP และกดรับกล่องของขวัญพันธมิตร" }
         ];
-
-        // Persist schedule cache in localStorage for instant offline reliability
-        try {
-            localStorage.setItem('lss_cached_schedule_v1', JSON.stringify({ COZ_DAYS, HOURLY_CYCLE }));
-        } catch (e) {}
 
         // ==========================================
         // 3. STATE, NAVIGATION & ALERT SYSTEM
@@ -1117,7 +1668,7 @@
         }
 
         // ==========================================
-        // 4. RENDER FUNCTIONS (HOME LOOP & FULL TABLE)
+        // 4. RENDER FUNCTIONS & CALCULATOR LOGIC
         // ==========================================
         function renderTodayLoopList() {
             const container = document.getElementById('todayLoopList');
@@ -1351,6 +1902,47 @@
             });
         }
 
+        // Upgrade Guide Filtering & Search
+        let selectedUpgradeCat = "all";
+        let upgradeSearchKw = "";
+
+        function filterUpgradeSections() {
+            const kw = upgradeSearchKw.trim().toLowerCase();
+            document.querySelectorAll('.upg-section').forEach(sec => {
+                const cat = sec.getAttribute('data-upg-section');
+                const matchesCat = (selectedUpgradeCat === 'all' || selectedUpgradeCat === cat);
+                const matchesText = (kw === '' || sec.textContent.toLowerCase().includes(kw));
+                sec.classList.toggle('hidden', !(matchesCat && matchesText));
+            });
+        }
+
+        // APC Parts Fusion Calculator
+        function calculatePartsFusion() {
+            const w = Math.max(0, parseInt(document.getElementById('matWhite').value || '0', 10));
+            const g = Math.max(0, parseInt(document.getElementById('matGreen').value || '0', 10));
+            const b = Math.max(0, parseInt(document.getElementById('matBlue').value || '0', 10));
+            const p = Math.max(0, parseInt(document.getElementById('matPurple').value || '0', 10));
+            const o = Math.max(0, parseInt(document.getElementById('matOrange').value || '0', 10));
+
+            const totalWhite = w + (g * 4) + (b * 16) + (p * 64) + (o * 256);
+            const purpleCount = Math.floor(totalWhite / 64);
+            const orangeCount = Math.floor(totalWhite / 256);
+            const goldCount = Math.floor(totalWhite / 1024);
+
+            document.getElementById('totalWhiteEq').textContent = `${totalWhite.toLocaleString()} ชิ้น`;
+            document.getElementById('resPurpleCount').textContent = `${purpleCount.toLocaleString()} ชิ้น`;
+            document.getElementById('resOrangeCount').textContent = `${orangeCount.toLocaleString()} ชิ้น`;
+            document.getElementById('resGoldCount').textContent = `${goldCount.toLocaleString()} ชิ้น`;
+
+            const remainderForNextGold = 1024 - (totalWhite % 1024);
+            const neededOrange = Math.ceil(remainderForNextGold / 256);
+            if (totalWhite > 0 && totalWhite % 1024 === 0) {
+                document.getElementById('missingForGold').textContent = "ครบพอดีพร้อมหลอมทอง! ✓";
+            } else {
+                document.getElementById('missingForGold').textContent = `อีก ${remainderForNextGold.toLocaleString()} ขาว (~${neededOrange} ส้ม)`;
+            }
+        }
+
         // ==========================================
         // 5. EVENT LISTENERS & INITIALIZATION
         // ==========================================
@@ -1366,7 +1958,51 @@
                 });
             });
 
-            // 1-Tap Native Install Button (Android Chrome)
+            // Upgrade Sub-category Tabs
+            document.querySelectorAll('.upg-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.upg-tab').forEach(b => {
+                        b.classList.remove('bg-tactical-gold', 'text-black', 'font-bold');
+                        b.classList.add('bg-tactical-card', 'text-slate-300', 'border', 'border-tactical-border', 'font-semibold');
+                    });
+                    btn.classList.remove('bg-tactical-card', 'text-slate-300', 'border', 'border-tactical-border', 'font-semibold');
+                    btn.classList.add('bg-tactical-gold', 'text-black', 'font-bold');
+
+                    selectedUpgradeCat = btn.getAttribute('data-upg-cat');
+                    filterUpgradeSections();
+                });
+            });
+
+            // Upgrade Search Input
+            const upgSearchInput = document.getElementById('upgradeSearchInput');
+            const clearUpgBtn = document.getElementById('clearUpgradeSearchBtn');
+            if (upgSearchInput) {
+                upgSearchInput.addEventListener('input', (e) => {
+                    upgradeSearchKw = e.target.value;
+                    clearUpgBtn.classList.toggle('hidden', upgradeSearchKw === '');
+                    filterUpgradeSections();
+                });
+                clearUpgBtn.addEventListener('click', () => {
+                    upgradeSearchKw = '';
+                    upgSearchInput.value = '';
+                    clearUpgBtn.classList.add('hidden');
+                    filterUpgradeSections();
+                });
+            }
+
+            // APC Parts Calculator Inputs
+            document.querySelectorAll('.mat-input').forEach(inp => {
+                inp.addEventListener('input', calculatePartsFusion);
+            });
+            const resetCalcBtn = document.getElementById('resetCalcBtn');
+            if (resetCalcBtn) {
+                resetCalcBtn.addEventListener('click', () => {
+                    document.querySelectorAll('.mat-input').forEach(inp => inp.value = '0');
+                    calculatePartsFusion();
+                });
+            }
+
+            // 1-Tap Native Install Button
             const nativeInstallBtn = document.getElementById('nativeInstallBtn');
             if (nativeInstallBtn) {
                 nativeInstallBtn.addEventListener('click', async () => {
@@ -1398,13 +2034,11 @@
                 }
             });
 
-            // Lead Time Select
             document.getElementById('leadTimeSelect').addEventListener('change', (e) => {
                 alertSettings.leadMinutes = Number(e.target.value);
                 saveAlertSettings();
             });
 
-            // Test Sound & Notification Button
             document.getElementById('testAlertBtn').addEventListener('click', async () => {
                 if ('Notification' in window && Notification.permission === 'default') {
                     try { await Notification.requestPermission(); } catch (e) {}
@@ -1419,7 +2053,6 @@
                 alertSettings.soundEnabled = prevSound;
             });
 
-            // Per-day checkboxes
             document.querySelectorAll('.alert-day-chk').forEach(chk => {
                 chk.addEventListener('change', (e) => {
                     const d = Number(e.target.getAttribute('data-alert-day'));
@@ -1428,7 +2061,6 @@
                 });
             });
 
-            // Sound & Shield alert checkboxes
             document.getElementById('soundEnabledChk').addEventListener('change', (e) => {
                 alertSettings.soundEnabled = e.target.checked;
                 saveAlertSettings();
@@ -1438,7 +2070,6 @@
                 saveAlertSettings();
             });
 
-            // Reset hour selector
             document.getElementById('resetHourSelect').addEventListener('change', (e) => {
                 resetHourTH = Number(e.target.value);
                 updateLiveDashboard();
@@ -1446,7 +2077,6 @@
                 renderTable();
             });
 
-            // Day filter tabs
             document.querySelectorAll('.day-tab').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.day-tab').forEach(b => {
@@ -1461,7 +2091,6 @@
                 });
             });
 
-            // Search input & clear button
             const searchInput = document.getElementById('taskSearchInput');
             const clearBtn = document.getElementById('clearSearchBtn');
 
@@ -1478,7 +2107,6 @@
                 renderTable();
             });
 
-            // Quick filter keyword chips
             document.querySelectorAll('.quick-filter').forEach(chip => {
                 chip.addEventListener('click', () => {
                     const kw = chip.getAttribute('data-kw');
@@ -1495,7 +2123,6 @@
                 });
             });
 
-            // Reset checklist button
             document.getElementById('resetChecklistBtn').addEventListener('click', () => {
                 try { localStorage.removeItem('lss_coz_checklist'); } catch (e) {}
                 renderChecklist();
@@ -1506,8 +2133,8 @@
             renderTodayLoopList();
             renderTable();
             renderChecklist();
+            calculatePartsFusion();
 
-            // Live 1-second tick
             let lastTrackedHour = getThailandNow().getHours();
             setInterval(() => {
                 updateLiveDashboard();
