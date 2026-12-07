@@ -264,7 +264,15 @@
             </div>
 
             <!-- Quick Action Cards -->
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="navigateTo('heroes')" class="bg-gradient-to-br from-obsidian-850 to-[#221810] hover:bg-obsidian-800 border border-gold-500/50 rounded-2xl p-3.5 text-left transition cursor-pointer flex items-center gap-3 col-span-2 sm:col-span-1">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-lg shrink-0">⚔️</div>
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-bold text-gold-400 truncate">จัดทัพฮีโร่ SP / SX</div>
+                        <div class="text-[11px] text-slate-300 truncate">ตารางเมต้า & จัดทีม APC</div>
+                    </div>
+                </button>
+
                 <button type="button" onclick="navigateTo('upgrade')" class="bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 rounded-2xl p-3.5 text-left transition cursor-pointer flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-lg shrink-0">🏛️</div>
                     <div class="min-w-0">
@@ -813,136 +821,7 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-between text-xs pt-2 border-t border-obsidian-700/70">
-                            <span class="text-slate-400">ขาดอีกเท่าไหร่จะได้ <strong class="text-gold-400">ชิ้นสีทองถัดไป</strong>:</span>
-                            <span id="missingForGold" class="font-mono font-semibold text-gold-400">อีก 1,024 ขาว (4 ส้ม)</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CALCULATOR 4: MILITARY ACADEMY WISDOM MEDAL EXCHANGE -->
-                <section id="calc-panel-academy" class="calc-panel hidden bg-obsidian-850 border border-obsidian-700 rounded-2xl p-4 space-y-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-white">4. คำนวณแลกเหรียญปัญญา (Military Academy)</h3>
-                        <p class="text-[11px] text-slate-400">คำนวณจำนวนวันที่ต้องใช้แลกเหรียญฮีโร่ซ้ำเป็น Wisdom Medals และเงิน (Cash) สุทธิ</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                        <div>
-                            <label class="block text-slate-400 mb-1">เลเวลตึก Military Academy</label>
-                            <select id="academyLevelSelect" class="acad-input w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 text-white focus:outline-none">
-                                <option value="5">Lv.5 (โควตา 10/วัน | ลด 5%)</option>
-                                <option value="10">Lv.10 (โควตา 20/วัน | ลด 10%)</option>
-                                <option value="15">Lv.15 (โควตา 30/วัน | ลด 15%)</option>
-                                <option value="20">Lv.20 (โควตา 45/วัน | ลด 25%)</option>
-                                <option value="25" selected>Lv.25 (โควตา 55/วัน | ลด 30%)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-slate-400 mb-1">เกรดเหรียญฮีโร่ที่จะย่อย</label>
-                            <select id="heroMedalRarity" class="acad-input w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 text-gold-400 focus:outline-none">
-                                <option value="green">สีเขียว (ได้ 20 ปัญญา / 1 เหรียญ)</option>
-                                <option value="blue">สีฟ้า (ได้ 50 ปัญญา / 1 เหรียญ)</option>
-                                <option value="purple" selected>สีม่วง (ได้ 200 ปัญญา / 1 เหรียญ)</option>
-                                <option value="orange">สีส้ม (ได้ 1,000 ปัญญา / 1 เหรียญ)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-slate-400 mb-1">จำนวนเหรียญฮีโร่ที่มี</label>
-                            <input type="number" min="0" value="30" id="heroMedalCount" class="acad-input w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 font-mono text-white">
-                        </div>
-                    </div>
-
-                    <div class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-3.5 space-y-2 text-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">เหรียญปัญญา (Wisdom Medals) ที่จะได้รับรวม:</span>
-                            <span id="acadTotalWisdom" class="font-mono text-base font-bold text-gold-400">6,000 เหรียญ</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-obsidian-700/70">
-                            <span class="text-slate-400">ต้องใช้เวลาแลกทั้งหมด:</span>
-                            <span id="acadDaysNeeded" class="font-mono font-bold text-cyan-400">1 วัน</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">เงิน (Cash) ที่ใช้โดยประมาณหลังหักส่วนลด:</span>
-                            <span id="acadCashNeeded" class="font-mono font-bold text-emerald-400">1.05M</span>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </div>
-
-        <!-- =================================================================== -->
-        <!-- TAB 4: ALERTS, CHECKLIST & PWA INSTALL (แจ้งเตือน & ลิสต์)           -->
-        <!-- =================================================================== -->
-        <div id="tab-alerts" class="view-panel hidden space-y-4">
-            <!-- Golden Hour Alert Settings -->
-            <section class="bg-obsidian-850 border border-obsidian-700 rounded-2xl p-4 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-white">ตั้งค่าแจ้งเตือนช่วงเวลาทอง & โล่ป้องกัน</h2>
-                        <p class="text-xs text-slate-400">เลือกวันที่ต้องการรับการแจ้งเตือนและเสียงเตือนอัตโนมัติ</p>
-                    </div>
-                    <button type="button" onclick="document.getElementById('testSoundBtn').click()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/40 cursor-pointer">
-                        🔔 ทดสอบเสียง
-                    </button>
-                </div>
-
-                <div class="space-y-3 pt-2 border-t border-obsidian-700/70">
-                    <div class="text-xs font-semibold text-gold-400">เปิดแจ้งเตือนเฉพาะวัน:</div>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs">
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="1" checked> จันทร์
-                        </label>
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="2" checked> อังคาร
-                        </label>
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="3" checked> พุธ
-                        </label>
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="4" checked> พฤหัสฯ
-                        </label>
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="5" checked> ศุกร์
-                        </label>
-                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <input type="checkbox" class="alert-day-chk accent-amber-500" data-alert-day="6" checked> เสาร์
-                        </label>
-                    </div>
-
-                    <div class="space-y-2 pt-1 text-xs">
-                        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <span class="text-slate-200">เปิดเสียงเตือนสังเคราะห์ (Web Audio Chime)</span>
-                            <input type="checkbox" id="soundEnabledChk" class="w-4 h-4 accent-amber-500" checked>
-                        </label>
-                        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900 border border-obsidian-700 cursor-pointer">
-                            <span class="text-gold-400">เตือนกางโล่ป้องกันเช้าวันเสาร์ (08:45 น.)</span>
-                            <input type="checkbox" id="shieldAlertChk" class="w-4 h-4 accent-amber-500" checked>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Daily Checklist -->
-            <section class="bg-obsidian-850 border border-obsidian-700 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm sm:text-base font-bold text-white">เช็กลิสต์กันลืมประจำวัน (บันทึกอัตโนมัติ)</h3>
-                    <button id="resetChecklistBtn" class="text-xs text-slate-400 hover:text-gold-400 underline cursor-pointer">รีเซ็ตทั้งหมด</button>
-                </div>
-                <div class="space-y-2 text-xs sm:text-sm" id="checklistContainer"></div>
-            </section>
-
-            <!-- PWA Install Guide Card -->
-            <section class="bg-gradient-to-br from-obsidian-850 to-obsidian-900 border border-gold-500/40 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center gap-3">
-                    <img id="previewAppIconImg" src="" alt="LSS Hub Icon" class="w-12 h-12 rounded-xl border border-gold-500 bg-obsidian-950 shrink-0">
-                    <div>
-                        <h3 class="text-sm font-bold text-white">เพิ่มลงหน้าจอโทรศัพท์ (Add to Home Screen)</h3>
-                        <p class="text-xs text-slate-400">บันทึกเป็นไอคอนแอปบนมือถือเพื่อเปิดใช้งานรวดเร็ว</p>
-                    </div>
-                </div>
-
-                <div id="nativeInstallBox" class="hidden">
-                    <button id="nativeInstallBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-xs sm:text-sm cursor-pointer">
+                    <button type="button" id="nativeInstallBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-xs sm:text-sm cursor-pointer">
                         📲 ติดตั้งแอปลงเครื่องทันที
                     </button>
                 </div>
@@ -960,37 +839,166 @@
             </section>
         </div>
 
+        <!-- =================================================================== -->
+        <!-- TAB 5: HERO SETUP & FORMATIONS (จัดทัพฮีโร่ SP / SX เมต้าปัจจุบัน)   -->
+        <!-- =================================================================== -->
+        <div id="tab-heroes" class="view-panel hidden space-y-4">
+
+            <!-- Hero Setup Banner Header -->
+            <section class="bg-gradient-to-br from-obsidian-850 via-[#221712] to-obsidian-900 border border-gold-500/60 rounded-2xl p-4 gold-glow space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-red-600/90 text-white rounded">SP / SX META</span>
+                            <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40 rounded">UPDATED 2025–2026</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white mt-1">Hero Setup & Formations — ตารางจัดทัพฮีโร่ปัจจุบัน</h2>
+                        <p class="text-[11px] text-slate-300 mt-0.5">จัดเรียงตามตำแหน่งจริง: <span class="text-rose-400 font-semibold">1: แถวหน้า (Front)</span> ➔ <span class="text-gold-400 font-semibold">2: แถวกลาง (Mid)</span> ➔ <span class="text-cyan-400 font-semibold">3: แถวหลัง (Back)</span> • แตะที่การ์ดฮีโร่เพื่อดูสูตรสกิล</p>
+                    </div>
+
+                    <!-- Mode Switcher: [Meta Chart] vs [My APC Builder] -->
+                    <div class="inline-flex rounded-xl bg-obsidian-950 p-1 border border-obsidian-700 text-xs shrink-0">
+                        <button type="button" id="heroChartModeBtn" class="px-3 py-1.5 rounded-lg font-bold bg-gold-500 text-obsidian-950 transition cursor-pointer">
+                            📋 ตารางเมต้า
+                        </button>
+                        <button type="button" id="heroBuilderModeBtn" class="px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+                            🛠️ จัดทีม APC ฉัน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters (Visible in Chart Mode) -->
+                <div id="heroFilterControls" class="space-y-2.5 pt-2 border-t border-obsidian-700/70">
+                    <!-- Category Pills (Kent Logger Chart Groups) -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="heroCatFilterBar">
+                        <button type="button" data-hcat="all" class="hero-cat-pill active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cyan-500 text-obsidian-950 cursor-pointer">ทั้งหมด (All)</button>
+                        <button type="button" data-hcat="new" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-rose-300 border border-rose-500/40 cursor-pointer">🔥 New Heros (SP/SX)</button>
+                        <button type="button" data-hcat="top" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-gold-400 border border-gold-500/40 cursor-pointer">👑 Top Meta</button>
+                        <button type="button" data-hcat="second" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-cyan-300 border border-cyan-500/40 cursor-pointer">⚔️ 2nd Meta</button>
+                        <button type="button" data-hcat="nosp" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-emerald-300 border border-emerald-500/40 cursor-pointer">🛡️ No SP (SX ล้วน)</button>
+                        <button type="button" data-hcat="alt" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-purple-300 border border-purple-500/40 cursor-pointer">🔄 Alternative</button>
+                        <button type="button" data-hcat="pve" class="hero-cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-obsidian-900 text-amber-300 border border-amber-500/40 cursor-pointer">🧟 Zombie / Boss</button>
+                    </div>
+
+                    <!-- Troop Type + Search Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="heroTroopFilterBar">
+                            <button type="button" data-htroop="all" class="hero-troop-pill active px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-gold-500 text-obsidian-950 cursor-pointer whitespace-nowrap">ทุกสายทหาร</button>
+                            <button type="button" data-htroop="Vehicle" class="hero-troop-pill px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer whitespace-nowrap">🚜 รถ (Vehicle)</button>
+                            <button type="button" data-htroop="Shooter" class="hero-troop-pill px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer whitespace-nowrap">🎯 ปืน (Shooter)</button>
+                            <button type="button" data-htroop="Fighter" class="hero-troop-pill px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer whitespace-nowrap">🥊 นักสู้ (Fighter)</button>
+                        </div>
+
+                        <div class="relative">
+                            <input type="text" id="heroSearchInput" placeholder="ค้นหาชื่อฮีโร่ เช่น Doomed Cowboy, Aurora, Blazing Arc, Hunk..."
+                                class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <button type="button" id="clearHeroSearch" class="hidden absolute right-2 top-1.5 text-slate-400 hover:text-white text-xs">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW A: META FORMATIONS BOARD -->
+            <section id="heroFormationsContainer" class="space-y-4"></section>
+
+            <!-- VIEW B: INTERACTIVE MY APC BUILDER -->
+            <section id="heroBuilderContainer" class="hidden space-y-4">
+                <div class="bg-obsidian-850 border border-obsidian-700 rounded-2xl p-4 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">🛠️ จัดทีม APC ของฉัน (จำลองจัดแถว & เช็กคอมโบ)</h3>
+                            <p class="text-[11px] text-slate-400">เลือกฮีโร่ลงแถวหน้า-กลาง-หลัง ระบบจะเช็กระยะยิง (Range) และสายทหารให้อัตโนมัติ</p>
+                        </div>
+                        <div class="flex items-center gap-1.5" id="apcSlotSelector">
+                            <button type="button" data-apc="1" class="apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-obsidian-950 cursor-pointer">APC 1</button>
+                            <button type="button" data-apc="2" class="apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer">APC 2</button>
+                            <button type="button" data-apc="3" class="apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer">APC 3</button>
+                            <button type="button" data-apc="4" class="apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer">APC 4</button>
+                        </div>
+                    </div>
+
+                    <!-- 3-Slot Visual Preview -->
+                    <div id="builderPreviewCards" class="grid grid-cols-3 gap-2"></div>
+
+                    <!-- 3 Dropdown Selectors -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div>
+                            <label class="block text-rose-400 font-semibold mb-1">1. แถวหน้า (Front — ระยะ 1-2)</label>
+                            <select id="selFrontHero" class="builder-hero-sel w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-rose-400"></select>
+                        </div>
+                        <div>
+                            <label class="block text-gold-400 font-semibold mb-1">2. แถวกลาง (Mid — ระยะ 2-3)</label>
+                            <select id="selMidHero" class="builder-hero-sel w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-gold-400"></select>
+                        </div>
+                        <div>
+                            <label class="block text-cyan-400 font-semibold mb-1">3. แถวหลัง (Back — ระยะ 4-5)</label>
+                            <select id="selBackHero" class="builder-hero-sel w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-cyan-400"></select>
+                        </div>
+                    </div>
+
+                    <!-- Synergy & Range Analysis Box -->
+                    <div id="builderAnalysisBox" class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-3.5 space-y-2 text-xs"></div>
+
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" id="clearApcBtn" class="px-3 py-2 rounded-xl text-xs text-slate-400 hover:text-white border border-obsidian-700 cursor-pointer">ล้างทีมนี้</button>
+                        <button type="button" id="saveApcBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">💾 บันทึกทีม APC นี้</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
     </main>
 
-    <!-- Bottom Navigation Bar (4 Clean Tabs) -->
+    <!-- Hero Detail Modal / Bottom Sheet -->
+    <div id="heroDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+        <div class="bg-obsidian-900 border border-gold-500/60 rounded-2xl max-w-md w-full p-4 space-y-3 shadow-2xl gold-glow">
+            <div class="flex items-start justify-between gap-3" id="heroModalHeader"></div>
+            <div class="space-y-2.5 text-xs" id="heroModalBody"></div>
+            <button type="button" onclick="closeHeroModal()" class="w-full py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white font-bold text-xs border border-obsidian-600 cursor-pointer">
+                ปิดหน้าต่าง
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 Clean Tabs) -->
     <nav class="fixed bottom-0 inset-x-0 bg-obsidian-900/95 backdrop-blur-lg border-t border-obsidian-700 z-40 bottom-nav-safe">
-        <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+        <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
             <button type="button" data-tab="home" class="bottom-tab-btn active flex flex-col items-center justify-center gap-1 text-gold-400 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
-                <span class="text-[11px] font-semibold">หน้าหลัก</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">หน้าหลัก</span>
             </button>
 
             <button type="button" data-tab="schedule" class="bottom-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                 </svg>
-                <span class="text-[11px] font-semibold">ตารางเวลา</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">ตารางเวลา</span>
+            </button>
+
+            <button type="button" data-tab="heroes" class="bottom-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/>
+                </svg>
+                <span class="text-[10px] sm:text-[11px] font-semibold">จัดทัพฮีโร่</span>
             </button>
 
             <button type="button" data-tab="upgrade" class="bottom-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer relative">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                 </svg>
-                <span class="text-[11px] font-semibold">อัปของ & คำนวณ</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">อัปของ</span>
             </button>
 
             <button type="button" data-tab="alerts" class="bottom-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
-                <span class="text-[11px] font-semibold">แจ้งเตือน & ลิสต์</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold">แจ้งเตือน</span>
             </button>
         </div>
     </nav>
@@ -1172,6 +1180,229 @@
             { id: "chk_shield", text: "กางโล่ป้องกัน (Peace Shield) ก่อน 09:00 น. เช้าวันเสาร์ (Kill Event)" },
             { id: "chk_gather", text: "ส่งรถ (APC) เก็บทรัพยากรล่วงหน้าคืนวันอาทิตย์ ให้กลับหลัง 09:00 น. วันจันทร์" },
             { id: "chk_vip", text: "หมุนวงล้อฟรีในร้านค้า VIP และกดรับกล่องของขวัญพันธมิตร" }
+        ];
+
+        // =========================================================================
+        // 2B. SP & SX HERO ROSTER & CURRENT META FORMATIONS (KENT LOGGER STYLE)
+        // =========================================================================
+        const HERO_ROSTER = {
+            doomed_cowboy: { id: "doomed_cowboy", name: "Doomed Cowboy", th: "คาวบอยวันสิ้นโลก", tier: "SP", troop: "Shooter", bestRow: "Front / Back", range: "2-5", color: "#ef4444", icon: "🤠", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "SP ดาเมจระเบิดคริติคอล + ยิงทะลุเกราะ", alt: "Blazing Arc / Valkyrie" },
+            blazing_arc: { id: "blazing_arc", name: "Blazing Arc", th: "ศรเพลิงสังหาร", tier: "SP", troop: "Shooter", bestRow: "Front / Mid", range: "2-4", color: "#f97316", icon: "🏹", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "SP ยิงต่อเนื่องและเพิ่มดาเมจสกิลทั้งทีม", alt: "Star Shredder / The Patriot" },
+            aurora: { id: "aurora", name: "Aurora", th: "ออโรร่า", tier: "SP", troop: "Vehicle", bestRow: "Front / Mid", range: "1-3", color: "#ec4899", icon: "✨", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "SP สายรถยอดนิยม ปลดดีบัฟและสวนกลับรุนแรง", alt: "Trorn / Cyclone" },
+            star_shredder: { id: "star_shredder", name: "Star Shredder", th: "สตาร์เชรดเดอร์", tier: "SX", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#a855f7", icon: "☄️", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ตัวทำดาเมจแถวหลังระดับเมต้า ยิงแรงทุกเทิร์น", alt: "The Patriot / Koschei" },
+            trorn: { id: "trorn", name: "Trorn", th: "ทรอร์น", tier: "SX", troop: "Vehicle", bestRow: "Front / Mid", range: "1-3", color: "#3b82f6", icon: "🛡️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "แทงก์สายรถสุดอึด ลดดาเมจและสะท้อนการโจมตี", alt: "Crusher / Heavy Fortress" },
+            heavy_fortress: { id: "heavy_fortress", name: "Heavy Fortress", th: "ป้อมปราการเหล็ก", tier: "SP", troop: "Fighter", bestRow: "Front", range: "1-2", color: "#10b981", icon: "🏰", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "SP แทงก์นักสู้อมตะ ดูดซับดาเมจและสร้างโล่", alt: "Iron Sentinel / Hunk" },
+            rumbleblaster: { id: "rumbleblaster", name: "Rumbleblaster", th: "รัมเบิลบลาสเตอร์", tier: "SP", troop: "Fighter", bestRow: "Front / Mid", range: "1-3", color: "#f59e0b", icon: "💥", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "SP นักสู้สายระเบิดดาเมจหมู่ ทำลายแถวหน้าศัตรู", alt: "Pharaoh / Hunk" },
+            pharaoh: { id: "pharaoh", name: "Pharaoh", th: "ฟาโรห์", tier: "SX", troop: "Fighter", bestRow: "Mid", range: "2-3", color: "#eab308", icon: "👑", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "สายคำสาปและลดพลังโจมตีศัตรูทั้งกระดาน", alt: "The Wanderer / Scarlet Siren" },
+            iron_claw: { id: "iron_claw", name: "Iron Claw", th: "กรงเล็บเหล็ก", tier: "SX", troop: "Fighter", bestRow: "Back / Mid", range: "3-5", color: "#6366f1", icon: "🦾", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "นักสู้แถวหลังปิดบัญชีศัตรูเลือดน้อย", alt: "Sven / Tech Priestess" },
+            cyclone: { id: "cyclone", name: "Cyclone", th: "ไซโคลน", tier: "SX", troop: "Vehicle", bestRow: "Front / Back", range: "2-5", color: "#06b6d4", icon: "🌪️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "สายรถความเร็วสูง หลบหลีกและป่วนจังหวะออกสกิล", alt: "Retrograder / Nomad" },
+            nomad: { id: "nomad", name: "Nomad", th: "โนแมด", tier: "SX", troop: "Vehicle", bestRow: "Mid", range: "2-3", color: "#14b8a6", icon: "🧭", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ซัพพอร์ตสายรถ เพิ่มดาเมจและฮีลต่อเนื่อง", alt: "Organic / Major Anastasia" },
+            anastasia: { id: "anastasia", name: "Major Anastasia", th: "พันตรีอนาสตาเซีย", tier: "SX", troop: "Vehicle", bestRow: "Back", range: "4-5", color: "#f43f5e", icon: "🎖️", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "สายรถแถวหลัง ยิงสนับสนุนและเพิ่มความเร็วเดินทัพ", alt: "Death Rider / Organic" },
+            valkyrie: { id: "valkyrie", name: "Valkyrie", th: "วาลคิรี", tier: "SX", troop: "Shooter", bestRow: "Mid", range: "2-3", color: "#fb7185", icon: "🪽", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "บัฟดาเมจนักแม่นปืนและล้างสถานะผิดปกติ", alt: "Koschei / The Betrayed" },
+            patriot: { id: "patriot", name: "The Patriot", th: "เดอะ แพทริออต", tier: "SX", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#38bdf8", icon: "🦅", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ดาเมจหลักแถวหลังของทีม Shooter ไร้ SP", alt: "Star Shredder / Tracker" },
+            hunk: { id: "hunk", name: "Hunk", th: "ฮังค์", tier: "SX", troop: "Fighter", bestRow: "Front / Mid", range: "1-3", color: "#84cc16", icon: "🪓", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "นักสู้สายอึด ยิ่งโดนตีแรงยิ่งสวนกลับหนัก", alt: "Iron Sentinel / Juggernaut" },
+            sven: { id: "sven", name: "Sven", th: "สเวน", tier: "SX", troop: "Fighter", bestRow: "Back", range: "4-5", color: "#22c55e", icon: "⚔️", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ปิดฉากแถวหลังของทีมนักสู้ สร้างความเสียหายจริง", alt: "Tech Priestess / Dawn" },
+            crusher: { id: "crusher", name: "Crusher", th: "ครัชเชอร์", tier: "SX", troop: "Vehicle", bestRow: "Front", range: "1-2", color: "#d97706", icon: "🚜", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "แนวหน้ารถถัง ลดดาเมจกายภาพและสตั๊นศัตรู", alt: "Trorn / Venom Walker" },
+            death_rider: { id: "death_rider", name: "Death Rider", th: "เดธไรเดอร์", tier: "SX", troop: "Vehicle", bestRow: "Back / Mid", range: "3-5", color: "#94a3b8", icon: "💀", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ตัวสารพัดประโยชน์ ใส่ได้ทั้งทีมรถ ทีมผสม และตีซอมบี้", alt: "Major Anastasia / Cyclone" },
+            iron_sentinel: { id: "iron_sentinel", name: "Iron Sentinel", th: "ผู้พิทักษ์เหล็ก", tier: "SX", troop: "Fighter", bestRow: "Front", range: "1-2", color: "#64748b", icon: "🤖", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "แทงก์คุมจังหวะ ใบ้สกิลศัตรูแถวหน้า", alt: "Heavy Fortress / Juggernaut" },
+            wanderer: { id: "wanderer", name: "The Wanderer", th: "ผู้พเนจร", tier: "SX", troop: "Fighter", bestRow: "Mid", range: "2-3", color: "#0ea5e9", icon: "🗡️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "สายหลบหลีกและตัดกำลังแถวกลางศัตรู", alt: "Pharaoh / Wrath" },
+            tech_priestess: { id: "tech_priestess", name: "Tech Priestess", th: "นักบวชจักรกล", tier: "SX", troop: "Fighter", bestRow: "Back", range: "4-5", color: "#c084fc", icon: "🔮", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ซัพพอร์ตแถวหลัง ฮีลและเพิ่มความแรงสกิล", alt: "Sven / Canoness" },
+            betrayed: { id: "betrayed", name: "The Betrayed", th: "ผู้ถูกทรยศ", tier: "SX", troop: "Shooter", bestRow: "Front / Mid", range: "1-3", color: "#e11d48", icon: "🩸", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ยืนหน้าให้ทีมปืน ลดเกราะศัตรูอย่างต่อเนื่อง", alt: "Valkyrie / Hummingbird" },
+            koschei: { id: "koschei", name: "Koschei", th: "คอสเชย์", tier: "SX", troop: "Shooter", bestRow: "Mid", range: "2-3", color: "#7c3aed", icon: "🧙", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ตัวป่วนแถวกลาง ใส่สถานะพิษและตัดฮีล", alt: "Valkyrie / Wings of Liberty" },
+            tracker: { id: "tracker", name: "Tracker", th: "แทร็กเกอร์", tier: "SX", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#2563eb", icon: "🎯", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "สไนเปอร์เจาะเป้าหมายเดี่ยวรุนแรง", alt: "The Patriot / Inquisitor" },
+            retrograder: { id: "retrograder", name: "Retrograder", th: "เรโทรเกรดเดอร์", tier: "SX", troop: "Vehicle", bestRow: "Mid", range: "2-3", color: "#059669", icon: "⚙️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "รีเซ็ตคูลดาวน์และลดพลังโจมตีศัตรู", alt: "Nomad / Organic" },
+            organic: { id: "organic", name: "Organic", th: "ออร์แกนิก", tier: "SX", troop: "Vehicle", bestRow: "Front / Back", range: "1-5", color: "#16a34a", icon: "🌿", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ยืนได้ทุกแถว (ระยะ 1-5) ฮีลและลดดาเมจ", alt: "Nomad / Heaven's Redemption" },
+            scarlet_siren: { id: "scarlet_siren", name: "Scarlet Siren", th: "ไซเรนสีชาด", tier: "SX", troop: "Fighter", bestRow: "Mid", range: "2-3", color: "#dc2626", icon: "💃", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "สะกดจิตและป่วนทีมชายล้วนของศัตรู", alt: "Pharaoh / The Wanderer" },
+            dawn: { id: "dawn", name: "Dawn", th: "ดอว์น", tier: "SX", troop: "Fighter", bestRow: "Back", range: "4-5", color: "#fbbf24", icon: "🌅", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "โจมตีหมู่แถวหลังและเสริมเกราะให้แนวหน้า", alt: "Sven / Tech Priestess" },
+            scorpion: { id: "scorpion", name: "Scorpion", th: "สกอร์เปียน", tier: "SX", troop: "Vehicle", bestRow: "Mid", range: "2-3", color: "#b45309", icon: "🦂", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "พิษกัดกร่อนและสะท้อนดาเมจใส่ทีมปืน", alt: "Retrograder / Venom Walker" },
+            heavens_redemption: { id: "heavens_redemption", name: "Heaven's Redemption", th: "ผู้ไถ่บาปสวรรค์", tier: "SX", troop: "Shooter", bestRow: "Mid", range: "2-3", color: "#facc15", icon: "✝️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ซัพพอร์ตอมตะ ชุบชีวิตและล้างดีบัฟ", alt: "Valkyrie / Organic" },
+            venom_walker: { id: "venom_walker", name: "Venom Walker", th: "วีนอมวอล์กเกอร์", tier: "S4", troop: "Vehicle", bestRow: "Front", range: "1-2", color: "#4d7c0f", icon: "☣️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "แทงก์ S4 ยอดนิยม ทนทานและสร้างพิษ", alt: "Crusher / Tech Priestess" },
+            canoness: { id: "canoness", name: "Canoness", th: "คาโนเนส", tier: "S4", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#be185d", icon: "⛪", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ฮีลและยิงสนับสนุนแถวหลังสำหรับทีม S4", alt: "Tech Priestess / Tracker" },
+            hummingbird: { id: "hummingbird", name: "Hummingbird", th: "ฮัมมิงเบิร์ด", tier: "S4", troop: "Shooter", bestRow: "Front", range: "1-2", color: "#0284c7", icon: "🐦", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "สายหลบหลีกแถวหน้าของทีม Shooter S4", alt: "The Betrayed / Venom Walker" },
+            wings_liberty: { id: "wings_liberty", name: "Wings of Liberty", th: "ปีกแห่งเสรีภาพ", tier: "S3", troop: "Shooter", bestRow: "Mid", range: "2-3", color: "#3b82f6", icon: "🗽", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "บัฟทีมปืน S3 คลาสสิก ปั้นง่ายใช้งานได้ยาว", alt: "Koschei / Valkyrie" },
+            inquisitor: { id: "inquisitor", name: "Inquisitor", th: "อินควิซิเตอร์", tier: "S4", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#6d28d9", icon: "⚖️", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ยิงแรงใส่เป้าหมายที่ติดสถานะผิดปกติ", alt: "Tracker / The Patriot" },
+            juggernaut: { id: "juggernaut", name: "Juggernaut", th: "จั๊กเกอร์นอต", tier: "S4", troop: "Fighter", bestRow: "Front", range: "1-2", color: "#b91c1c", icon: "🦏", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "แทงก์ S4 ตัดฮีลศัตรูและเพิ่มพลังป้องกัน", alt: "Iron Sentinel / Hunk" },
+            wrath: { id: "wrath", name: "Wrath", th: "แรธ", tier: "S3", troop: "Fighter", bestRow: "Mid", range: "2-3", color: "#991b1b", icon: "🔥", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "นักสู้ S3 บ้าคลั่ง ยิ่งเลือดน้อยยิ่งตีแรง", alt: "The Wanderer / Hunk" },
+            reaper: { id: "reaper", name: "Reaper", th: "รีปเปอร์", tier: "S1", troop: "Shooter", bestRow: "Front / Mid", range: "1-3", color: "#475569", icon: "☠️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ตัวหลักสายตีบอส / ซอมบี้ ลดเกราะบอสได้มหาศาล", alt: "Doomed Cowboy / Death Rider" },
+            forsaken: { id: "forsaken", name: "The Forsaken One", th: "ผู้ถูกทอดทิ้ง", tier: "STD", troop: "Shooter", bestRow: "Mid", range: "2-3", color: "#78716c", icon: "🔫", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 5 ➔ 8", role: "ฮีโร่ส้มมาตรฐาน ปั้นง่าย ใช้ตีซอมบี้และฟาร์มดีมาก", alt: "Death Rider / Wings of Liberty" },
+            razor: { id: "razor", name: "Razor (Musk)", th: "เรเซอร์", tier: "STD", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#57534e", icon: "🗡️", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ฮีโร่ส้มมาตรฐานแถวหลัง ใช้คู่ Reaper ตีบอสแรงมาก", alt: "Star Shredder / Claudia" },
+            iron_guard: { id: "iron_guard", name: "Iron Guard (Hans)", th: "ไอรอนการ์ด", tier: "STD", troop: "Fighter", bestRow: "Front", range: "1-2", color: "#52525b", icon: "🛡️", skillOrder: "1 ➔ 6 (Awaken) ➔ 2 ➔ 3 ➔ 5", role: "แทงก์ส้มมาตรฐานสำหรับผู้เล่นใหม่และทีมฟาร์ม", alt: "Venom Walker / Crusher" },
+            claudia: { id: "claudia", name: "Claudia", th: "คลอเดีย", tier: "SX", troop: "Shooter", bestRow: "Back", range: "4-5", color: "#db2777", icon: "🌟", skillOrder: "1 ➔ 6 (Awaken) ➔ 5 ➔ 8 ➔ 2", role: "ตัวทำดาเมจบอสและอีเวนต์สูงสุดในเกม", alt: "Star Shredder / Razor" }
+        };
+
+        const META_FORMATIONS = [
+            // --- NEW HEROS (SP & SX ล่าสุด) ---
+            {
+                id: "new_1", category: "new", categoryLabel: "🔥 New Heros (SP/SX)",
+                name: "SP Apex Shooter Burst", rating: "S+ GOD TIER", troopType: "Shooter", troopLabel: "🎯 Full Shooter",
+                heroes: ["blazing_arc", "doomed_cowboy", "star_shredder"],
+                synergy: "คอมโบ SP รุ่นใหม่ล่าสุด ระเบิดดาเมจปิดเกมไวภายใน 3 เทิร์นแรก ชนะทางสายนักสู้ขาดลอย",
+                subs: "แทน Blazing Arc ด้วย Valkyrie / แทน Star Shredder ด้วย The Patriot"
+            },
+            {
+                id: "new_2", category: "new", categoryLabel: "🔥 New Heros (SP/SX)",
+                name: "SP Aurora Sovereign Vehicle", rating: "S+ GOD TIER", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["trorn", "aurora", "cyclone"],
+                synergy: "ทีมรถ SP ล่าสุด ล้างดีบัฟ หลบหลีกสูง และสวนกลับแรงมาก ชนะทางทีมปืนแทบทุกสูตร",
+                subs: "แทน Trorn ด้วย Crusher / แทน Cyclone ด้วย Major Anastasia"
+            },
+            {
+                id: "new_3", category: "new", categoryLabel: "🔥 New Heros (SP/SX)",
+                name: "SP Rumbleblaster Demolition", rating: "S+ TIER", troopType: "Fighter", troopLabel: "🥊 Full Fighter",
+                heroes: ["rumbleblaster", "pharaoh", "iron_claw"],
+                synergy: "ระเบิดแนวหน้าด้วย Rumbleblaster + ลดพลังศัตรูด้วย Pharaoh แล้วให้ Iron Claw เก็บกวาด",
+                subs: "แทน Rumbleblaster ด้วย Heavy Fortress / แทน Iron Claw ด้วย Sven"
+            },
+            {
+                id: "new_4", category: "new", categoryLabel: "🔥 New Heros (SP/SX)",
+                name: "Aurora Rapid Strike Vehicle", rating: "S TIER", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["aurora", "nomad", "anastasia"],
+                synergy: "เน้นความเร็วเดินทัพและดาเมจต่อเนื่อง เหมาะทั้งตีฐานและสู้กลางสนาม Eden",
+                subs: "แทน Nomad ด้วย Retrograder / แทน Anastasia ด้วย Death Rider"
+            },
+
+            // --- TOP META (เมต้าหลักอันดับ 1 ของเซิร์ฟเวอร์) ---
+            {
+                id: "top_1", category: "top", categoryLabel: "👑 Top Meta",
+                name: "Apex Hybrid Meta (SP Core)", rating: "S+ #1 META", troopType: "Mixed", troopLabel: "⚡ Mixed Meta",
+                heroes: ["aurora", "doomed_cowboy", "star_shredder"],
+                synergy: "ทีมรวมดาว SP/SX ที่เก่งรอบด้านที่สุด ยืนหน้าเหนียวด้วย Aurora และยิงปิดฉากด้วย Cowboy + Star Shredder",
+                subs: "แทน Aurora ด้วย Trorn หรือ Heavy Fortress"
+            },
+            {
+                id: "top_2", category: "top", categoryLabel: "👑 Top Meta",
+                name: "Immortal Fighter Wall", rating: "S+ #1 FIGHTER", troopType: "Fighter", troopLabel: "🥊 Full Fighter",
+                heroes: ["heavy_fortress", "hunk", "sven"],
+                synergy: "กำแพงเหล็กสายนักสู้ ตายยากที่สุดในเกม ชนะทางสายรถแบบ 100%",
+                subs: "แทน Heavy Fortress ด้วย Iron Sentinel / แทน Sven ด้วย Tech Priestess"
+            },
+            {
+                id: "top_3", category: "top", categoryLabel: "👑 Top Meta",
+                name: "Doomsday Shooter Annihilation", rating: "S+ #1 SHOOTER", troopType: "Shooter", troopLabel: "🎯 Full Shooter",
+                heroes: ["doomed_cowboy", "valkyrie", "patriot"],
+                synergy: "Valkyrie ล้างสถานะและบัฟให้ Doomed Cowboy กับ The Patriot ยิงทะลุเกราะแบบไม่สนป้องกัน",
+                subs: "แทน Doomed Cowboy ด้วย Blazing Arc หรือ The Betrayed"
+            },
+            {
+                id: "top_4", category: "top", categoryLabel: "👑 Top Meta",
+                name: "Counter-Shock Vehicle", rating: "S TIER", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["crusher", "trorn", "death_rider"],
+                synergy: "สายรถสวนกลับ เน้นสตั๊นแนวหน้าศัตรูและสะท้อนดาเมจกลับอย่างรุนแรง",
+                subs: "แทน Crusher ด้วย Aurora / แทน Death Rider ด้วย Cyclone"
+            },
+
+            // --- 2ND META (เมต้ารองสำหรับ APC 2 - 3) ---
+            {
+                id: "sec_1", category: "second", categoryLabel: "⚔️ 2nd Meta",
+                name: "Silence & Control Fighter", rating: "S TIER", troopType: "Fighter", troopLabel: "🥊 Full Fighter",
+                heroes: ["iron_sentinel", "wanderer", "tech_priestess"],
+                synergy: "ใบ้สกิลและตัดกำลังแนวหน้าศัตรู พร้อมฮีลยื้อเกมยาว เหมาะเป็นทีมหลักที่ 2",
+                subs: "แทน Wanderer ด้วย Pharaoh / แทน Tech Priestess ด้วย Dawn"
+            },
+            {
+                id: "sec_2", category: "second", categoryLabel: "⚔️ 2nd Meta",
+                name: "Venom & Snipe Shooter", rating: "S TIER", troopType: "Shooter", troopLabel: "🎯 Full Shooter",
+                heroes: ["betrayed", "koschei", "tracker"],
+                synergy: "ลดเกราะ + ใส่พิษ + ยิงสไนเปอร์เจาะตัวหลักศัตรู เหมาะสำหรับ APC 2 สายปืน",
+                subs: "แทน Betrayed ด้วย Hummingbird / แทน Tracker ด้วย Star Shredder"
+            },
+            {
+                id: "sec_3", category: "second", categoryLabel: "⚔️ 2nd Meta",
+                name: "Evasion & Reset Vehicle", rating: "A+ TIER", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["organic", "retrograder", "cyclone"],
+                synergy: "ฮีลต่อเนื่อง + รีเซ็ตจังหวะสกิล + หลบหลีกสูง ป่วนทีมศัตรูได้ดีมาก",
+                subs: "แทน Retrograder ด้วย Scorpion / แทน Organic ด้วย Nomad"
+            },
+            {
+                id: "sec_4", category: "second", categoryLabel: "⚔️ 2nd Meta",
+                name: "Curse & Charm Fighter", rating: "A+ TIER", troopType: "Fighter", troopLabel: "🥊 Full Fighter",
+                heroes: ["juggernaut", "scarlet_siren", "dawn"],
+                synergy: "ตัดฮีล + สะกดจิต + เสริมเกราะ เคาน์เตอร์ทีมสายฮีลและฮีโร่ชายล้วน",
+                subs: "แทน Scarlet Siren ด้วย Pharaoh"
+            },
+
+            // --- NO SP (สายไม่ใช้ตัว SP / เน้น SX ล้วนสำหรับสายฟรี-เติมน้อย) ---
+            {
+                id: "nosp_1", category: "nosp", categoryLabel: "🛡️ No SP (SX ล้วน)",
+                name: "No-SP Apex Vehicle", rating: "S TIER (NO SP)", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["trorn", "cyclone", "anastasia"],
+                synergy: "ทีมรถไร้ตัว SP ที่เก่งที่สุด ครบเครื่องทั้งแทงก์ หลบหลีก และยิงสนับสนุนแถวหลัง",
+                subs: "แทน Anastasia ด้วย Death Rider หรือ Organic"
+            },
+            {
+                id: "nosp_2", category: "nosp", categoryLabel: "🛡️ No SP (SX ล้วน)",
+                name: "No-SP Apex Shooter", rating: "S TIER (NO SP)", troopType: "Shooter", troopLabel: "🎯 Full Shooter",
+                heroes: ["betrayed", "valkyrie", "star_shredder"],
+                synergy: "ทีมปืนไร้ตัว SP ดาเมจสูงมาก ยืนหน้าด้วย The Betrayed และให้ Star Shredder ปิดเกม",
+                subs: "แทน Star Shredder ด้วย The Patriot"
+            },
+            {
+                id: "nosp_3", category: "nosp", categoryLabel: "🛡️ No SP (SX ล้วน)",
+                name: "No-SP Apex Fighter", rating: "S TIER (NO SP)", troopType: "Fighter", troopLabel: "🥊 Full Fighter",
+                heroes: ["iron_sentinel", "hunk", "sven"],
+                synergy: "ทีมนักสู้ไร้ตัว SP ยืนชนได้ทุกทีมในเกมและสวนกลับรุนแรง",
+                subs: "แทน Iron Sentinel ด้วย Juggernaut"
+            },
+            {
+                id: "nosp_4", category: "nosp", categoryLabel: "🛡️ No SP (SX ล้วน)",
+                name: "Classic SX Vehicle Counter", rating: "A+ TIER (NO SP)", troopType: "Vehicle", troopLabel: "🚜 Full Vehicle",
+                heroes: ["crusher", "scorpion", "death_rider"],
+                synergy: "สูตรรถ SX คลาสสิก ปั้นง่ายจากตั๋ว SX ทั่วไป สะท้อนดาเมจทีมปืนได้ดี",
+                subs: "แทน Scorpion ด้วย Nomad"
+            },
+
+            // --- ALTERNATIVE (ทีมผสมและตัวทดแทน) ---
+            {
+                id: "alt_1", category: "alt", categoryLabel: "🔄 Alternative",
+                name: "Redemption Neutral Sustain", rating: "A+ TIER", troopType: "Mixed", troopLabel: "⚡ Mixed Team",
+                heroes: ["organic", "heavens_redemption", "death_rider"],
+                synergy: "ทีมผสมตายยาก ชุบชีวิต + ฮีล + ดาเมจระยะไกล ใช้ปั้นแก้ขัดระหว่างรอตัวหลักครบ",
+                subs: "ใส่แทนได้ทุกตำแหน่งตามตัวที่มีปลุกพลัง (Awaken) แล้ว"
+            },
+            {
+                id: "alt_2", category: "alt", categoryLabel: "🔄 Alternative",
+                name: "S4 Defensive Control", rating: "A TIER", troopType: "Mixed", troopLabel: "⚡ S4 Hybrid",
+                heroes: ["venom_walker", "scorpion", "canoness"],
+                synergy: "ทีม S4-SX ยอดนิยมสำหรับเซิร์ฟเวอร์กลางเกม พิษแรงและมีฮีลจาก Canoness",
+                subs: "แทน Canoness ด้วย Tech Priestess"
+            },
+            {
+                id: "alt_3", category: "alt", categoryLabel: "🔄 Alternative",
+                name: "S3-S4 Hybrid Shooter", rating: "A TIER", troopType: "Shooter", troopLabel: "🎯 Full Shooter",
+                heroes: ["hummingbird", "wings_liberty", "inquisitor"],
+                synergy: "ทีมปืน S3-S4 สำหรับผู้เล่นที่กำลังเปลี่ยนผ่านสู่ยุค SX หลบหลีกดีและยิงติดคริแรง",
+                subs: "แทน Inquisitor ด้วย Tracker หรือ The Patriot"
+            },
+            {
+                id: "alt_4", category: "alt", categoryLabel: "🔄 Alternative",
+                name: "Standard Orange Starter APC", rating: "STARTER / FARM", troopType: "Mixed", troopLabel: "🔰 Standard Gold",
+                heroes: ["iron_guard", "forsaken", "razor"],
+                synergy: "ทีมฮีโร่ส้มมาตรฐานสำหรับไอดีเริ่มต้น ใช้ฟาร์มซอมบี้และทำเควสต์รายวันได้คุ้มที่สุด",
+                subs: "อัปเกรดเปลี่ยนออกทีละตัวเมื่อเปิดได้ฮีโร่ซีซัน"
+            },
+
+            // --- ZOMBIE / BEAST / MONSTER (ทีมตีซอมบี้ บอส และอีเวนต์) ---
+            {
+                id: "pve_1", category: "pve", categoryLabel: "🧟 Zombie / Boss",
+                name: "World Boss Max Damage", rating: "PVE #1 BOSS", troopType: "Shooter", troopLabel: "🎯 Boss Killer",
+                heroes: ["doomed_cowboy", "star_shredder", "claudia"],
+                synergy: "ทำดาเมจใส่ World Boss / Doom Iron Guard ได้สูงสุดในเกม เน้นยิงเดี่ยวรุนแรงทุกเทิร์น",
+                subs: "แทน Doomed Cowboy ด้วย Reaper / แทน Claudia ด้วย Razor"
+            },
+            {
+                id: "pve_2", category: "pve", categoryLabel: "🧟 Zombie / Boss",
+                name: "Classic Armor-Break Boss Team", rating: "PVE TOP", troopType: "Shooter", troopLabel: "🎯 Boss Killer",
+                heroes: ["reaper", "forsaken", "razor"],
+                synergy: "สูตรตีบอสและซอมบี้เลเวลสูงยอดนิยมตลอดกาล Reaper ลดเกราะบอสให้ Razor ยิงทะลุ",
+                subs: "แทน Forsaken ด้วย Star Shredder"
+            },
+            {
+                id: "pve_3", category: "pve", categoryLabel: "🧟 Zombie / Boss",
+                name: "Turbo Zombie Hunter (วิ่งไว)", rating: "FAST MARCH", troopType: "Vehicle", troopLabel: "🚜 Fast Zombie",
+                heroes: ["cyclone", "death_rider", "anastasia"],
+                synergy: "ความเร็วเดินทัพสายรถสูงสุด วิ่งไล่ตีซอมบี้และเก็บกล่องอีเวนต์บนแผนที่ได้ไวที่สุด",
+                subs: "แทน Cyclone ด้วย Aurora หรือ Nomad"
+            }
         ];
 
         // =========================================================================
@@ -1763,6 +1994,289 @@
         }
 
         // =========================================================================
+        // 7B. HERO SETUP & FORMATIONS + MY APC BUILDER
+        // =========================================================================
+        let selectedHeroCat = "all";
+        let selectedHeroTroop = "all";
+        let heroSearchKw = "";
+        let activeApcSlot = 1;
+        let savedApcLineups = {
+            1: ["aurora", "doomed_cowboy", "star_shredder"],
+            2: ["heavy_fortress", "hunk", "sven"],
+            3: ["trorn", "cyclone", "anastasia"],
+            4: ["reaper", "forsaken", "razor"]
+        };
+
+        function getTierBadgeStyle(tier) {
+            if (tier === "SP") return { border: "border-red-500 ring-1 ring-red-500/40", badge: "bg-gradient-to-r from-red-600 to-amber-500 text-white" };
+            if (tier === "SX") return { border: "border-gold-400/80", badge: "bg-gold-500 text-obsidian-950" };
+            if (tier === "S4" || tier === "S3") return { border: "border-purple-400/70", badge: "bg-purple-500 text-white" };
+            return { border: "border-amber-600/60", badge: "bg-amber-700 text-white" };
+        }
+
+        function getTroopIcon(troop) {
+            if (troop === "Vehicle") return "🚜";
+            if (troop === "Shooter") return "🎯";
+            return "🥊";
+        }
+
+        function openHeroModal(heroId) {
+            const h = HERO_ROSTER[heroId];
+            if (!h) return;
+            const style = getTierBadgeStyle(h.tier);
+
+            document.getElementById('heroModalHeader').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl border-2 ${style.border} flex items-center justify-center text-2xl shrink-0" style="background: radial-gradient(circle, ${h.color}33, #0c111b);">
+                        ${h.icon}
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded ${style.badge}">${h.tier}</span>
+                            <span class="text-xs text-slate-300">${getTroopIcon(h.troop)} ${h.troop}</span>
+                        </div>
+                        <h4 class="text-base font-bold text-white mt-0.5">${h.name}</h4>
+                        <div class="text-xs text-gold-400">${h.th}</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHeroModal()" class="text-slate-400 hover:text-white text-sm px-2 py-1 cursor-pointer">✕</button>
+            `;
+
+            document.getElementById('heroModalBody').innerHTML = `
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-2.5">
+                        <div class="text-[10px] text-slate-400">ตำแหน่งยืนแนะนำ</div>
+                        <div class="font-bold text-cyan-400 mt-0.5">${h.bestRow}</div>
+                    </div>
+                    <div class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-2.5">
+                        <div class="text-[10px] text-slate-400">ระยะยิง (Combat Range)</div>
+                        <div class="font-mono font-bold text-white mt-0.5">Range ${h.range}</div>
+                    </div>
+                </div>
+                <div class="bg-obsidian-950 border border-gold-500/30 rounded-xl p-2.5">
+                    <div class="text-[10px] text-gold-400 font-semibold">ลำดับอัปสกิล (Skill Unlock Priority)</div>
+                    <div class="font-mono font-bold text-white mt-0.5">${h.skillOrder}</div>
+                </div>
+                <div class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-2.5">
+                    <div class="text-[10px] text-slate-400">บทบาท & จุดเด่น</div>
+                    <div class="text-slate-200 mt-0.5 leading-relaxed">${h.role}</div>
+                </div>
+                <div class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-2.5">
+                    <div class="text-[10px] text-slate-400">ฮีโร่ที่ใช้ทดแทนกันได้</div>
+                    <div class="text-emerald-400 font-medium mt-0.5">${h.alt}</div>
+                </div>
+            `;
+
+            const modal = document.getElementById('heroDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHeroModal() {
+            const modal = document.getElementById('heroDetailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderHeroCardTile(heroId, rowIndex) {
+            const h = HERO_ROSTER[heroId];
+            if (!h) return '';
+            const style = getTierBadgeStyle(h.tier);
+            const rowLabels = [
+                { num: "1: หน้า", cls: "text-rose-400 bg-rose-950/70 border-rose-500/40" },
+                { num: "2: กลาง", cls: "text-gold-400 bg-amber-950/70 border-gold-500/40" },
+                { num: "3: หลัง", cls: "text-cyan-400 bg-cyan-950/70 border-cyan-500/40" }
+            ];
+            const rInfo = rowLabels[rowIndex] || rowLabels[0];
+
+            return `
+                <button type="button" onclick="openHeroModal('${h.id}')" class="group bg-obsidian-900 hover:bg-obsidian-800 border ${style.border} rounded-xl p-2 text-center transition cursor-pointer flex flex-col items-center justify-between relative overflow-hidden">
+                    <div class="w-full flex items-center justify-between gap-1 mb-1.5">
+                        <span class="px-1.5 py-0.5 text-[9px] font-bold rounded border ${rInfo.cls}">${rInfo.num}</span>
+                        <span class="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded ${style.badge}">${h.tier}</span>
+                    </div>
+
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-white/15 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition" style="background: radial-gradient(circle at 30% 30%, ${h.color}55, #090d16);">
+                        ${h.icon}
+                    </div>
+
+                    <div class="mt-1.5 w-full">
+                        <div class="text-[11px] sm:text-xs font-bold text-white truncate leading-tight">${h.name}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${h.th}</div>
+                        <div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-obsidian-950 text-[9px] text-slate-300 border border-obsidian-700">
+                            <span>${getTroopIcon(h.troop)}</span>
+                            <span>${h.troop}</span>
+                        </div>
+                    </div>
+                </button>
+            `;
+        }
+
+        function renderHeroFormations() {
+            const container = document.getElementById('heroFormationsContainer');
+            if (!container) return;
+
+            const kw = heroSearchKw.trim().toLowerCase();
+            const filtered = META_FORMATIONS.filter(f => {
+                if (selectedHeroCat !== 'all' && f.category !== selectedHeroCat) return false;
+                if (selectedHeroTroop !== 'all' && f.troopType !== selectedHeroTroop && f.troopType !== 'Mixed') return false;
+                if (kw) {
+                    const matchName = f.name.toLowerCase().includes(kw) || f.synergy.toLowerCase().includes(kw);
+                    const matchHero = f.heroes.some(hid => {
+                        const h = HERO_ROSTER[hid];
+                        return h && (h.name.toLowerCase().includes(kw) || h.th.toLowerCase().includes(kw));
+                    });
+                    if (!matchName && !matchHero) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-obsidian-850 border border-obsidian-700 rounded-2xl p-8 text-center text-xs text-slate-400">ไม่พบทีมจัดทัพที่ตรงกับเงื่อนไขการค้นหา</div>`;
+                return;
+            }
+
+            // Group by category when viewing 'all'
+            const groups = {};
+            filtered.forEach(f => {
+                if (!groups[f.categoryLabel]) groups[f.categoryLabel] = [];
+                groups[f.categoryLabel].push(f);
+            });
+
+            let html = '';
+            Object.keys(groups).forEach(groupTitle => {
+                html += `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="text-sm font-bold text-gold-400">${groupTitle}</h3>
+                            <span class="text-[11px] text-slate-400">${groups[groupTitle].length} ทีม</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                `;
+
+                groups[groupTitle].forEach(f => {
+                    html += `
+                        <div class="bg-obsidian-850 border border-obsidian-700 rounded-2xl p-3.5 space-y-2.5 shadow-lg">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-bold text-white truncate">${f.name}</div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-obsidian-950 text-slate-200 border border-obsidian-700">${f.troopLabel}</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-md bg-gold-500/20 text-gold-400 border border-gold-500/40">${f.rating}</span>
+                                </div>
+                            </div>
+
+                            <!-- 3-Hero Visual Row (Front -> Mid -> Back) -->
+                            <div class="grid grid-cols-3 gap-2">
+                                ${f.heroes.map((hid, idx) => renderHeroCardTile(hid, idx)).join('')}
+                            </div>
+
+                            <div class="bg-obsidian-950/70 border border-obsidian-700/80 rounded-xl p-2.5 text-[11px] space-y-1">
+                                <div class="text-slate-200 leading-relaxed"><strong class="text-cyan-400">จุดเด่นคอมโบ:</strong> ${f.synergy}</div>
+                                <div class="text-slate-400"><strong class="text-emerald-400">ตัวทดแทน:</strong> ${f.subs}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function initApcBuilder() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('lss_v35_apc_lineups') || 'null');
+                if (saved) savedApcLineups = { ...savedApcLineups, ...saved };
+            } catch (e) {}
+
+            const sortedHeroes = Object.values(HERO_ROSTER).sort((a, b) => a.name.localeCompare(b.name));
+            ['selFrontHero', 'selMidHero', 'selBackHero'].forEach(selId => {
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                sel.innerHTML = '';
+                sortedHeroes.forEach(h => {
+                    const opt = document.createElement('option');
+                    opt.value = h.id;
+                    opt.textContent = `[${h.tier}] ${h.name} (${h.th}) • ${h.troop} (R:${h.range})`;
+                    sel.appendChild(opt);
+                });
+                sel.addEventListener('change', () => {
+                    savedApcLineups[activeApcSlot] = [
+                        document.getElementById('selFrontHero').value,
+                        document.getElementById('selMidHero').value,
+                        document.getElementById('selBackHero').value
+                    ];
+                    renderApcBuilderState();
+                });
+            });
+
+            document.querySelectorAll('.apc-slot-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeApcSlot = Number(btn.getAttribute('data-apc'));
+                    document.querySelectorAll('.apc-slot-btn').forEach(b => {
+                        const isCur = Number(b.getAttribute('data-apc')) === activeApcSlot;
+                        b.className = isCur
+                            ? "apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-obsidian-950 cursor-pointer"
+                            : "apc-slot-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer";
+                    });
+                    loadApcSlotIntoBuilder();
+                });
+            });
+
+            document.getElementById('saveApcBtn').addEventListener('click', () => {
+                try { localStorage.setItem('lss_v35_apc_lineups', JSON.stringify(savedApcLineups)); } catch (e) {}
+                showNotification(`บันทึกทีม APC ${activeApcSlot} สำเร็จ!`, "ข้อมูลการจัดทัพถูกบันทึกลงในเครื่องเรียบร้อยแล้ว", false);
+            });
+
+            document.getElementById('clearApcBtn').addEventListener('click', () => {
+                savedApcLineups[activeApcSlot] = ["iron_guard", "forsaken", "razor"];
+                loadApcSlotIntoBuilder();
+            });
+
+            loadApcSlotIntoBuilder();
+        }
+
+        function loadApcSlotIntoBuilder() {
+            const lineup = savedApcLineups[activeApcSlot] || ["aurora", "doomed_cowboy", "star_shredder"];
+            document.getElementById('selFrontHero').value = lineup[0];
+            document.getElementById('selMidHero').value = lineup[1];
+            document.getElementById('selBackHero').value = lineup[2];
+            renderApcBuilderState();
+        }
+
+        function renderApcBuilderState() {
+            const lineup = savedApcLineups[activeApcSlot];
+            document.getElementById('builderPreviewCards').innerHTML = lineup.map((hid, idx) => renderHeroCardTile(hid, idx)).join('');
+
+            const hFront = HERO_ROSTER[lineup[0]];
+            const hMid = HERO_ROSTER[lineup[1]];
+            const hBack = HERO_ROSTER[lineup[2]];
+
+            const warnings = [];
+            const uniqueIds = new Set(lineup);
+            if (uniqueIds.size < 3) warnings.push("⚠️ เลือกฮีโร่ซ้ำกันในทีมเดียวกัน (ในเกมจริงไม่สามารถลงซ้ำได้)");
+            if (hBack && hBack.range.endsWith("-2")) warnings.push(`⚠️ ${hBack.name} มีระยะยิงสั้น (${hBack.range}) หากวางไว้แถวหลัง (Back) จะยิงไม่ถึงศัตรู!`);
+            if (hMid && hMid.range === "1-2") warnings.push(`⚠️ ${hMid.name} เป็นสายระยะประชิด (${hMid.range}) ควรวางแถวหน้า (Front) จะออกสกิลได้ครบกว่า`);
+
+            const troops = [hFront.troop, hMid.troop, hBack.troop];
+            const isFullSameTroop = troops[0] === troops[1] && troops[1] === troops[2];
+            const synergyText = isFullSameTroop
+                ? `✅ <strong>โบนัสสายทหารล้วน (Full ${troops[0]}):</strong> ได้รับบัฟพลังโจมตีและป้องกันสูงสุดเมื่อใส่ทหารชนิดเดียวกันครบ 3 แถว`
+                : `⚡ <strong>ทีมผสม (${troops.join(' / ')}):</strong> อย่าลืมใส่ประเภททหารในแต่ละแถวให้ตรงกับสายของฮีโร่ตัวนั้นๆ`;
+
+            document.getElementById('builderAnalysisBox').innerHTML = `
+                <div class="text-slate-200">${synergyText}</div>
+                ${warnings.length > 0
+                    ? `<div class="text-rose-300 space-y-1 pt-1 border-t border-obsidian-700/70">${warnings.map(w => `<div>${w}</div>`).join('')}</div>`
+                    : `<div class="text-emerald-400 pt-1 border-t border-obsidian-700/70">✅ ตำแหน่งยืนและระยะยิงของทั้ง 3 แถวเหมาะสมพร้อมรบ!</div>`
+                }
+            `;
+        }
+
+        // =========================================================================
         // 8. CHECKLIST & INITIALIZATION
         // =========================================================================
         function renderChecklist() {
@@ -2007,12 +2521,82 @@
                 });
             }
 
+            // Hero Setup & Formations Listeners
+            const heroChartModeBtn = document.getElementById('heroChartModeBtn');
+            const heroBuilderModeBtn = document.getElementById('heroBuilderModeBtn');
+            const heroFormationsContainer = document.getElementById('heroFormationsContainer');
+            const heroBuilderContainer = document.getElementById('heroBuilderContainer');
+            const heroFilterControls = document.getElementById('heroFilterControls');
+
+            heroChartModeBtn.addEventListener('click', () => {
+                heroFormationsContainer.classList.remove('hidden');
+                heroFilterControls.classList.remove('hidden');
+                heroBuilderContainer.classList.add('hidden');
+                heroChartModeBtn.className = "px-3 py-1.5 rounded-lg font-bold bg-gold-500 text-obsidian-950 transition cursor-pointer";
+                heroBuilderModeBtn.className = "px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition cursor-pointer";
+            });
+
+            heroBuilderModeBtn.addEventListener('click', () => {
+                heroBuilderContainer.classList.remove('hidden');
+                heroFormationsContainer.classList.add('hidden');
+                heroFilterControls.classList.add('hidden');
+                heroBuilderModeBtn.className = "px-3 py-1.5 rounded-lg font-bold bg-gold-500 text-obsidian-950 transition cursor-pointer";
+                heroChartModeBtn.className = "px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition cursor-pointer";
+            });
+
+            document.querySelectorAll('.hero-cat-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    selectedHeroCat = pill.getAttribute('data-hcat');
+                    document.querySelectorAll('.hero-cat-pill').forEach(p => {
+                        const active = p === pill;
+                        p.classList.toggle('bg-cyan-500', active);
+                        p.classList.toggle('text-obsidian-950', active);
+                        p.classList.toggle('font-bold', active);
+                        p.classList.toggle('bg-obsidian-900', !active);
+                    });
+                    renderHeroFormations();
+                });
+            });
+
+            document.querySelectorAll('.hero-troop-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    selectedHeroTroop = pill.getAttribute('data-htroop');
+                    document.querySelectorAll('.hero-troop-pill').forEach(p => {
+                        const active = p === pill;
+                        p.className = active
+                            ? "hero-troop-pill active px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-gold-500 text-obsidian-950 cursor-pointer whitespace-nowrap"
+                            : "hero-troop-pill px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-obsidian-700 cursor-pointer whitespace-nowrap";
+                    });
+                    renderHeroFormations();
+                });
+            });
+
+            const heroSearchInput = document.getElementById('heroSearchInput');
+            const clearHeroSearch = document.getElementById('clearHeroSearch');
+            heroSearchInput.addEventListener('input', (e) => {
+                heroSearchKw = e.target.value;
+                clearHeroSearch.classList.toggle('hidden', heroSearchKw === '');
+                renderHeroFormations();
+            });
+            clearHeroSearch.addEventListener('click', () => {
+                heroSearchKw = '';
+                heroSearchInput.value = '';
+                clearHeroSearch.classList.add('hidden');
+                renderHeroFormations();
+            });
+
+            document.getElementById('heroDetailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'heroDetailModal') closeHeroModal();
+            });
+
             // Initial Renders
             renderBaseMilestoneTable();
             initBaseCalculatorDropdowns();
             calculateSpeedups();
             calculatePartsFusion();
             calculateAcademyExchange();
+            renderHeroFormations();
+            initApcBuilder();
             updateDashboard();
             renderTodayLoop();
             renderScheduleViews();
